@@ -1,0 +1,628 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{amsmath}
+\usepackage[charter]{mathdesign}
+\usepackage{noto-sans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=15mm,right=15mm,top=19mm,bottom=19mm,headheight=15pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem,cancel,mathtools,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{verdeEjercicio}{HTML}{008744}
+\definecolor{fondoEnunciado}{HTML}{F7F7F7}
+\providecommand{\sen}{\operatorname{sen}}
+\providecommand{\Ln}{\operatorname{Ln}}
+\DeclareMathOperator{\rg}{rg}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Tema 4 - Integrales curvilíneas}
+\fancyhead[R]{\small Solución de los problemas}
+\fancyfoot[L]{\small Análisis Matemático III}
+\fancyfoot[R]{\small Pág. \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcounter{problema}
+\newcommand{\problema}[1]{\par\addvspace{10pt}\Needspace{125pt}\refstepcounter{problema}%
+  \noindent\textcolor{verdeEjercicio}{\textbf{PROBLEMA \theproblema}}\par\nopagebreak
+  \begin{tcolorbox}[enhanced,breakable,colback=fondoEnunciado,colframe=verdeEjercicio,boxrule=0.55pt,arc=1mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=2pt,after skip=8pt]#1\end{tcolorbox}\nopagebreak
+  \textbf{Solución:}\par\nopagebreak}
+\newcommand{\apartado}[1]{\par\medskip\textbf{#1)}\;}
+\pgfplotsset{curva/.style={width=0.31\textwidth,height=5.1cm,axis lines=middle,grid=both,minor tick num=1,major grid style={gray!28},minor grid style={gray!12},xlabel={$x$},ylabel={$y$},tick label style={font=\scriptsize},label style={font=\small},samples=160,axis equal image}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large Análisis Matemático III\par}
+\vspace{2.6cm}
+{\Huge\bfseries TEMA 4\par}
+\vspace{0.8cm}
+{\LARGE\bfseries SOLUCIÓN DE\par\medskip LOS PROBLEMAS\par}
+\vspace{1.2cm}
+{\Large Integrales curvilíneas\par}
+\vfill
+{\large Curso 2026--2027\par}
+\end{titlepage}
+\setcounter{page}{1}
+
+\problema{Evalúa $\displaystyle\int_C(x+y)\dd s$ cuando $C$ es el segmento rectilíneo que va del punto $(0,0)$ al punto $(1,1)$. Utiliza varias parametrizaciones y compara los resultados.}
+Utilizaremos primero la parametrización $\vec r(t)=(t,t)$, con $t\in[0,1]$.
+\[
+\vec r\,'(t)=(1,1)\Longrightarrow \norm{\vec r\,'(t)}=\sqrt2.
+\]
+\[
+\int_C(x+y)\dd s=\int_0^1(t+t)\sqrt2\dd t=\sqrt2[t^2]_0^1=\sqrt2.
+\]
+Otra parametrización regular de la misma curva es $\vec r_2(t)=(t/2,t/2)$, con $t\in[0,2]$.
+\[
+\norm{\vec r_2\,'(t)}=\sqrt{\frac14+\frac14}=\frac{\sqrt2}{2}
+\Longrightarrow \int_C(x+y)\dd s=\frac{\sqrt2}{2}\int_0^2t\dd t=\sqrt2.
+\]
+Si invertimos el recorrido mediante $\vec r_3(t)=(1-t,1-t)$, $t\in[0,1]$, obtenemos:
+\[
+\int_C(x+y)\dd s=\sqrt2\int_0^1(2-2t)\dd t=\sqrt2[2t-t^2]_0^1=\sqrt2.
+\]
+Por lo tanto, el resultado no depende de la parametrización ni del sentido de recorrido.
+
+\problema{Calcula de nuevo $\displaystyle\int_C(x+y)\dd s$ cambiando la curva, de forma que ahora $C$ sea la concatenación del segmento rectilíneo horizontal que va desde $(0,0)$ hasta $(1,0)$ y el segmento vertical desde $(1,0)$ hasta $(1,1)$.}
+Denominaremos $C_1$ y $C_2$ a los dos segmentos, respectivamente.
+\[
+\left.\begin{array}{ll}
+\vec r_1(t)=(t,0)&\vec r_1\,'(t)=(1,0)\\
+\vec r_2(t)=(1,t)&\vec r_2\,'(t)=(0,1)
+\end{array}\right\}\quad t\in[0,1].
+\]
+\begin{center}
+\begin{tikzpicture}[scale=2.1,>=stealth]
+\draw[->] (-.15,0)--(1.35,0) node[right]{$x$};\draw[->] (0,-.15)--(0,1.3) node[above]{$y$};
+\draw[gray,dashed] (0,0)--(1,1);\draw[verdeEjercicio,thick,->] (0,0)--(.55,0);\draw[verdeEjercicio,thick] (.55,0)--(1,0);\draw[verdeEjercicio,thick,->] (1,0)--(1,.55);\draw[verdeEjercicio,thick] (1,.55)--(1,1);
+\node[below left] at (0,0){$(0,0)$};\node[below] at (1,0){$(1,0)$};\node[above right] at (1,1){$(1,1)$};\node[below] at (.5,0){$C_1$};\node[right] at (1,.5){$C_2$};
+\end{tikzpicture}
+\end{center}
+\[
+\int_C(x+y)\dd s=\int_0^1t\dd t+\int_0^1(1+t)\dd t
+=\left[\frac{t^2}{2}\right]_0^1+\left[t+\frac{t^2}{2}\right]_0^1=2.
+\]
+A diferencia del problema anterior, hemos cambiado la curva y no únicamente su parametrización.
+
+\problema{Calcula $\displaystyle\int_C(x^2+y^2+z)\dd s$, donde $\vec r(t)=(\cos(t),\sen(t),t)$ para $t\in[0,2\pi]$.}
+\[
+\vec r\,'(t)=(-\sen(t),\cos(t),1)\Longrightarrow \norm{\vec r\,'(t)}=\sqrt{\sen^2(t)+\cos^2(t)+1}=\sqrt2.
+\]
+\begin{gather*}
+\int_C(x^2+y^2+z)\dd s=\sqrt2\int_0^{2\pi}(\cos^2(t)+\sen^2(t)+t)\dd t\\
+=\sqrt2\left[t+\frac{t^2}{2}\right]_0^{2\pi}=2\sqrt2\pi(1+\pi).
+\end{gather*}
+
+\problema{Calcula $\displaystyle\int_C(xy\dd x+x^2\dd y)$ donde $C$ está dada por $y=x^3$ para $x\in[-1,2]$.}
+Utilizaremos la parametrización predeterminada $\vec r(t)=(t,t^3)$, $t\in[-1,2]$, recorriendo la curva en el sentido de las abscisas crecientes.
+\[
+\dd x=\dd t,\qquad \dd y=3t^2\dd t.
+\]
+\[
+\int_C(xy\dd x+x^2\dd y)=\int_{-1}^2(t^4+3t^4)\dd t
+=\left[\frac{4t^5}{5}\right]_{-1}^2=\frac{132}{5}.
+\]
+
+\problema{Calcula $\displaystyle\int_C(y\dd x+x^2\dd y)$, donde $C$ es el arco de la parábola $y=4x-x^2$ desde $A=(1,3)$ hasta $B=(4,0)$.}
+\[
+\vec r(t)=(t,4t-t^2),\quad t\in[1,4],\qquad \dd x=\dd t,\quad \dd y=(4-2t)\dd t.
+\]
+\begin{gather*}
+\int_C(y\dd x+x^2\dd y)=\int_1^4(4t-t^2+t^2(4-2t))\dd t\\
+=\int_1^4(4t+3t^2-2t^3)\dd t=\left[2t^2+t^3-\frac{t^4}{2}\right]_1^4=-\frac{69}{2}.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\oint_C x\dd x$, donde $C$ es la circunferencia $x^2+y^2=1$.}
+Utilizaremos $\vec r(t)=(\cos(t),\sen(t))$, con $t\in[0,2\pi]$.
+\[
+\oint_C x\dd x=-\int_0^{2\pi}\cos(t)\sen(t)\dd t=\left[\frac{\cos^2(t)}2\right]_0^{2\pi}=0.
+\]
+De manera alternativa, puesto que $x\dd x=\dd(x^2/2)$ y la curva es cerrada, la integral es nula independientemente del sentido de recorrido.
+
+\problema{Calcula $\displaystyle\oint_C(y^2\dd x-x^2\dd y)$, donde $C$ está formada por el segmento horizontal desde el origen hasta $(2,0)$, el segmento vertical hasta $(2,4)$ y el arco $y=x^2$ desde ese punto hasta el origen.}
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=.75cm,>=stealth]
+\draw[->] (-.2,0)--(2.6,0) node[right]{$x$};\draw[->] (0,-.3)--(0,4.7) node[above]{$y$};
+\fill[verdeEjercicio!12] (0,0)--(2,0)--(2,4) plot[domain=2:0,samples=60] (\x,{\x*\x})--cycle;
+\draw[verdeEjercicio,thick,->] (0,0)--(2,0);\draw[verdeEjercicio,thick,->] (2,0)--(2,4);\draw[verdeEjercicio,thick,->] plot[domain=2:0,samples=60] (\x,{\x*\x});
+\node[below] at (1,0){$C_1$};\node[right] at (2,2){$C_2$};\node[left] at (1.45,2.1){$C_3$};\node[above right] at (2,4){$(2,4)$};\node[below] at (2,0){$(2,0)$};
+\end{tikzpicture}
+\end{center}
+Parametrizamos por separado los tres tramos:
+\[
+\begin{array}{ll}
+C_1:\ \vec r_1(t)=(t,0),&t\in[0,2]\\
+C_2:\ \vec r_2(t)=(2,t),&t\in[0,4]\\
+C_3:\ \vec r_3(t)=(2-t,(2-t)^2),&t\in[0,2].
+\end{array}
+\]
+\begin{gather*}
+\int_{C_1}(y^2\dd x-x^2\dd y)=0,\qquad
+\int_{C_2}(y^2\dd x-x^2\dd y)=-\int_0^4 4\dd t=-16.\\
+\int_{C_3}(y^2\dd x-x^2\dd y)=\int_2^0(x^4-2x^3)\dd x
+=\left[\frac{x^5}{5}-\frac{x^4}{2}\right]_2^0=\frac85.
+\end{gather*}
+Luego la integral a lo largo de la curva cerrada vale $0-16+8/5=-72/5$.
+
+\problema{Calcula $\displaystyle\int_C(y\dd x+x\dd y+z\dd z)$, donde $C$ es la hélice $\vec r(t)=(2\cos(t),2\sen(t),t)$, $t\in[0,2\pi]$.}
+\[
+\vec r\,'(t)=(-2\sen(t),2\cos(t),1).
+\]
+\begin{gather*}
+\int_C(y\dd x+x\dd y+z\dd z)=\int_0^{2\pi}(-4\sen^2(t)+4\cos^2(t)+t)\dd t\\
+=\int_0^{2\pi}(4\cos(2t)+t)\dd t
+=\left[2\sen(2t)+\frac{t^2}{2}\right]_0^{2\pi}=2\pi^2.
+\end{gather*}
+También se puede utilizar la función potencial $U(x,y,z)=xy+z^2/2$.
+
+\problema{Determina por separado, sin realizar los cálculos, si las integrales curvilíneas de los campos $\vec F_1(x,y)=(x,y)$, $\vec F_2(x,y)=(-y,x)$ y $\vec F_3(x,y)=(3/4,1/2)$ a lo largo de $\vec r(t)=(\cos(t),\sen(t))$, $t\in[0,\pi]$, son positivas, negativas o nulas.}
+La curva es la semicircunferencia superior recorrida desde $(1,0)$ hasta $(-1,0)$ en sentido antihorario.
+\begin{center}
+\begin{tikzpicture}[scale=1.45,>=stealth]
+\foreach \k in {0,1,2}{
+\begin{scope}[xshift=\k*3.1cm]
+\draw[->,gray] (-1.25,0)--(1.3,0);\draw[->,gray] (0,-.15)--(0,1.4);
+\draw[verdeEjercicio,thick,->] (1,0) arc(0:180:1);
+\foreach \a in {25,65,105,145}{
+\ifnum\k=0 \draw[blue,->] ({cos(\a)},{sin(\a)})--({1.35*cos(\a)},{1.35*sin(\a)});\fi
+\ifnum\k=1 \draw[blue,->] ({cos(\a)},{sin(\a)})--({cos(\a)-.35*sin(\a)},{sin(\a)+.35*cos(\a)});\fi
+\ifnum\k=2 \draw[blue,->] ({cos(\a)},{sin(\a)})--({cos(\a)+.35},{sin(\a)+.233});\fi}
+\node at (0,-.4){$\vec F_{\number\numexpr\k+1\relax}$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item $\vec F_1$: el campo es radial y, por lo tanto, perpendicular a la tangente en todos los puntos. La integral es nula.
+\item $\vec F_2$: el campo es tangente a la circunferencia y tiene el mismo sentido que el recorrido. La integral es positiva.
+\item $\vec F_3$: al ser constante, la contribución vertical ascendente se compensa con la descendente. El desplazamiento horizontal neto es hacia la izquierda y el campo apunta hacia la derecha. La integral es negativa.
+\end{itemize}
+
+\problema{Demuestra que $\vec F(x,y)=(e^x\sen(y)-y,e^x\cos(y)-x-2)$ es conservativo y calcula su función potencial.}
+Las componentes $P$ y $Q$ son de clase $C^1$ en $\R^2$, que es abierto y convexo.
+\[
+P_y=e^x\cos(y)-1=Q_x\Longrightarrow \nabla\times\vec F=\vec 0.
+\]
+Por lo tanto, el campo es conservativo. Buscamos $U$ tal que $\nabla U=\vec F$.
+\begin{gather*}
+U_x=e^x\sen(y)-y\Longrightarrow U=e^x\sen(y)-xy+g(y),\\
+U_y=e^x\cos(y)-x+g'(y)=e^x\cos(y)-x-2\\
+\Longrightarrow g'(y)=-2\Longrightarrow g(y)=-2y+C.
+\end{gather*}
+Luego $U(x,y)=e^x\sen(y)-xy-2y+C$.
+
+\problema{Demuestra que $\vec F(x,y,z)=(e^x\cos(y),-e^x\sen(y),2)$ es conservativo y calcula su función potencial.}
+Las componentes son de clase $C^1$ en $\R^3$, que es abierto y convexo.
+\[
+\left\{\begin{aligned}P_y&=-e^x\sen(y)=Q_x\\P_z&=0=R_x\\Q_z&=0=R_y\end{aligned}\right.
+\Longrightarrow \nabla\times\vec F=\vec 0.
+\]
+Calculamos la función potencial:
+\begin{gather*}
+U_x=e^x\cos(y)\Longrightarrow U=e^x\cos(y)+g(y,z),\\
+U_y=-e^x\sen(y)+g_y(y,z)=-e^x\sen(y)\Longrightarrow g(y,z)=h(z),\\
+U_z=h'(z)=2\Longrightarrow h(z)=2z+C.
+\end{gather*}
+Por lo tanto, $U(x,y,z)=e^x\cos(y)+2z+C$.
+
+\problema{Dado $\vec F(x,y,z)=(3x^2y^2z+5y^3,2x^3yz+15xy^2-7z,x^3y^2-7y+4z^3)$, demuestra que es conservativo y calcula su función potencial asociada.}
+Las componentes polinómicas son de clase $C^1$ en $\R^3$, conjunto abierto y convexo.
+\[
+\left\{\begin{aligned}
+P_y&=6x^2yz+15y^2=Q_x\\
+P_z&=3x^2y^2=R_x\\
+Q_z&=2x^3y-7=R_y
+\end{aligned}\right.\Longrightarrow \nabla\times\vec F=\vec 0.
+\]
+\begin{gather*}
+U_x=3x^2y^2z+5y^3\Longrightarrow U=x^3y^2z+5xy^3+g(y,z),\\
+U_y=2x^3yz+15xy^2+g_y(y,z)=2x^3yz+15xy^2-7z\\
+\Longrightarrow g_y=-7z\Longrightarrow g(y,z)=-7yz+h(z),\\
+U_z=x^3y^2-7y+h'(z)=x^3y^2-7y+4z^3\Longrightarrow h(z)=z^4+C.
+\end{gather*}
+Luego $U(x,y,z)=x^3y^2z+5xy^3-7yz+z^4+C$.
+
+\problema{Calcula $\displaystyle\int_C((2x+5y)\dd x+(5x-3y)\dd y)$ a lo largo de $y=x^2$ desde $(0,0)$ hasta $(1,1)$.}
+Puesto que $P_y=5=Q_x$ y las componentes son de clase $C^1$ en $\R^2$, el campo es conservativo.
+\begin{gather*}
+U_x=2x+5y\Longrightarrow U=x^2+5xy+g(y),\\
+U_y=5x+g'(y)=5x-3y\Longrightarrow g(y)=-\frac32y^2+C.
+\end{gather*}
+\[
+\int_C\vec F\cdot\dd\vec r=U(1,1)-U(0,0)=1+5-\frac32=\frac92.
+\]
+Comprobación: utilizando $\vec r(t)=(t,t^2)$, $t\in[0,1]$,
+\[
+\int_0^1(2t+5t^2+(5t-3t^2)2t)\dd t=[t^2+5t^3-\tfrac32t^4]_0^1=\frac92.
+\]
+
+\problema{Dado $\vec F(x,y,z)=(2x\Ln(y),x^2/y+z^2,2yz)$, calcula su integral curvilínea a lo largo de $\vec r(t)=(t^2,t,t)$ con $t\in[1,e]$.}
+El dominio del campo es $S=\{(x,y,z)\in\R^3\mid y>0\}$, abierto y convexo. La curva está contenida en $S$ y las componentes son de clase $C^1$ en dicho conjunto.
+\[
+P_y=\frac{2x}{y}=Q_x,\qquad P_z=0=R_x,\qquad Q_z=2z=R_y.
+\]
+El campo es conservativo en $S$. Calculamos su función potencial:
+\begin{gather*}
+U_x=2x\Ln(y)\Longrightarrow U=x^2\Ln(y)+g(y,z),\\
+U_y=x^2/y+g_y=x^2/y+z^2\Longrightarrow g=yz^2+h(z),\\
+U_z=2yz+h'(z)=2yz\Longrightarrow h(z)=C.
+\end{gather*}
+Los extremos son $A=(1,1,1)$ y $B=(e^2,e,e)$, luego
+\[
+\int_C\vec F\cdot\dd\vec r=U(B)-U(A)=e^4\Ln(e)+e^3-1=e^4+e^3-1.
+\]
+
+\problema{Calcula $\displaystyle\int_C\frac{((x+y)\sen(x)+\cos(x))\dd x+((x+y)^2+\cos(x))\dd y}{(x+y)^2}$ en estos dos casos: \\ a) $C$ es el segmento rectilíneo desde $A=(\pi,0)$ hasta $B=(0,\pi)$. \\ b) $C$ es el arco de $\sqrt{x}+\sqrt{y}=\sqrt{\pi}$ situado en el primer cuadrante desde $A$ hasta $B$.}
+El campo está definido para $x+y\ne0$. Ambas curvas están contenidas en el semiplano abierto y convexo $S=\{(x,y)\mid x+y>0\}$. En dicho conjunto las componentes son de clase $C^1$.
+\[
+P=\frac{\sen(x)}{x+y}+\frac{\cos(x)}{(x+y)^2},\qquad Q=1+\frac{\cos(x)}{(x+y)^2}.
+\]
+\[
+P_y=-\frac{\sen(x)}{(x+y)^2}-\frac{2\cos(x)}{(x+y)^3}=Q_x.
+\]
+Luego el campo es conservativo en $S$. Observamos que
+\[
+U_x=P\Longrightarrow U=-\frac{\cos(x)}{x+y}+g(y).
+\]
+\[
+U_y=\frac{\cos(x)}{(x+y)^2}+g'(y)=Q\Longrightarrow g'(y)=1\Longrightarrow g(y)=y+C.
+\]
+Por lo tanto, $U(x,y)=y-\cos(x)/(x+y)+C$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=stealth]
+\draw[->] (-.15,0)--(3.8,0) node[right]{$x$};\draw[->] (0,-.15)--(0,3.8) node[above]{$y$};
+\draw[gray,dashed] (-.3,.3)--(.3,-.3) node[right]{$x+y=0$};
+\draw[verdeEjercicio,thick,->] (3.14159,0)--(0,3.14159);
+\draw[blue,thick,->] plot[domain=0:1,samples=60] ({pi*(1-\x)^2},{pi*\x^2});
+\node[below] at (3.14159,0){$A$};\node[left] at (0,3.14159){$B$};\node[above right] at (1.7,1.5){$C_a$};\node[above right] at (.7,.7){$C_b$};
+\end{tikzpicture}
+\end{center}
+\apartado{a} El segmento admite la parametrización $\vec r_a(t)=(\pi(1-t),\pi t)$, $t\in[0,1]$. Se cumple $x+y=\pi>0$.
+\apartado{b} Para el arco podemos utilizar $\vec r_b(t)=(\pi(1-t)^2,\pi t^2)$, $t\in[0,1]$, donde $x+y=\pi((1-t)^2+t^2)>0$.
+En ambos casos, por independencia de la trayectoria,
+\[
+\int_C\vec F\cdot\dd\vec r=U(0,\pi)-U(\pi,0)=\pi-\frac1\pi-\frac1\pi=\pi-\frac2\pi.
+\]
+
+\problema{Calcula $\displaystyle\oint_C\frac{(x+y)\dd x-(x-y)\dd y}{x^2+y^2}$ siendo $C$ la circunferencia centrada en el origen de radio $r=a$ recorrida en sentido positivo.}
+Suponemos $a>0$. El campo no está definido en el origen, por lo que no podemos asegurar que la integral sea nula aunque el campo sea irrotacional fuera de ese punto.
+\[
+\vec r(t)=(a\cos(t),a\sen(t)),\quad t\in[0,2\pi].
+\]
+\begin{gather*}
+\oint_C\frac{(x+y)\dd x-(x-y)\dd y}{x^2+y^2}\\
+=\int_0^{2\pi}\frac{-a^2(\cos(t)+\sen(t))\sen(t)-a^2(\cos(t)-\sen(t))\cos(t)}{a^2}\dd t\\
+=-\int_0^{2\pi}(\sen^2(t)+\cos^2(t))\dd t=-2\pi.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\int_C\left(\frac{-y}{x^2+y^2}\dd x+\frac{x}{x^2+y^2}\dd y\right)$ en los siguientes casos: \\ a) Arco de la circunferencia unidad de $A=(1,0)$ a $B=(0,1)$, en sentido antihorario. \\ b) Arco de $A$ a $D=(-1,0)$, en sentido antihorario. \\ c) Arco de $A$ a $E=(0,-1)$, en sentido antihorario.}
+Utilizaremos $\vec r(t)=(\cos(t),\sen(t))$ en los tres casos, modificando el intervalo de trabajo.
+\[
+\dd x=-\sen(t)\dd t,\qquad \dd y=\cos(t)\dd t.
+\]
+\[
+\int_C\vec F\cdot\dd\vec r=\int_0^b\frac{\sen^2(t)+\cos^2(t)}{\cos^2(t)+\sen^2(t)}\dd t=[t]_0^b=b.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.65,>=stealth]
+\draw[->,gray] (-1.35,0)--(1.4,0) node[right]{$x$};\draw[->,gray] (0,-1.35)--(0,1.4) node[above]{$y$};
+\draw[verdeEjercicio,thick,->] (1,0) arc(0:90:1);\draw[verdeEjercicio,thick,->] (0,1) arc(90:180:1);\draw[verdeEjercicio,thick,->] (-1,0) arc(180:270:1);\draw[gray,dashed] (0,-1) arc(270:360:1);
+\node[right] at (1,0){$A$};\node[above right] at (0,1){$B$};\node[left] at (-1,0){$D$};\node[below right] at (0,-1){$E$};\fill (0,0) circle(1.4pt);
+\end{tikzpicture}
+\end{center}
+\[
+\begin{array}{lll}
+\text{a)}&b=\pi/2&\Longrightarrow\displaystyle\int_C\vec F\cdot\dd\vec r=\pi/2\\[5pt]
+\text{b)}&b=\pi&\Longrightarrow\displaystyle\int_C\vec F\cdot\dd\vec r=\pi\\[5pt]
+\text{c)}&b=3\pi/2&\Longrightarrow\displaystyle\int_C\vec F\cdot\dd\vec r=3\pi/2.
+\end{array}
+\]
+Nota: el campo es irrotacional en $\R^2\setminus\{(0,0)\}$, pero no es conservativo en todo ese conjunto, ya que la integral sobre una vuelta completa vale $2\pi\ne0$.
+
+\problema{Halla la longitud de las curvas dadas por las siguientes expresiones: \\ a) $x(t)=|t|$, $y(t)=|t-1/2|$ para $t\in[-1,1]$. \\ b) $x(t)=a(t-\sen(t))$, $y(t)=a(1-\cos(t))$, donde $a>0$ y $t\in[0,2\pi]$.}
+\apartado{a} Eliminamos los valores absolutos:
+\[
+\vec r(t)=\begin{cases}(-t,1/2-t)&-1\le t<0\\(t,1/2-t)&0\le t<1/2\\(t,t-1/2)&1/2\le t\le1.\end{cases}
+\]
+La curva es regular a trozos. En cada intervalo abierto se tiene $\norm{\vec r\,'(t)}=\sqrt2$.
+\[
+L_C=\int_{-1}^0\sqrt2\dd t+\int_0^{1/2}\sqrt2\dd t+\int_{1/2}^1\sqrt2\dd t=2\sqrt2.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=2,>=stealth]
+\draw[->] (-.1,0)--(1.6,0) node[right]{$x$};\draw[->] (0,-.1)--(0,1.8) node[above]{$y$};
+\draw[verdeEjercicio,thick,->] (1,1.5)--(0,.5);\draw[verdeEjercicio,thick,->] (0,.5)--(.5,0);\draw[verdeEjercicio,thick,->] (.5,0)--(1,.5);
+\foreach \x/\y/\p in {1/1.5/{(-1)},0/.5/{(0)},.5/0/{(1/2)},1/.5/{(1)}}{\fill (\x,\y) circle(1pt);\node[above right] at (\x,\y){$t=\p$};}
+\end{tikzpicture}
+\end{center}
+\apartado{b} La curva es una cicloide. Calculamos la norma del vector derivada:
+\begin{gather*}
+\vec r\,'(t)=(a(1-\cos(t)),a\sen(t)),\\
+\norm{\vec r\,'(t)}=a\sqrt{(1-\cos(t))^2+\sen^2(t)}=a\sqrt{2-2\cos(t)}\\
+=2a|\sen(t/2)|=2a\sen(t/2)\qquad (0\le t\le2\pi).
+\end{gather*}
+\[
+L_C=2a\int_0^{2\pi}\sen(t/2)\dd t=[-4a\cos(t/2)]_0^{2\pi}=8a.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[->] (-.3,0)--(7,0) node[right]{$x$};\draw[->] (0,-.2)--(0,2.6) node[above]{$y$};
+\draw[verdeEjercicio,thick] plot[domain=0:360,samples=100] ({\x*pi/180-sin(\x)},{1-cos(\x)});
+\node[below] at (6.283,0){$2\pi a$};\node[left] at (0,2){$2a$};\draw[gray,dashed] (0,2)--(3.14159,2);
+\end{tikzpicture}
+\end{center}
+
+\problema{Calcula la longitud de la curva dada por $\vec r(t)=(\cos(t),\sen(t),\frac23t^{3/2})$ para $t\in[0,4\pi]$.}
+\[
+\vec r\,'(t)=(-\sen(t),\cos(t),\sqrt t)\Longrightarrow\norm{\vec r\,'(t)}=\sqrt{1+t}.
+\]
+\[
+L_C=\int_0^{4\pi}(1+t)^{1/2}\dd t=\left[\frac23(1+t)^{3/2}\right]_0^{4\pi}=\frac23\left((1+4\pi)^{3/2}-1\right).
+\]
+
+\problema{Calcula la longitud de la astroide de ecuación $x^{2/3}+y^{2/3}=a^{2/3}$, con $a>0$.}
+Utilizaremos la parametrización $\vec r(t)=(a\cos^3(t),a\sen^3(t))$, con $t\in[0,2\pi]$, puesto que
+\[
+(a\cos^3(t))^{2/3}+(a\sen^3(t))^{2/3}=a^{2/3}(\cos^2(t)+\sen^2(t))=a^{2/3}.
+\]
+Por simetría basta con calcular la longitud del arco situado en el primer cuadrante y multiplicar el resultado por 4.
+\begin{gather*}
+\vec r\,'(t)=(-3a\cos^2(t)\sen(t),3a\sen^2(t)\cos(t)),\\
+\norm{\vec r\,'(t)}=3a\sqrt{\cos^4(t)\sen^2(t)+\sen^4(t)\cos^2(t)}=3a|\sen(t)\cos(t)|.
+\end{gather*}
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[->] (-1.3,0)--(1.35,0) node[right]{$x$};\draw[->] (0,-1.3)--(0,1.35) node[above]{$y$};
+\draw[gray,thick] plot[domain=0:360,samples=160] ({cos(\x)^3},{sin(\x)^3});\draw[verdeEjercicio,very thick] plot[domain=0:90,samples=60] ({cos(\x)^3},{sin(\x)^3});
+\node[below] at (1,0){$a$};\node[left] at (0,1){$a$};
+\end{tikzpicture}
+\end{center}
+\[
+L_C=4\int_0^{\pi/2}3a\sen(t)\cos(t)\dd t=6a[\sen^2(t)]_0^{\pi/2}=6a.
+\]
+
+\problema{Calcula la longitud de la curva dada por $r=1+\cos(\theta)$ con $\theta\in[0,2\pi]$.}
+Aplicamos la fórmula de longitud en coordenadas polares:
+\begin{gather*}
+L_C=\int_0^{2\pi}\sqrt{r^2(\theta)+(r'(\theta))^2}\dd\theta
+=\int_0^{2\pi}\sqrt{(1+\cos(\theta))^2+\sen^2(\theta)}\dd\theta\\
+=\int_0^{2\pi}\sqrt{2+2\cos(\theta)}\dd\theta=2\int_0^{2\pi}|\cos(\theta/2)|\dd\theta.
+\end{gather*}
+El coseno de $\theta/2$ es no negativo entre 0 y $\pi$ y no positivo entre $\pi$ y $2\pi$.
+\[
+L_C=2\int_0^\pi\cos(\theta/2)\dd\theta-2\int_\pi^{2\pi}\cos(\theta/2)\dd\theta
+=4+4=8.
+\]
+
+\problema{Calcula la longitud de la espiral dada por $r=\theta$ entre $\theta=0$ y $\theta=2\pi$.}
+\[
+L_C=\int_0^{2\pi}\sqrt{\theta^2+1}\dd\theta.
+\]
+Para calcular la integral podemos utilizar el cambio $\theta=\sinh(u)$, de modo que $\dd\theta=\cosh(u)\dd u$ y $\sqrt{1+\theta^2}=\cosh(u)$.
+\begin{gather*}
+\int\sqrt{1+\theta^2}\dd\theta=\int\cosh^2(u)\dd u=\frac12\int(1+\cosh(2u))\dd u\\
+=\frac12(u+\sinh(u)\cosh(u))+C\\
+=\frac12\left(\Ln(\theta+\sqrt{1+\theta^2})+\theta\sqrt{1+\theta^2}\right)+C.
+\end{gather*}
+Por lo tanto,
+\[
+L_C=\pi\sqrt{1+4\pi^2}+\frac12\Ln(2\pi+\sqrt{1+4\pi^2}).
+\]
+
+\problema{Calcula $\displaystyle\int_C\dd s$, $\displaystyle\int_C\dd x$, $\displaystyle\int_C\dd y$ si $C$ tiene parametrización $\vec r(t)=(\sen(t),\cos(t))$ desde $A=(0,1)$ hasta $(1,0)$. Proporciona una interpretación geométrica.}
+Consideraremos el arco del primer cuadrante recorrido una sola vez, es decir, $t\in[0,\pi/2]$. El enunciado no fija el intervalo; si se añadieran vueltas completas, la longitud aumentaría en $2\pi$ por cada vuelta, pero los desplazamientos no cambiarían.
+\[
+\vec r\,'(t)=(\cos(t),-\sen(t)),\quad \norm{\vec r\,'(t)}=1.
+\]
+\[
+\int_C\dd s=\int_0^{\pi/2}\dd t=\frac\pi2,\quad
+\int_C\dd x=[\sen(t)]_0^{\pi/2}=1,\quad
+\int_C\dd y=[\cos(t)]_0^{\pi/2}=-1.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=2,>=stealth]
+\draw[->] (-.15,0)--(1.4,0) node[right]{$x$};\draw[->] (0,-.15)--(0,1.4) node[above]{$y$};\draw[verdeEjercicio,thick,->] (0,1) arc(90:0:1);
+\draw[blue,thick,->] (0,-.1)--(1,-.1) node[midway,below]{$\Delta x=1$};\draw[red,thick,->] (-.12,1)--(-.12,0) node[midway,left]{$\Delta y=-1$};
+\node[above] at (0,1){$A$};\node[above right] at (1,0){$B$};
+\end{tikzpicture}
+\end{center}
+La primera integral es la longitud del arco. Las otras dos representan los desplazamientos netos en las direcciones de los ejes $X$ e $Y$. Sus valores absolutos coinciden aquí con las longitudes de las proyecciones, ya que ambas coordenadas son monótonas.
+
+\problema{Calcula el área de la superficie lateral sobre la curva $x^2+y^2=1$ y bajo la superficie $z=x+y$ desde $A=(1,0)$ hasta $B=(0,1)$.}
+Consideramos el arco del primer cuadrante, en el que $x+y\ge0$. Utilizaremos $\vec r(t)=(\cos(t),\sen(t))$, $t\in[0,\pi/2]$.
+\[
+\norm{\vec r\,'(t)}=1\Longrightarrow
+\text{Área}=\int_C(x+y)\dd s=\int_0^{\pi/2}(\cos(t)+\sen(t))\dd t
+=[\sen(t)-\cos(t)]_0^{\pi/2}=2.
+\]
+Nota: el enunciado no especifica explícitamente el arco; se ha elegido el arco menor, donde la altura de la pared es no negativa.
+
+\problema{Calcula el área lateral de la valla que tiene como base el arco $C$ en el primer cuadrante de la astroide $x^{2/3}+y^{2/3}=3$ y como altura $z=1+y/3$.}
+Comparando con la ecuación general de la astroide, obtenemos $a^{2/3}=3\Longrightarrow a=3\sqrt3$.
+\[
+\vec r(t)=(a\cos^3(t),a\sen^3(t)),\quad t\in[0,\pi/2],\quad \norm{\vec r\,'(t)}=3a\sen(t)\cos(t).
+\]
+\begin{gather*}
+\text{Área}=\int_C(1+y/3)\dd s=\int_0^{\pi/2}\left(1+\frac a3\sen^3(t)\right)3a\sen(t)\cos(t)\dd t\\
+=\left[\frac{3a}{2}\sen^2(t)+\frac{a^2}{5}\sen^5(t)\right]_0^{\pi/2}=\frac{9\sqrt3}{2}+\frac{27}{5}.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\int_Cxy^2\dd s$, $\displaystyle\int_Cxy^2\dd x$ y $\displaystyle\int_Cxy^2\dd y$ si $C$ es el cuarto de circunferencia parametrizado por $\vec r(t)=(4\cos(t),4\sen(t))$, $t\in[0,\pi/2]$. Proporciona una interpretación geométrica.}
+\[
+\vec r\,'(t)=(-4\sen(t),4\cos(t))\Longrightarrow \norm{\vec r\,'(t)}=4.
+\]
+\begin{gather*}
+\int_Cxy^2\dd s=256\int_0^{\pi/2}\cos(t)\sen^2(t)\dd t=\frac{256}{3}[\sen^3(t)]_0^{\pi/2}=\frac{256}{3}.\\
+\int_Cxy^2\dd x=-256\int_0^{\pi/2}\cos(t)\sen^3(t)\dd t=-64[\sen^4(t)]_0^{\pi/2}=-64.\\
+\int_Cxy^2\dd y=256\int_0^{\pi/2}\cos^2(t)\sen^2(t)\dd t\\
+=64\int_0^{\pi/2}\sen^2(2t)\dd t=32\int_0^{\pi/2}(1-\cos(4t))\dd t=16\pi.
+\end{gather*}
+Como $xy^2\ge0$ en el arco, la primera integral representa el área de la pared vertical de altura $xy^2$. Las otras dos son las áreas con signo de las proyecciones sobre los planos $XZ$ e $YZ$, respectivamente. El signo negativo de la segunda se debe a que $x$ decrece durante el recorrido, mientras que $y$ crece.
+
+\problema{Calcula la masa de un alambre dado por $\vec r(t)=(t,2\cos(t),2\sen(t))$, $t\in[0,\pi/2]$, si la densidad es $\mu(x,y,z)=e^x+yz$.}
+\[
+\vec r\,'(t)=(1,-2\sen(t),2\cos(t))\Longrightarrow\norm{\vec r\,'(t)}=\sqrt5.
+\]
+\begin{gather*}
+m(C)=\int_C\mu(x,y,z)\dd s=\sqrt5\int_0^{\pi/2}(e^t+4\cos(t)\sen(t))\dd t\\
+=\sqrt5[e^t+2\sen^2(t)]_0^{\pi/2}=\sqrt5(e^{\pi/2}+1).
+\end{gather*}
+
+\problema{Calcula la masa de un alambre dado por la intersección de las superficies $y^2+z^2=1$ y $x-z=1$ en el primer octante cuya densidad es $\mu(x,y,z)=yz$.}
+La proyección de la curva sobre el plano $YZ$ es el cuarto de circunferencia de radio unidad. Elegimos $y=\cos(t)$ y $z=\sen(t)$. Puesto que $x=1+z$, obtenemos:
+\[
+\vec r(t)=(1+\sen(t),\cos(t),\sen(t)),\quad t\in[0,\pi/2].
+\]
+\[
+\vec r\,'(t)=(\cos(t),-\sen(t),\cos(t))\Longrightarrow\norm{\vec r\,'(t)}=\sqrt{1+\cos^2(t)}.
+\]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[view={125}{25},width=8cm,height=5.5cm,axis lines=center,xlabel=$x$,ylabel=$y$,zlabel=$z$,xmin=0,xmax=2.3,ymin=0,ymax=1.3,zmin=0,zmax=1.3,ticks=none]
+\addplot3[verdeEjercicio,very thick,domain=0:90,samples=60,samples y=0] ({1+sin(x)},{cos(x)},{sin(x)});
+\addplot3[gray,dashed,domain=0:90,samples=60,samples y=0] (0,{cos(x)},{sin(x)});
+\addplot3[gray,dashed] coordinates {(0,1,0) (1,1,0)};\addplot3[gray,dashed] coordinates {(0,0,1) (2,0,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+m(C)=\int_0^{\pi/2}\cos(t)\sen(t)\sqrt{1+\cos^2(t)}\dd t\\
+\overset{u=1+\cos^2(t)}{=}-\frac12\int_2^1\sqrt u\dd u
+=-\frac13[u^{3/2}]_2^1=\frac{2\sqrt2-1}{3}.
+\end{gather*}
+
+\problema{Calcula el trabajo realizado por $\vec F(x,y,z)=(2x,-2y,1)$ sobre una partícula que recorre $\vec r(t)=(\cos(t),\sen(t),t)$ desde $A=(1,0,0)$ hasta $B=(-1,0,\pi)$.}
+El campo es conservativo en $\R^3$, puesto que es el gradiente de la función
+\[
+U(x,y,z)=x^2-y^2+z\Longrightarrow\nabla U=(2x,-2y,1)=\vec F.
+\]
+\[
+\text{Trabajo}=U(B)-U(A)=(1+\pi)-1=\pi.
+\]
+Comprobación: utilizando $t\in[0,\pi]$,
+\begin{gather*}
+\int_0^\pi(2\cos(t),-2\sen(t),1)\cdot(-\sen(t),\cos(t),1)\dd t\\
+=\int_0^\pi(1-2\sen(2t))\dd t=[t+\cos(2t)]_0^\pi=\pi.
+\end{gather*}
+
+\problema{Calcula el trabajo necesario para mover un objeto a lo largo de $\vec r(t)=(t^2,t,t^4)$, $t\in[0,1]$, en el campo $\vec F(x,y,z)=(yz,xy,xz)$.}
+\[
+\vec r\,'(t)=(2t,1,4t^3),\qquad \vec F(\vec r(t))=(t^5,t^3,t^6).
+\]
+\begin{gather*}
+\text{Trabajo del campo}=\int_0^1(t^5,t^3,t^6)\cdot(2t,1,4t^3)\dd t\\
+=\int_0^1(2t^6+t^3+4t^9)\dd t
+=\left[\frac{2t^7}{7}+\frac{t^4}{4}+\frac{2t^{10}}5\right]_0^1=\frac{131}{140}.
+\end{gather*}
+Nota: si se interpreta el trabajo necesario como el de una fuerza externa que compensa exactamente al campo, su valor es el opuesto.
+
+\problema{Calcula el trabajo que realiza el campo $\vec F(x,y,z)=(P,Q,R)$, con $P=ze^x\cos(y)$, $Q=z-ze^x\sen(y)$ y $R=e^x\cos(y)+y+4z$, sobre un punto material que se desplaza a lo largo de una curva regular cualquiera desde $A=(1,\pi/2,-1)$ hasta $B=(0,\pi,1)$.}
+Como no se especifica la trayectoria, estudiaremos si el campo es conservativo. Las componentes son de clase $C^1$ en $\R^3$, que es abierto y convexo.
+\[
+\left\{\begin{aligned}
+P_y&=-ze^x\sen(y)=Q_x\\
+P_z&=e^x\cos(y)=R_x\\
+Q_z&=1-e^x\sen(y)=R_y
+\end{aligned}\right.\Longrightarrow \nabla\times\vec F=\vec0.
+\]
+Calculamos la función potencial:
+\begin{gather*}
+U_x=ze^x\cos(y)\Longrightarrow U=ze^x\cos(y)+g(y,z),\\
+U_y=-ze^x\sen(y)+g_y=z-ze^x\sen(y)\Longrightarrow g=yz+h(z),\\
+U_z=e^x\cos(y)+y+h'(z)=e^x\cos(y)+y+4z\Longrightarrow h(z)=2z^2+C.
+\end{gather*}
+Luego $U=ze^x\cos(y)+yz+2z^2+C$ y el trabajo es independiente de la trayectoria.
+\[
+\text{Trabajo}=U(B)-U(A)=(-1+\pi+2)-\left(0-\frac\pi2+2\right)=\frac{3\pi}{2}-1.
+\]
+
+\problema{Calcula la circulación del campo $\vec F(x,y)=(-y,x)$ respecto a la circunferencia unitaria centrada en el origen y orientada en sentido antihorario.}
+\[
+\vec r(t)=(\cos(t),\sen(t)),\quad t\in[0,2\pi],\qquad\vec r\,'(t)=(-\sen(t),\cos(t)).
+\]
+\begin{gather*}
+\text{Circulación}=\oint_C\vec F\cdot\dd\vec r
+=\int_0^{2\pi}(-\sen(t),\cos(t))\cdot(-\sen(t),\cos(t))\dd t\\
+=\int_0^{2\pi}(\sen^2(t)+\cos^2(t))\dd t=2\pi.
+\end{gather*}
+La circulación es positiva porque el campo es tangente a la circunferencia y tiene el mismo sentido que su orientación.
+
+\problema{Calcula la circulación del campo $\vec F(x,y)=(-y^2,x^2)$ respecto a la curva cerrada formada por la concatenación de la semicircunferencia $\vec r_1(t)=(a\cos(t),a\sen(t))$, $t\in[0,\pi]$, y el segmento $\vec r_2(t)=(t,0)$ desde $t=-a$ hasta $t=a$.}
+Consideramos $a>0$. Calculamos por separado la circulación a lo largo de cada tramo.
+\[
+\vec r_1\,'(t)=(-a\sen(t),a\cos(t)),\qquad\vec r_2\,'(t)=(1,0).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.8,>=stealth]
+\draw[->,gray] (-1.4,0)--(1.4,0) node[right]{$x$};\draw[->,gray] (0,-.2)--(0,1.35) node[above]{$y$};
+\fill[verdeEjercicio!12] (1,0) arc(0:180:1)--cycle;
+\draw[verdeEjercicio,thick,->] (1,0) arc(0:180:1);\draw[verdeEjercicio,thick,->] (-1,0)--(1,0);\node[above right] at (.7,.7){$C_1$};\node[below] at (.1,0){$C_2$};\node[below] at (-1,0){$-a$};\node[below] at (1,0){$a$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+\int_{C_1}\vec F\cdot\dd\vec r=a^3\int_0^\pi(\sen^3(t)+\cos^3(t))\dd t\\
+=a^3\left[-\cos(t)+\frac{\cos^3(t)}3+\sen(t)-\frac{\sen^3(t)}3\right]_0^\pi=\frac{4a^3}{3},\\
+\int_{C_2}\vec F\cdot\dd\vec r=\int_{-a}^a(0,t^2)\cdot(1,0)\dd t=0.
+\end{gather*}
+Luego la circulación es $4a^3/3$.
+
+\problema{Calcula la circulación del campo $\vec F(x,y)=(x+y,2y-x^2)$ respecto a la elipse $4x^2+y^2=4$ recorrida en sentido antihorario e interpreta el resultado.}
+La elipse tiene semiejes 1 y 2, por lo que utilizaremos la parametrización $\vec r(t)=(\cos(t),2\sen(t))$, $t\in[0,2\pi]$.
+\begin{gather*}
+\vec r\,'(t)=(-\sen(t),2\cos(t)),\\
+\vec F(\vec r(t))=(\cos(t)+2\sen(t),4\sen(t)-\cos^2(t)).
+\end{gather*}
+\begin{gather*}
+\oint_C\vec F\cdot\dd\vec r=\int_0^{2\pi}(7\sen(t)\cos(t)-2\sen^2(t)-2\cos^3(t))\dd t\\
+=\left[\frac72\sen^2(t)-t+\frac{\sen(2t)}2-2\sen(t)+\frac23\sen^3(t)\right]_0^{2\pi}=-2\pi.
+\end{gather*}
+La circulación es negativa, por lo que el fluido tiende, en promedio, a circular en sentido contrario al recorrido antihorario de la elipse.
+
+\problema{Calcula el flujo del campo $\vec F(x,y)=(2x,2y)$ a través de la circunferencia unitaria centrada en el origen, orientada en sentido antihorario y considerando la normal exterior.}
+\[
+\vec r(t)=(\cos(t),\sen(t)),\quad t\in[0,2\pi],\qquad\vec r\,'(t)=(-\sen(t),\cos(t)).
+\]
+Al recorrer la curva en sentido antihorario, la normal exterior se obtiene girando el vector tangente $90^\circ$ en sentido horario:
+\[
+\vec n(t)=(y'(t),-x'(t))=(\cos(t),\sen(t)),\qquad \vec N\dd s=\vec n(t)\dd t.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=stealth]
+\draw[->,gray] (-1.65,0)--(1.65,0) node[right]{$x$};\draw[->,gray] (0,-1.65)--(0,1.65) node[above]{$y$};
+\draw[verdeEjercicio,thick] (0,0) circle(1);\draw[verdeEjercicio,thick,->] (1,0) arc(0:50:1);
+\foreach \a in {0,45,...,315}{\draw[blue,->,thick] ({cos(\a)},{sin(\a)})--({1.45*cos(\a)},{1.45*sin(\a)});}
+\node[above right] at (1.05,1.05){$\vec n$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+\text{Flujo}=\oint_C\vec F\cdot\vec N\dd s
+=\int_0^{2\pi}(2\cos(t),2\sen(t))\cdot(\cos(t),\sen(t))\dd t\\
+=2\int_0^{2\pi}(\cos^2(t)+\sen^2(t))\dd t=4\pi.
+\end{gather*}
+El flujo saliente es positivo: sale más fluido del recinto del que entra.
+
+\problema{Calcula el flujo del campo $\vec F(x,y)=(x+y,2y)$ a través del segmento que va desde $(0,0)$ hasta $(2,3)$, considerando la normal $\vec n(t)=(y'(t),-x'(t))$.}
+\[
+\vec r(t)=(2t,3t),\quad t\in[0,1],\qquad \vec r\,'(t)=(2,3),\quad\vec n(t)=(3,-2).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.64,>=stealth]
+\draw[->] (-.3,0)--(3.4,0) node[right]{$x$};\draw[->] (0,-.3)--(0,3.8) node[above]{$y$};
+\draw[verdeEjercicio,thick,->] (0,0)--(2,3) node[above]{$(2,3)$};\draw[blue,thick,->] (1,1.5)--(2.2,.7) node[right]{$\vec n$};\node[below left] at (0,0){$(0,0)$};
+\end{tikzpicture}
+\end{center}
+Puesto que $\vec N=\vec n/\sqrt{13}$ y $\dd s=\sqrt{13}\dd t$, se tiene $\vec N\dd s=\vec n\dd t$.
+\begin{gather*}
+\text{Flujo}=\int_0^1\vec F(\vec r(t))\cdot\vec n(t)\dd t
+=\int_0^1(5t,6t)\cdot(3,-2)\dd t\\
+=\int_0^1(15t-12t)\dd t=\left[\frac{3t^2}{2}\right]_0^1=\frac32.
+\end{gather*}
+\end{document}

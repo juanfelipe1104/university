@@ -1,1951 +1,601 @@
 \documentclass[11pt,a4paper]{article}
-
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish]{babel}
-\usepackage{amsmath,amssymb,mathtools}
-\usepackage{geometry}
-\usepackage{lmodern}
-\usepackage{microtype}
-
-\geometry{margin=2.4cm}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.45em}
-
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{amsmath}
+\usepackage[charter]{mathdesign}
+\usepackage{noto-sans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=15mm,right=15mm,top=19mm,bottom=19mm,headheight=15pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem,cancel,mathtools,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{verdeEjercicio}{HTML}{008744}
+\definecolor{fondoEnunciado}{HTML}{F7F7F7}
+\providecommand{\sen}{\operatorname{sen}}
+\providecommand{\Ln}{\operatorname{Ln}}
+\DeclareMathOperator{\rg}{rg}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\sen}{\operatorname{sen}}
-
-\title{Soluciones Tema 1: Conceptos básicos de cálculo vectorial}
-\author{Juan Rodriguez}
-\date{}
-
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Tema 1 - Conceptos básicos de cálculo vectorial}
+\fancyhead[R]{\small Solución de los problemas}
+\fancyfoot[L]{\small Análisis Matemático III}
+\fancyfoot[R]{\small Pág. \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcounter{problema}
+\newcommand{\problema}[1]{\par\addvspace{10pt}\Needspace{125pt}\refstepcounter{problema}%
+  \noindent\textcolor{verdeEjercicio}{\textbf{PROBLEMA \theproblema}}\par\nopagebreak
+  \begin{tcolorbox}[enhanced,breakable,colback=fondoEnunciado,colframe=verdeEjercicio,boxrule=0.55pt,arc=1mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=2pt,after skip=8pt]#1\end{tcolorbox}\nopagebreak
+  \textbf{Solución:}\par\nopagebreak}
+\newcommand{\apartado}[1]{\par\medskip\textbf{#1)}\;}
+\pgfplotsset{curva/.style={width=0.31\textwidth,height=5.1cm,axis lines=middle,grid=both,minor tick num=1,major grid style={gray!28},minor grid style={gray!12},xlabel={$x$},ylabel={$y$},tick label style={font=\scriptsize},label style={font=\small},samples=160,axis equal image}}
 \begin{document}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large Análisis Matemático III\par}
+\vspace{2.6cm}
+{\Huge\bfseries TEMA 1\par}
+\vspace{0.8cm}
+{\LARGE\bfseries SOLUCIÓN DE\par\medskip LOS PROBLEMAS\par}
+\vspace{1.2cm}
+{\Large Conceptos básicos de cálculo vectorial\par}
+\vfill
+{\large Curso 2026--2027\par}
+\end{titlepage}
+\setcounter{page}{1}
 
-\maketitle
-
-\section{Ejercicio 1}
-
-Obtén la forma implícita de la curva cuya parametrización es
-
-\[
-\alpha(t)=(t^2-4,4t).
-\]
-
-\subsection{Solución}
-
-La parametrización es:
-
-\[
-\alpha(t)=(t^2-4,4t).
-\]
-
-\[
-x(t) = t^2-4 \quad y(t) = 4t 
-\]
-
-De:
-
-\[
-y=4t
-\]
-
-se obtiene:
-
-\[
-t=\frac{y}{4}.
-\]
-
-\[
-x=\frac{y^2}{16}-4.
-\]
-
-Por tanto:
-
-\[
-\boxed{y^2=16(x+4)}
-\]
-
-\section{Ejercicio 2}
-
-Determina la expresión implícita de la curva parametrizada por
-
-\[
-\alpha(t)=(\sec(t),\tan(t)).
-\]
-
-\subsection{Solución}
-
-La parametrización es:
-
-\[
-\alpha(t)=(\sec t,\tan t).
-\]
-
-\[
-\text{Usamos: } \quad \boxed{\sec^2t-\tan^2t=1} \rightarrow x^2-y^2=1
-\]
-
-\[
-\boxed{x^2-y^2=1}
-\]
-
-\section{Ejercicio 3}
-
-Determina los puntos dobles de la curva
-
-\[
-x^2(x-y)+y^2=0
-\]
-
-y analiza de qué tipo son.
-
-\subsection{Solución}
-
-Sea:
-
-\[
-F(x,y)=x^2(x-y)+y^2.
-\]
-
-Los puntos singulares verifican:
-
-\[
-F=F_x=F_y=0.
-\]
-
-Se tiene:
-
-\[
-F_x=3x^2-2xy,
-\]
-
-\[
-F_y=-x^2+2y.
-\]
-
-La única solución es:
-
-\[
-\boxed{(0,0)}
-\]
-
-La matriz hessiana en el origen es:
-
-\[
-H_F(0,0)
-=
-\begin{pmatrix}
-0&0\\
-0&2
-\end{pmatrix}
-\]
-
-y:
-
-\[
-|H_F(0,0)|=0.
-\]
-
-Además, la ecuación puede verse como una cuadrática en \(y\):
-
-\[
-y^2-x^2y+x^3=0.
-\]
-
-Su discriminante es:
-
-\[
-\Delta
-=
-x^4-4x^3
-=
-x^3(x-4).
-\]
-
-Para \(x<0\) suficientemente próximo a \(0\) existen dos ramas reales que llegan al origen con la misma tangente:
-
-\[
-y=0.
-\]
-
-Por tanto:
-
-\[
-\boxed{
-(0,0)\text{ es una cúspide}
-}
-\]
-
-\section{Ejercicio 4}
-\subsection{Solución}
-
-Sea:
-
-\[
-F(x,y)
-=
-x^3+x^2+y^2-x-4y+3.
-\]
-
-Las derivadas parciales son:
-
-\[
-F_x=3x^2+2x-1,
-\]
-
-\[
-F_y=2y-4.
-\]
-
-Resolviendo:
-
-\[
-F=F_x=F_y=0
-\]
-
-se obtiene:
-
-\[
-\boxed{
-(-1,2)
-}
-\]
-
-La matriz hessiana es:
-
-\[
-H_F=
-\begin{pmatrix}
-6x+2&0\\
-0&2
-\end{pmatrix}.
-\]
-
-En el punto singular:
-
-\[
-|H_F(-1,2)|
-=
-(-4)(2)
-=
--8<0.
-\]
-
-Por tanto:
-
-\[
-\boxed{
-(-1,2)\text{ es un nodo}
-}
-\]
-
-\section{Ejercicio 5}
-\subsection{Solución}
-
-Sea:
-
-\[
-F(x,y)
-=
-x^3+y^3-3axy,
-\qquad
-a\neq0.
-\]
-
-Se tiene:
-
-\[
-F_x=3x^2-3ay,
-\]
-
-\[
-F_y=3y^2-3ax.
-\]
-
-La única solución de:
-
-\[
-F=F_x=F_y=0
-\]
-
-es:
-
-\[
-\boxed{(0,0)}
-\]
-
-La matriz hessiana en el origen es:
-
-\[
-H_F(0,0)
-=
-\begin{pmatrix}
-0&-3a\\
--3a&0
-\end{pmatrix}.
-\]
-
-Por tanto:
-
-\[
-|H_F(0,0)|
-=
--9a^2<0.
-\]
-
-Así:
-
-\[
-\boxed{
-(0,0)\text{ es un nodo}
-}
-\]
-
-\section{Ejercicio 6}
-\subsection{Solución}
-
-Sea:
-
-\[
-F(x,y)
-=
-y^3-x^3-ax^2,
-\qquad
-a\neq0.
-\]
-
-Las derivadas parciales son:
-
-\[
-F_x=-3x^2-2ax,
-\]
-
-\[
-F_y=3y^2.
-\]
-
-El único punto singular perteneciente a la curva es:
-
-\[
-\boxed{(0,0)}
-\]
-
-La parte de menor grado de la ecuación es:
-
-\[
--ax^2=0.
-\]
-
-Por tanto, la tangente en el origen es doble:
-
-\[
-x=0.
-\]
-
-Además, la curva puede escribirse como:
-
-\[
-y^3=x^2(x+a),
-\]
-
-por lo que existen puntos reales de la curva arbitrariamente próximos al origen.
-
-Así:
-
-\[
-\boxed{
-(0,0)\text{ es una cúspide}
-}
-\]
-
-\section{Ejercicio 7}
-\subsection{Solución}
-
-Sea:
-
-\[
-F(x,y)
-=
-y^2-2x^2y-x^4y+2x^4.
-\]
-
-Las derivadas parciales son:
-
-\[
-F_x
-=
--4xy-4x^3y+8x^3,
-\]
-
-\[
-F_y
-=
-2y-2x^2-x^4.
-\]
-
-La única solución de:
-
-\[
-F=F_x=F_y=0
-\]
-
-es:
-
-\[
-\boxed{(0,0)}
-\]
-
-La ecuación es cuadrática en \(y\):
-
-\[
-y^2-(2x^2+x^4)y+2x^4=0.
-\]
-
-Su discriminante es:
-
-\[
-\Delta
-=
-(2x^2+x^4)^2-8x^4
-\]
-
-\[
-=
-x^4(x^4+4x^2-4).
-\]
-
-Para \(x\neq0\) suficientemente próximo a \(0\):
-
-\[
-x^4+4x^2-4<0.
-\]
-
-Por tanto, no existen otros puntos reales de la curva suficientemente próximos al origen.
-
-Así:
-
-\[
-\boxed{
-(0,0)\text{ es un punto aislado}
-}
-\]
-
-\section{Ejercicio 8}
-\subsection{Solución}
-
-\textbf{a)}
-
-\[
-\alpha(t)=(t^3,t^6).
-\]
-
-Se tiene:
-
-\[
-\alpha'(t)
-=
-(3t^2,6t^5).
-\]
-
-En:
-
-\[
-t=0
-\]
-
-se anula:
-
-\[
-\alpha'(0)=(0,0).
-\]
-
-Por tanto:
-
-\[
-\boxed{
-\alpha\text{ no es regular}
-}
-\]
-
-Eliminando el parámetro:
-
-\[
-y=x^2.
-\]
-
-La curva es una parábola y admite, por ejemplo, la parametrización regular:
-
-\[
-\boxed{
-\widetilde\alpha(s)=(s,s^2)
-}
-\]
-
-\textbf{b)}
-
-\[
-\beta(t)=(t^2,t^3).
-\]
-
-Entonces:
-
-\[
-\beta'(t)
-=
-(2t,3t^2).
-\]
-
-Así:
-
-\[
-\beta'(0)=(0,0),
-\]
-
-por lo que:
-
-\[
-\boxed{
-\beta\text{ no es regular}
-}
-\]
-
-Eliminando el parámetro:
-
-\[
-y^2=x^3.
-\]
-
-La curva presenta una cúspide en el origen, por lo que no existe una parametrización regular de toda la curva.
-
-\[
-\boxed{
-\text{La curva no admite una parametrización regular global}
-}
-\]
-
-\textbf{c)}
-
-\[
-\gamma(t)
-=
-(\cos^3t,\sen^3t).
-\]
-
-Se tiene:
-
-\[
-\gamma'(t)
-=
-(-3\cos^2t\sen t,\,
-3\sen^2t\cos t).
-\]
-
-La derivada se anula para:
-
-\[
-t=0,\frac{\pi}{2},\pi,\frac{3\pi}{2},2\pi.
-\]
-
-Por tanto:
-
-\[
-\boxed{
-\gamma\text{ no es regular}
-}
-\]
-
-La curva verifica:
-
-\[
-\boxed{
-x^{2/3}+y^{2/3}=1
-}
-\]
-
-y es una astroide, con cúspides en:
-
-\[
-(\pm1,0),
-\qquad
-(0,\pm1).
-\]
-
-Por tanto:
-
-\[
-\boxed{
-\text{No admite una parametrización regular global}
-}
-\]
-
-\section{Ejercicio 9}
-\subsection{Solución}
-
-Sea:
-
-\[
-\alpha(t)
-=
-(t^3-3t,t^2-4).
-\]
-
-Se tiene:
-
-\[
-x'(t)=3t^2-3,
-\]
-
-\[
-y'(t)=2t.
-\]
-
-La tangente es horizontal cuando:
-
-\[
-y'(t)=0
-\]
-
-y:
-
-\[
-x'(t)\neq0.
-\]
-
-Así:
-
-\[
-t=0
-\]
-
-y el punto es:
-
-\[
-\boxed{
-(0,-4)
-}
-\]
-
-La tangente es vertical cuando:
-
-\[
-x'(t)=0
-\]
-
-y:
-
-\[
-y'(t)\neq0.
-\]
-
-Por tanto:
-
-\[
-t=\pm1.
-\]
-
-Los puntos son:
-
-\[
-\boxed{
-(-2,-3),
-\qquad
-(2,-3)
-}
-\]
-
-\section{Ejercicio 10}
-\subsection{Solución}
-
-La circunferencia unidad puede parametrizarse como:
-
-\[
-\alpha(t)
-=
-(\cos t,\sen t).
-\]
-
-Entonces:
-
-\[
-\alpha'(t)
-=
-(-\sen t,\cos t).
-\]
-
-Sea:
-
-\[
-P=(x_0,y_0)
-=
-(\cos t_0,\sen t_0).
-\]
-
-La recta tangente tiene vector director:
-
-\[
-(-y_0,x_0).
-\]
-
-Por tanto:
-
-\[
-\boxed{
-x_0x+y_0y=1
-}
-\]
-
-\section{Ejercicio 11}
-\subsection{Solución}
-
-La curva:
-
-\[
-y=x^3
-\]
-
-puede parametrizarse como:
-
-\[
-\alpha(t)
-=
-(t,t^3).
-\]
-
-El punto:
-
-\[
-(1,1)
-\]
-
-corresponde a:
-
-\[
-t=1.
-\]
-
-Se tiene:
-
-\[
-\alpha'(t)
-=
-(1,3t^2).
-\]
-
-Por tanto:
-
-\[
-\alpha'(1)
-=
-(1,3).
-\]
-
-La recta tangente es:
-
-\[
-\boxed{
-y-1=3(x-1)
-}
-\]
-
-La pendiente de la normal es:
-
-\[
--\frac13.
-\]
-
-Así:
-
-\[
-\boxed{
-y-1
-=
--\frac13(x-1)
-}
-\]
-
-\section{Ejercicio 12}
-\subsection{Solución}
-
-Una parametrización de la circunferencia es:
-
-\[
-\alpha(t)
-=
-(-1+3\cos t,\,
-1+3\sen t),
-\qquad
-t\in[0,2\pi].
-\]
-
-Su derivada es:
-
-\[
-\alpha'(t)
-=
-(-3\sen t,3\cos t).
-\]
-
-Por tanto:
-
-\[
-\|\alpha'(t)\|
-=
-3.
-\]
-
-La longitud es:
-
-\[
-L
-=
-\int_0^{2\pi}
-3\,dt.
-\]
-
-Así:
-
-\[
-\boxed{
-L=6\pi
-}
-\]
-
-\section{Ejercicio 13}
-\subsection{Solución}
-
-La curva es:
-
-\[
-y=\sqrt{x^3}=x^{3/2},
-\qquad
-x\in[0,3].
-\]
-
-Tomamos:
-
-\[
-\alpha(t)
-=
-(t,t^{3/2}),
-\qquad
-t\in[0,3].
-\]
-
-Entonces:
-
-\[
-\alpha'(t)
-=
-\left(
-1,\frac32\sqrt t
-\right).
-\]
-
-Por tanto:
-
-\[
-L
-=
-\int_0^3
-\sqrt{
-1+\frac94t
-}\,dt.
-\]
-
-Integrando:
-
-\[
-L
-=
-\frac8{27}
-\left[
-\left(
-1+\frac94t
-\right)^{3/2}
-\right]_0^3.
-\]
-
-Así:
-
-\[
-\boxed{
-L
-=
-\frac{31\sqrt{31}-8}{27}
-}
-\]
-
-\section{Ejercicio 14}
-\subsection{Solución}
-
-La esfera es:
-
-\[
-x^2+y^2+z^2=4
-\]
-
-y el plano:
-
-\[
-y+z=2.
-\]
-
-El centro de la circunferencia de intersección es:
-
-\[
-C=(0,1,1).
-\]
-
-Tomamos los vectores ortonormales del plano:
-
-\[
-u=(1,0,0),
-\]
-
-\[
-v=
-\frac1{\sqrt2}(0,1,-1).
-\]
-
-El radio de la circunferencia es:
-
-\[
-\sqrt2.
-\]
-
-Por tanto, una parametrización es:
-
-\[
-\boxed{
-\alpha(t)
-=
-(\sqrt2\cos t,\,
-1+\sen t,\,
-1-\sen t),
-\qquad
-t\in[0,2\pi].
-}
-\]
-
-\section{Ejercicio 15}
-\subsection{Solución}
-
-El cilindro es:
-
+\problema{Obtén la forma implícita de la curva cuya parametrización es $\alpha(t)=(t^2-4,4t)$.}
+Eliminamos el parámetro $t$ de las ecuaciones paramétricas:
 \[
-(x-1)^2+y^2=1.
+\begin{cases}x=t^2-4\\y=4t\end{cases}
+\Longrightarrow t=\frac{y}{4}
+\Longrightarrow x=\left(\frac{y}{4}\right)^2-4
+\Longrightarrow \boxed{y^2-16x-64=0}
 \]
+Puesto que $t$ puede tomar cualquier valor real, todos los puntos de la parábola obtenida pertenecen a la curva.
 
-Tomamos:
-
-\[
-x=1+\cos t,
-\qquad
-y=\sen t.
-\]
-
-La esfera verifica:
-
-\[
-x^2+y^2+z^2=4.
-\]
-
-Como:
-
-\[
-x^2+y^2=2x,
-\]
-
-se obtiene:
-
-\[
-z^2=4-2x
-=
-2-2\cos t
-=
-4\sen^2\frac t2.
-\]
-
-Al tratarse de la semiesfera superior:
-
-\[
-z\geq0.
-\]
-
-Para:
-
-\[
-t\in[0,2\pi],
-\]
-
-se tiene:
-
-\[
-\sen\frac t2\geq0.
-\]
-
-Por tanto:
-
-\[
-\boxed{
-\alpha(t)
-=
-\left(
-1+\cos t,\,
-\sen t,\,
-2\sen\frac t2
-\right),
-\qquad
-t\in[0,2\pi].
-}
-\]
-
-\section{Ejercicio 16}
-\subsection{Solución}
-
-La parametrización es:
-
-\[
-\alpha(t)
-=
-\left(
-t^2-9,\,
-\frac{t^3}{3},\,
-2t
-\right).
-\]
-
-El punto:
-
-\[
-P=(-9,0,0)
-\]
-
-corresponde a:
-
-\[
-t=0.
-\]
-
-El punto:
-
-\[
-Q=(0,9,6)
-\]
-
-corresponde a:
-
-\[
-t=3.
-\]
-
-Se tiene:
-
-\[
-\alpha'(t)
-=
-(2t,t^2,2).
-\]
-
-Por tanto:
-
-\[
-\|\alpha'(t)\|
-=
-\sqrt{
-4t^2+t^4+4
-}
-=
-t^2+2.
-\]
-
-Así:
-
-\[
-L
-=
-\int_0^3
-(t^2+2)\,dt.
-\]
-
-Por tanto:
-
-\[
-\boxed{
-L=15
-}
-\]
-
-\section{Ejercicio 17}
-\subsection{Solución}
-
-Sea:
-
-\[
-\alpha(t)
-=
-(t-\sen t,t,1-\cos t),
-\qquad
-t\in[0,6\pi].
-\]
-
-\textbf{a)}
-
-La derivada es:
-
-\[
-\alpha'(t)
-=
-(1-\cos t,1,\sen t).
-\]
-
-Como la segunda componente es siempre:
-
+\problema{Determina la expresión implícita de la curva parametrizada por $\alpha(t)=(\sec(t),\tan(t))$.}
+Partimos de las ecuaciones paramétricas y de la identidad trigonométrica $1+\tan^2(t)=\sec^2(t)$:
 \[
-1,
+\begin{cases}x=\sec(t)\\y=\tan(t)\end{cases}
+\Longrightarrow x^2=1+y^2\Longrightarrow \boxed{x^2-y^2=1}
 \]
+La curva es una hipérbola. Para cada $y\in\R$ existen valores de $t$ con $\tan(t)=y$ y con ambos signos de $\sec(t)$, de modo que se obtienen las dos ramas de la hipérbola. Los valores $t=\pi/2+k\pi$, con $k\in\mathbb{Z}$, quedan excluidos del dominio de la parametrización.
 
-se tiene:
-
-\[
-\alpha'(t)\neq(0,0,0)
-\]
-
-para todo \(t\).
-
-Por tanto:
-
+\problema{Determina los puntos dobles de la curva $x^2(x-y)+y^2=0$ y analiza de qué tipo son.}
+Sea $F(x,y)=x^3-x^2y+y^2$. Los posibles puntos singulares de la curva deben cumplir simultáneamente $F(x,y)=F_x(x,y)=F_y(x,y)=0$.
 \[
-\boxed{
-\alpha\text{ es regular}
-}
+\begin{cases}F_x(x,y)=3x^2-2xy=0\\F_y(x,y)=-x^2+2y=0\end{cases}
+\Longrightarrow y=\frac{x^2}{2}
+\Longrightarrow x^2(3-x)=0
+\Longrightarrow \begin{cases}x=0\\x=3\end{cases}
 \]
-
-\textbf{b)}
-
-La rapidez es:
-
+Los puntos obtenidos son $(0,0)$ y $(3,9/2)$. Comprobamos cuáles pertenecen a la curva:
 \[
-\|\alpha'(t)\|
-=
-\sqrt{
-(1-\cos t)^2+1+\sen^2t
-}.
+F(0,0)=0\qquad F\left(3,\frac92\right)=27-\frac{81}{2}+\frac{81}{4}=\frac{27}{4}\neq0
 \]
-
-Simplificando:
-
+Calculamos el determinante de la matriz hessiana en el único punto singular:
 \[
-\|\alpha'(t)\|
-=
-\sqrt{
-3-2\cos t
-}.
+H_F(x,y)=\begin{pmatrix}6x-2y&-2x\\-2x&2\end{pmatrix}
+\Longrightarrow |H_F(0,0)|=\begin{vmatrix}0&0\\0&2\end{vmatrix}=0
 \]
-
-Por tanto, la longitud viene dada por:
-
+Para distinguir entre una cúspide y un punto aislado, completamos el cuadrado en la expresión de la curva:
 \[
-\boxed{
-L
-=
-\int_0^{6\pi}
-\sqrt{
-3-2\cos t
-}\,dt
-}
+\left(y-\frac{x^2}{2}\right)^2=\frac{x^4}{4}-x^3=x^3\left(\frac{x}{4}-1\right)
 \]
-
-\section{Ejercicio 18}
-\subsection{Solución}
-
-La parametrización es:
-
+En un entorno del origen, existen dos ramas reales para $x<0$ que llegan al origen, mientras que para $x>0$ suficientemente pequeño no existen puntos de la curva. Las dos ramas tienen la misma tangente $y=0$, puesto que
 \[
-\alpha(t)
-=
-(t^2+1,\,
-2+\ln(t+1),\,
-e^t).
+\frac{y}{x}=\frac{x}{2}\pm\frac{\sqrt{x^3(x/4-1)}}{x}\longrightarrow 0\quad (x\to0^-).
 \]
+Por lo tanto, $(0,0)$ es un punto singular de tipo cúspide.
 
-El punto:
-
+\problema{Determina los puntos dobles de la curva $x^3+x^2+y^2-x-4y+3=0$ y analiza de qué tipo son.}
+Sea $F(x,y)=x^3+x^2+y^2-x-4y+3$. Calculamos los puntos en los que se anulan las dos derivadas parciales:
 \[
-(1,2,1)
+\begin{cases}F_x(x,y)=3x^2+2x-1=0\\F_y(x,y)=2y-4=0\end{cases}
+\Longrightarrow \begin{cases}(3x-1)(x+1)=0\\y=2\end{cases}
+\Longrightarrow \begin{cases}(-1,2)\\(1/3,2)\end{cases}
 \]
-
-corresponde a:
-
+Comprobamos si los puntos pertenecen a la curva:
 \[
-t=0.
+F(-1,2)=0\qquad F\left(\frac13,2\right)=-\frac{32}{27}\neq0
 \]
-
-La derivada es:
-
 \[
-\alpha'(t)
-=
-\left(
-2t,\,
-\frac1{t+1},\,
-e^t
-\right).
+H_F(x,y)=\begin{pmatrix}6x+2&0\\0&2\end{pmatrix}
+\Longrightarrow |H_F(-1,2)|=\begin{vmatrix}-4&0\\0&2\end{vmatrix}=-8<0
 \]
-
-Así:
-
+De forma alternativa, la ecuación de la curva puede expresarse como
 \[
-\alpha'(0)
-=
-(0,1,1).
+(y-2)^2=-x^3-x^2+x+1=(1-x)(x+1)^2.
 \]
-
-Por tanto, la recta tangente es:
+En un entorno de $(-1,2)$ aparecen las dos ramas $y=2\pm(x+1)\sqrt{1-x}$, con pendientes respectivas $\pm\sqrt{2}$ en dicho punto. Luego $(-1,2)$ es un punto singular de tipo nodo.
 
+\problema{Determina los puntos dobles de la curva $x^3+y^3=3axy$ ($a\neq0$) y analiza de qué tipo son.}
+Sea $F(x,y)=x^3+y^3-3axy$.
 \[
-\boxed{
-(x,y,z)
-=
-(1,2,1)
-+
-\lambda(0,1,1)
-}
+\begin{cases}F_x(x,y)=3x^2-3ay=0\\F_y(x,y)=3y^2-3ax=0\end{cases}
+\Longrightarrow \begin{cases}y=x^2/a\\y^2=ax\end{cases}
+\Longrightarrow x^4=a^3x
+\Longrightarrow x(x^3-a^3)=0
 \]
-
-\section{Ejercicio 19}
-\subsection{Solución}
-
-Sea:
-
+Los puntos candidatos son $(0,0)$ y $(a,a)$. Sin embargo,
 \[
-\alpha(t)
-=
-(t^3,1-t,4t^2).
+F(0,0)=0\qquad F(a,a)=2a^3-3a^3=-a^3\neq0
 \]
-
-El vector velocidad es:
-
 \[
-v(t)
-=
-\alpha'(t)
-=
-(3t^2,-1,8t).
+H_F(x,y)=\begin{pmatrix}6x&-3a\\-3a&6y\end{pmatrix}
+\Longrightarrow |H_F(0,0)|=\begin{vmatrix}0&-3a\\-3a&0\end{vmatrix}=-9a^2<0
 \]
-
-Por tanto:
+El término de menor grado de la ecuación en el origen es $-3axy$, por lo que las dos tangentes vienen dadas por $xy=0$, es decir, los ejes de coordenadas. Al ser distintas, podemos afirmar que el origen es un punto singular de tipo nodo.
 
+\problema{Determina los puntos dobles de la curva $y^3=x^3+ax^2$ ($a\neq0$) y analiza de qué tipo son.}
+Sea $F(x,y)=y^3-x^3-ax^2$.
 \[
-\boxed{
-v(1)=(3,-1,8)
-}
+\begin{cases}F_x(x,y)=-3x^2-2ax=0\\F_y(x,y)=3y^2=0\end{cases}
+\Longrightarrow \begin{cases}x(3x+2a)=0\\y=0\end{cases}
+\Longrightarrow \begin{cases}(0,0)\\(-2a/3,0)\end{cases}
 \]
-
-El vector aceleración es:
-
 \[
-a(t)
-=
-\alpha''(t)
-=
-(6t,0,8).
+F(0,0)=0\qquad F\left(-\frac{2a}{3},0\right)=-\frac{4a^3}{27}\neq0
 \]
-
-Así:
-
 \[
-\boxed{
-a(1)=(6,0,8)
-}
+H_F(x,y)=\begin{pmatrix}-6x-2a&0\\0&6y\end{pmatrix}
+\Longrightarrow |H_F(0,0)|=\begin{vmatrix}-2a&0\\0&0\end{vmatrix}=0
 \]
-
-La celeridad es:
-
+Observamos que $y=\sqrt[3]{x^2(x+a)}$. Para $x$ suficientemente próximo a cero, $y$ tiene el signo de $a$ tanto a la izquierda como a la derecha del origen. Además,
 \[
-\|v(1)\|
-=
-\sqrt{
-9+1+64
-}.
+\frac{x}{y}=\frac{x}{\sqrt[3]{x^2(x+a)}}=\sqrt[3]{\frac{x}{x+a}}\longrightarrow0\quad(x\to0).
 \]
+Las dos ramas llegan al origen con la misma tangente vertical $x=0$ y permanecen en el mismo semiplano determinado por el eje $X$. Luego $(0,0)$ es una cúspide.
 
-Por tanto:
-
+\problema{Determina los puntos dobles de la curva $y^2=2x^2y+x^4y-2x^4$ y analiza de qué tipo son.}
+Sea $F(x,y)=y^2-2x^2y-x^4y+2x^4$.
 \[
-\boxed{
-\|v(1)\|=\sqrt{74}
-}
+\begin{cases}F_x(x,y)=-4xy-4x^3y+8x^3=4x\bigl(2x^2-(1+x^2)y\bigr)=0\\F_y(x,y)=2y-2x^2-x^4=0\end{cases}
 \]
-
-\section{Ejercicio 20}
-\subsection{Solución}
+Si $x=0$, de la segunda ecuación se obtiene $y=0$, y se cumple $F(0,0)=0$.
 
-Sea:
-
+Si $x\neq0$, de la segunda ecuación obtenemos $y=x^2+x^4/2$. Sustituyendo en $F$ e igualando a cero:
 \[
-\alpha(t)
-=
-(t^2,1+t,1+t^3).
+F\left(x,x^2+\frac{x^4}{2}\right)
+=x^4\left(2-\left(1+\frac{x^2}{2}\right)^2\right)=0
+\Longrightarrow 1+\frac{x^2}{2}=\sqrt{2}.
 \]
-
-Para:
-
+Sin embargo, la primera derivada parcial en esos puntos sería
 \[
-t=-1,
+F_x=4x^3\left(2-\sqrt{2}(1+x^2)\right)
+=4x^3(\sqrt{2}-2)\neq0.
 \]
-
-se obtiene:
-
+Luego el único punto singular es el origen. Calculamos el determinante de la matriz hessiana:
 \[
-\alpha(-1)
-=
-(1,0,0).
+H_F(x,y)=\begin{pmatrix}-4y-12x^2y+24x^2&-4x-4x^3\\-4x-4x^3&2\end{pmatrix}
+\Longrightarrow |H_F(0,0)|=0.
 \]
-
-Por tanto:
-
+Completamos el cuadrado en la ecuación de la curva:
 \[
-\boxed{
-(1,0,0)\in C
-}
+\left(y-x^2-\frac{x^4}{2}\right)^2=x^4\left(\left(1+\frac{x^2}{2}\right)^2-2\right).
 \]
-
-El vector velocidad es:
+Para $0<|x|<\sqrt{2(\sqrt{2}-1)}$, el miembro derecho es negativo, de manera que no existen puntos reales de la curva en ese intervalo. Si $x=0$, necesariamente $y=0$. Por lo tanto, $(0,0)$ es un punto singular de tipo aislado (o conjugado), no un nodo ni una cúspide.
 
+\problema{Determina si las siguientes parametrizaciones son regulares o no. En caso de que no lo sean, comprueba si pudiera existir una parametrización regular de la misma curva. Finalmente, representa gráficamente las curvas asociadas:
+\[\text{a) }\alpha(t)=(t^3,t^6)\qquad \text{b) }\beta(t)=(t^2,t^3)\qquad \text{c) }\gamma(t)=(\cos^3(t),\sen^3(t)),\ t\in[0,2\pi].\]}
+\apartado{a} $\alpha(t)=(t^3,t^6)$
 \[
-v(t)
-=
-(2t,1,3t^2).
+\alpha'(t)=(3t^2,6t^5)\Longrightarrow\alpha'(0)=(0,0).
 \]
-
-Así:
-
+Por lo tanto, la parametrización no es regular. Estudiamos el vector tangente unitario en un entorno de $t=0$:
 \[
-\boxed{
-v(-1)=(-2,1,3)
-}
+T(t)=\frac{(3t^2,6t^5)}{\sqrt{9t^4+36t^{10}}}
+=\frac{(1,2t^3)}{\sqrt{1+4t^6}},\qquad t\neq0.
 \]
-
-El vector aceleración es:
-
 \[
-a(t)
-=
-(2,0,6t).
+\lim_{t\to0^-}T(t)=\lim_{t\to0^+}T(t)=(1,0).
 \]
-
-Por tanto:
-
+La discontinuidad de $T$ en $t=0$ es evitable. Eliminando el parámetro obtenemos $y=(t^3)^2=x^2$. Una parametrización regular de la misma curva es
 \[
-\boxed{
-a(-1)=(2,0,-6)
-}
+\widetilde\alpha(s)=(s,s^2),\quad s\in\R
+\Longrightarrow \widetilde\alpha'(s)=(1,2s)\neq(0,0)\quad\forall s\in\R.
 \]
-
-\section{Ejercicio 21}
-\subsection{Solución}
-
-La aceleración es:
-
+\apartado{b} $\beta(t)=(t^2,t^3)$
 \[
-a(t)
-=
-(e^t,0,t+1).
+\beta'(t)=(2t,3t^2)\Longrightarrow\beta'(0)=(0,0).
 \]
-
-Integrando:
-
+La parametrización no es regular. Calculamos el vector tangente unitario:
 \[
-v(t)
-=
-\left(
-e^t+C_1,\,
-C_2,\,
-\frac{t^2}{2}+t+C_3
-\right).
+T(t)=\frac{(2t,3t^2)}{\sqrt{4t^2+9t^4}}=\frac{t}{|t|}\frac{(2,3t)}{\sqrt{4+9t^2}},\quad t\neq0.
 \]
-
-Como:
-
 \[
-v(0)
-=
-(1,-3,\sqrt2),
+\lim_{t\to0^-}T(t)=(-1,0)\qquad\lim_{t\to0^+}T(t)=(1,0).
 \]
-
-se obtiene:
+Como los dos límites laterales no coinciden, la discontinuidad es inevitable. La curva $y^2=x^3$ presenta una cúspide en el origen, por lo que no admite una parametrización regular que atraviese dicho punto.
 
+\apartado{c} $\gamma(t)=(\cos^3(t),\sen^3(t))$
 \[
-C_1=0,
-\qquad
-C_2=-3,
-\qquad
-C_3=\sqrt2.
+\gamma'(t)=\bigl(-3\cos^2(t)\sen(t),3\sen^2(t)\cos(t)\bigr)
+=3\sen(t)\cos(t)(-\cos(t),\sen(t)).
 \]
-
-Por tanto:
-
 \[
-\boxed{
-v(t)
-=
-\left(
-e^t,\,
--3,\,
-\frac{t^2}{2}+t+\sqrt2
-\right)
-}
+\gamma'(t)=(0,0)\Longleftrightarrow t\in\left\{0,\frac{\pi}{2},\pi,\frac{3\pi}{2},2\pi\right\}.
 \]
-
-\section{Ejercicio 22}
-\subsection{Solución}
-
-La curva es:
-
+La parametrización no es regular. En los puntos restantes,
 \[
-\alpha(t)
-=
-(t,2t,-3t).
+T(t)=\frac{\sen(t)\cos(t)}{|\sen(t)\cos(t)|}(-\cos(t),\sen(t)).
 \]
-
-Su vector director es:
-
+Por ejemplo, para $t=\pi/2$:
 \[
-v=(1,2,-3).
+\lim_{t\to(\pi/2)^-}T(t)=(0,1)\qquad\lim_{t\to(\pi/2)^+}T(t)=(0,-1).
 \]
+Por simetría ocurre lo mismo (con las direcciones correspondientes) en los otros tres puntos singulares. En $t=0$ se compara el límite derecho con el límite izquierdo en $2\pi$, puesto que la curva es cerrada. La curva, cuya ecuación implícita es $|x|^{2/3}+|y|^{2/3}=1$, presenta cuatro cúspides, por lo que no admite una parametrización regular que las atraviese.
 
-El plano es:
+Representamos a continuación las tres curvas:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[curva,xmin=-2,xmax=2,ymin=-.3,ymax=3,title={a) $y=x^2$}]
+\addplot[verdeEjercicio,thick,domain=-1.73:1.73]{x^2};
+\addplot[only marks,mark=*,mark size=1.7pt,black] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[curva,xmin=-.3,xmax=2.5,ymin=-3,ymax=3,title={b) $y^2=x^3$}]
+\addplot[verdeEjercicio,thick,domain=-1.44:1.44] ({x^2},{x^3});
+\addplot[only marks,mark=*,mark size=1.7pt,black] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[curva,xmin=-1.2,xmax=1.2,ymin=-1.2,ymax=1.2,title={c) Astroide}]
+\addplot[verdeEjercicio,thick,domain=0:360] ({cos(x)^3},{sin(x)^3});
+\addplot[only marks,mark=*,mark size=1.7pt,black] coordinates {(1,0) (0,1) (-1,0) (0,-1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
 
+\problema{Determina los puntos de la curva dada por la parametrización $\alpha(t)=(t^3-3t,t^2-4)$ en los que su tangente sea vertical u horizontal.}
+Calculamos las derivadas de las ecuaciones paramétricas:
 \[
-x+2y-3z=10,
+x'(t)=3t^2-3\qquad y'(t)=2t.
 \]
-
-cuyo vector normal es:
-
+La tangente será vertical cuando $x'(t)=0$ e $y'(t)\neq0$:
 \[
-n=(1,2,-3).
+3t^2-3=0\Longrightarrow t=\pm1\Longrightarrow
+\begin{cases}\alpha(1)=(-2,-3),&y'(1)=2\\\alpha(-1)=(2,-3),&y'(-1)=-2.\end{cases}
 \]
-
-Como:
-
+La tangente será horizontal cuando $y'(t)=0$ y $x'(t)\neq0$:
 \[
-v=n,
+2t=0\Longrightarrow t=0\Longrightarrow \alpha(0)=(0,-4),\qquad x'(0)=-3.
 \]
-
-la curva incide perpendicularmente en el plano.
+En resumen, las tangentes verticales se encuentran en $(-2,-3)$ y $(2,-3)$, y la tangente horizontal en $(0,-4)$.
 
-Para hallar el punto de intersección:
-
+\problema{Obtén la expresión de la recta tangente a la circunferencia unidad centrada en el origen en cualquier punto.}
+Utilizaremos la parametrización predeterminada de la circunferencia unidad:
 \[
-t+4t+9t=10.
+\alpha(t)=(\cos(t),\sen(t)),\quad t\in[0,2\pi]\Longrightarrow \alpha'(t)=(-\sen(t),\cos(t)).
 \]
-
-Por tanto:
-
+La ecuación de la recta tangente en el punto $\alpha(t_0)$ es la siguiente:
 \[
-t=\frac57.
+\vec r_t(s)=\alpha(t_0)+s\alpha'(t_0)
+=(\cos(t_0),\sen(t_0))+s(-\sen(t_0),\cos(t_0)),\quad s\in\R.
 \]
-
-Así:
-
+Si designamos por $(x_0,y_0)$ el punto de tangencia, se obtiene la expresión equivalente
 \[
-\boxed{
-P=
-\left(
-\frac57,\,
-\frac{10}{7},\,
--\frac{15}{7}
-\right)
-}
+\vec r_t(s)=(x_0,y_0)+s(-y_0,x_0),\quad x_0^2+y_0^2=1.
 \]
-
-\section{Ejercicio 23}
-\subsection{Solución}
-
-Se sabe que:
-
+Puesto que $(x_0,y_0)$ es perpendicular al vector director, la recta en forma implícita es
 \[
-\alpha''(t)
-=
-(0,0,2).
+x_0(x-x_0)+y_0(y-y_0)=0\Longrightarrow \boxed{x_0x+y_0y=1}.
 \]
 
-Integrando:
-
+\problema{Determina las rectas tangente y normal a la curva $y=x^3$ en el punto $(1,1)$ utilizando su expresión paramétrica.}
+Utilizaremos la parametrización $\alpha(t)=(t,t^3)$, con $t\in\R$. El punto $(1,1)$ se obtiene para $t_0=1$.
 \[
-\alpha'(t)
-=
-(C_1,C_2,2t+C_3).
+\alpha'(t)=(1,3t^2)\Longrightarrow \alpha'(1)=(1,3).
 \]
-
-Como:
-
+La recta tangente es
 \[
-\alpha'(0)
-=
-(2,0,0),
+\vec r_t(s)=(1,1)+s(1,3)\Longrightarrow y-1=3(x-1)\Longrightarrow \boxed{y=3x-2}.
 \]
-
-se obtiene:
-
+Para obtener la recta normal utilizamos un vector perpendicular a $(1,3)$, por ejemplo $(-3,1)$:
 \[
-\alpha'(t)
-=
-(2,0,2t).
+\vec r_n(s)=(1,1)+s(-3,1)\Longrightarrow y-1=-\frac13(x-1)
+\Longrightarrow \boxed{y=-\frac{x}{3}+\frac43}.
 \]
-
-Integrando de nuevo:
+Nota: También podemos obtener la dirección normal derivando el vector tangente unitario. En este caso $T(t)=(1,3t^2)/\sqrt{1+9t^4}$, de donde $T'(1)=\frac{6}{10\sqrt{10}}(-3,1)$.
 
+\problema{Calcula mediante la fórmula integral paramétrica la longitud de la circunferencia de radio $r=3$ que está centrada en el punto $(-1,1)$.}
+La parametrización predeterminada de la circunferencia de centro $(-1,1)$ y radio $3$ es
 \[
-\alpha(t)
-=
-(2t+D_1,D_2,t^2+D_3).
+\alpha(t)=(-1+3\cos(t),1+3\sen(t)),\qquad t\in[0,2\pi].
 \]
-
-Como:
-
 \[
-\alpha(0)
-=
-(2,0,0),
+\alpha'(t)=(-3\sen(t),3\cos(t)).
 \]
+\begin{gather*}
+L=\int_0^{2\pi}\norm{\alpha'(t)}\dd t
+=\int_0^{2\pi}\sqrt{(-3\sen(t))^2+(3\cos(t))^2}\dd t=\\
+=\int_0^{2\pi}3\sqrt{\sen^2(t)+\cos^2(t)}\dd t
+=\int_0^{2\pi}3\dd t=\left[3t\right]_0^{2\pi}=6\pi.
+\end{gather*}
 
-se obtiene:
+\problema{Calcula la longitud de la curva dada por la función $y=\sqrt{x^3}$ para $x\in[0,3]$.}
+Utilizaremos la parametrización $\alpha(t)=(t,t^{3/2})$, con $t\in[0,3]$, cuya derivada es $\alpha'(t)=(1,\frac32\sqrt{t})$.
+\begin{gather*}
+L=\int_0^3\sqrt{1+\left(\frac32\sqrt{t}\right)^2}\dd t
+=\int_0^3\left(1+\frac94t\right)^{1/2}\dd t=\\
+=\frac49\left[\frac{\left(1+\frac94t\right)^{3/2}}{3/2}\right]_0^3
+=\frac8{27}\left[\left(1+\frac94t\right)^{3/2}\right]_0^3=\\
+=\frac8{27}\left(\left(\frac{31}{4}\right)^{3/2}-1\right)=\frac{31\sqrt{31}-8}{27}.
+\end{gather*}
 
+\problema{Determina la representación paramétrica de la curva dada por la intersección de la esfera centrada en el origen y radio $2$ y el plano $y+z=2$.}
+La curva está definida de forma implícita por el siguiente sistema:
 \[
-\boxed{
-\alpha(t)
-=
-(2t+2,0,t^2)
-}
+\begin{cases}x^2+y^2+z^2=4\\y+z=2\end{cases}
+\Longrightarrow z=2-y.
 \]
-
-En:
-
+Sustituimos el valor de $z$ en la ecuación de la esfera:
 \[
-t=1,
+x^2+y^2+(2-y)^2=4\Longrightarrow x^2+2y^2-4y=0
+\Longrightarrow x^2+2(y-1)^2=2.
 \]
-
+La proyección de la curva sobre el plano $XY$ es una elipse, de manera que podemos tomar
 \[
-\alpha'(1)
-=
-(2,0,2).
+\begin{cases}x=\sqrt{2}\cos(t)\\y=1+\sen(t)\end{cases}
+\Longrightarrow z=2-(1+\sen(t))=1-\sen(t).
 \]
-
-Su norma es:
-
+Por lo tanto, una parametrización de la curva es
 \[
-2\sqrt2.
+\boxed{\alpha(t)=(\sqrt{2}\cos(t),1+\sen(t),1-\sen(t)),\quad t\in[0,2\pi]}.
 \]
-
-Por tanto, el vector tangente unitario es:
+Nota: La curva en el espacio es una circunferencia de centro $(0,1,1)$ y radio $\sqrt{2}$, aunque su proyección sobre $XY$ sea una elipse.
 
+\problema{Determina la representación paramétrica de la curva dada por la intersección de la semiesfera superior centrada en el origen y radio $2$ y el cilindro dado por la ecuación $(x-1)^2+y^2=1$, también conocida como la curva de Viviani.}
+Partimos de las ecuaciones de las dos superficies:
 \[
-\boxed{
-T(1)
-=
-\frac1{\sqrt2}(1,0,1)
-}
+\begin{cases}x^2+y^2+z^2=4,\quad z\geq0\\(x-1)^2+y^2=1.\end{cases}
 \]
-
-\section{Ejercicio 24}
-\subsection{Solución}
-
-La curva es:
-
+Puesto que el cilindro tiene como directriz una circunferencia de centro $(1,0)$ y radio $1$, podemos tomar $x=1+\cos(t)$ e $y=\sen(t)$, con $t\in[0,2\pi]$.
+\begin{gather*}
+z^2=4-x^2-y^2=4-(1+\cos(t))^2-\sen^2(t)=\\
+=4-1-2\cos(t)-\cos^2(t)-\sen^2(t)=2-2\cos(t)
+=4\sen^2(t/2).
+\end{gather*}
+Puesto que $z\geq0$ y $\sen(t/2)\geq0$ para todo $t\in[0,2\pi]$, se obtiene $z=2\sen(t/2)$.
 \[
-\alpha(t)
-=
-(2\cos t,2\sen t,5t).
+\boxed{\alpha(t)=(1+\cos(t),\sen(t),2\sen(t/2)),\quad t\in[0,2\pi]}.
 \]
-
-El punto:
 
+\problema{Dada la curva $C$ con parametrización $\alpha(t)=\left(t^2-9,\frac{t^3}{3},2t\right)$ y los puntos $P=(-9,0,0)$ y $Q=(0,9,6)$, calcula la longitud del arco de curva entre los puntos $P$ y $Q$.}
+Calculamos los valores del parámetro asociados a los puntos $P$ y $Q$ utilizando la tercera componente de la parametrización:
 \[
-\left(
-0,2,\frac{5\pi}{2}
-\right)
+2t=0\Longrightarrow t_P=0\qquad 2t=6\Longrightarrow t_Q=3.
 \]
-
-corresponde a:
-
+Se comprueba que $\alpha(0)=(-9,0,0)=P$ y que $\alpha(3)=(0,9,6)=Q$.
 \[
-t=\frac{\pi}{2}.
+\alpha'(t)=(2t,t^2,2).
 \]
+\begin{gather*}
+L=\int_0^3\sqrt{(2t)^2+(t^2)^2+2^2}\dd t
+=\int_0^3\sqrt{t^4+4t^2+4}\dd t=\\
+=\int_0^3\sqrt{(t^2+2)^2}\dd t=\int_0^3(t^2+2)\dd t
+=\left[\frac{t^3}{3}+2t\right]_0^3=9+6=15.
+\end{gather*}
 
-La derivada es:
-
+\problema{Se considera la curva $C$ con parametrización $\alpha(t)=(t-\sen(t),t,1-\cos(t))$, $t\in[0,6\pi]$.\par
+ a) Determina si la parametrización es regular.\par
+ b) Plantea la integral que habría que calcular para obtener la longitud de la curva.}
+\apartado{a} La función $\alpha(t)$ es de clase $C^1$ en el intervalo de trabajo y su derivada es
 \[
-\alpha'(t)
-=
-(-2\sen t,2\cos t,5).
+\alpha'(t)=(1-\cos(t),1,\sen(t))\neq(0,0,0)\quad\forall t\in[0,6\pi].
 \]
+Puesto que la segunda componente de $\alpha'(t)$ es siempre igual a $1$, podemos afirmar que la parametrización es regular.
 
-Así:
+\apartado{b} La integral correspondiente a la longitud de la curva es
+\begin{gather*}
+L=\int_0^{6\pi}\sqrt{(1-\cos(t))^2+1^2+\sen^2(t)}\dd t=\\
+=\int_0^{6\pi}\sqrt{1-2\cos(t)+\cos^2(t)+1+\sen^2(t)}\dd t
+=\boxed{\int_0^{6\pi}\sqrt{3-2\cos(t)}\dd t}.
+\end{gather*}
 
+\problema{Determina la expresión de la recta tangente a la gráfica de la curva dada por la parametrización $\alpha(t)=(t^2+1,2+\Ln(t+1),e^t)$ en el punto $(1,2,1)$.}
+El punto $(1,2,1)$ está asociado al valor $t_0=0$, puesto que
 \[
-\alpha'\left(
-\frac{\pi}{2}
-\right)
-=
-(-2,0,5).
+\alpha(0)=(0^2+1,2+\Ln(1),e^0)=(1,2,1).
 \]
-
-La recta tangente es:
-
 \[
-\boxed{
-(x,y,z)
-=
-\left(
-0,2,\frac{5\pi}{2}
-\right)
-+
-\lambda(-2,0,5)
-}
+\alpha'(t)=\left(2t,\frac{1}{t+1},e^t\right)\Longrightarrow \alpha'(0)=(0,1,1).
 \]
-
-El plano normal tiene como vector normal:
-
+Luego la recta tangente viene dada por la expresión
 \[
-(-2,0,5).
+\vec r_t(s)=\alpha(0)+s\alpha'(0)=(1,2,1)+s(0,1,1),\qquad s\in\R.
 \]
-
-Por tanto:
 
+\problema{Calcula los vectores velocidad y aceleración, así como la celeridad, de la curva dada por la parametrización $\alpha(t)=(t^3,1-t,4t^2)$ en el punto asociado al valor $t=1$.}
 \[
-\boxed{
--2x
-+
-5\left(
-z-\frac{5\pi}{2}
-\right)
-=
-0
-}
+\vec v(t)=\alpha'(t)=(3t^2,-1,8t)\Longrightarrow \vec v(1)=(3,-1,8)
 \]
-
-\section{Ejercicio 25}
-\subsection{Solución}
-
-Sea:
-
 \[
-\alpha(t)
-=
-(t,t^2,t).
+\vec a(t)=\alpha''(t)=(6t,0,8)\Longrightarrow \vec a(1)=(6,0,8)
 \]
-
-El vector velocidad es:
-
+La celeridad en el punto asociado a $t=1$ es el módulo del vector velocidad:
 \[
-v(t)
-=
-(1,2t,1)
+\norm{\vec v(1)}=\sqrt{3^2+(-1)^2+8^2}=\sqrt{74}.
 \]
-
-y la aceleración:
 
+\problema{Dada la curva con parametrización $\alpha(t)=(t^2,1+t,1+t^3)$, comprueba que la curva pasa por el punto $(1,0,0)$ y calcula los vectores velocidad y aceleración en dicho punto.}
+De la segunda componente se deduce que $1+t=0\Longrightarrow t=-1$. Comprobamos que
 \[
-a(t)
-=
-(0,2,0).
+\alpha(-1)=((-1)^2,1-1,1+(-1)^3)=(1,0,0).
 \]
-
-En:
-
+Por lo tanto, la curva pasa por el punto del enunciado.
 \[
-t=1,
+\vec v(t)=\alpha'(t)=(2t,1,3t^2)\Longrightarrow \vec v(-1)=(-2,1,3)
 \]
-
-se tiene:
-
 \[
-v=(1,2,1),
-\qquad
-a=(0,2,0).
+\vec a(t)=\alpha''(t)=(2,0,6t)\Longrightarrow \vec a(-1)=(2,0,-6).
 \]
 
-La componente tangencial de la aceleración es la proyección de \(a\) sobre \(v\):
-
+\problema{Dada una partícula de la que se conoce su vector aceleración $\vec a(t)=(e^t,0,t+1)$ y su velocidad inicial $\vec v(0)=(1,-3,\sqrt{2})$, calcula su vector velocidad.}
+Puesto que el vector aceleración es la derivada del vector velocidad, calculamos las primitivas de sus componentes:
 \[
-a_T
-=
-\frac{a\cdot v}{\|v\|^2}v.
+\vec v(t)=\left(\int e^t\dd t,\int0\dd t,\int(t+1)\dd t\right)
+=\left(e^t+C_1,C_2,\frac{t^2}{2}+t+C_3\right).
 \]
-
-Como:
-
+Utilizamos la condición inicial para determinar el valor de las constantes:
 \[
-a\cdot v=4,
-\qquad
-\|v\|^2=6,
+\vec v(0)=(1+C_1,C_2,C_3)=(1,-3,\sqrt{2})
+\Longrightarrow\begin{cases}C_1=0\\C_2=-3\\C_3=\sqrt{2}.\end{cases}
 \]
-
-se obtiene:
-
+Luego el vector velocidad es
 \[
-\boxed{
-a_T
-=
-\left(
-\frac23,\frac43,\frac23
-\right)
-}
+\vec v(t)=\left(e^t,-3,\frac{t^2}{2}+t+\sqrt{2}\right).
 \]
-
-La componente normal es:
 
+\problema{Determina si la curva de parametrización $\alpha(t)=(t,2t,-3t)$ incide perpendicularmente en el plano $x+2y-3z=10$, y si es así calcula el punto de intersección.}
+El vector normal al plano es $\vec n=(1,2,-3)$, mientras que el vector tangente a la curva es
 \[
-a_N
-=
-a-a_T.
+\alpha'(t)=(1,2,-3)=\vec n\quad\forall t\in\R.
 \]
-
-Por tanto:
-
+Puesto que ambos vectores tienen la misma dirección, la curva incide perpendicularmente en el plano. Sustituimos las ecuaciones paramétricas de la curva en la ecuación del plano:
 \[
-\boxed{
-a_N
-=
-\left(
--\frac23,\frac23,-\frac23
-\right)
-}
+t+2(2t)-3(-3t)=10\Longrightarrow14t=10\Longrightarrow t=\frac57.
 \]
-
-\section{Ejercicio 26}
-\subsection{Solución}
-
-Para:
-
+El punto de intersección es
 \[
-D_1
-=
-\R^2\setminus\{(0,0)\},
+P=\alpha\left(\frac57\right)=\left(\frac57,\frac{10}{7},-\frac{15}{7}\right).
 \]
-
-existen curvas cerradas que rodean al origen y no pueden contraerse a un punto sin salir del conjunto.
 
-Por tanto:
-
+\problema{De una curva con parametrización $\alpha(t)$ se sabe que $\alpha''(t)=(0,0,2)$ $\forall t\in\R$, $\alpha'(0)=(2,0,0)$ y $\alpha(0)=(2,0,0)$. A partir de esos datos calcula $\alpha(t)$ y el vector tangente unitario en $t=1$.}
+Integramos las componentes de $\alpha''(t)$:
 \[
-\boxed{
-D_1\text{ no es simplemente conexo}
-}
+\alpha'(t)=(C_1,C_2,2t+C_3)
+\Longrightarrow \alpha'(0)=(C_1,C_2,C_3)=(2,0,0).
 \]
-
-Para:
-
 \[
-D_2
-=
-\R^3\setminus\{(0,0,0)\},
+\alpha'(t)=(2,0,2t)\Longrightarrow \alpha(t)=(2t+D_1,D_2,t^2+D_3).
 \]
-
-una curva cerrada puede deformarse alrededor del punto eliminado y contraerse sin atravesarlo.
-
-Por tanto:
-
 \[
-\boxed{
-D_2\text{ es simplemente conexo}
-}
+\alpha(0)=(D_1,D_2,D_3)=(2,0,0)\Longrightarrow\boxed{\alpha(t)=(2t+2,0,t^2)}.
 \]
-
-\section{Ejercicio 27}
-\subsection{Solución}
-
-La superficie de una esfera no contiene agujeros y toda curva cerrada puede contraerse a un punto.
-
-Por tanto:
-
+Calculamos el vector tangente unitario:
 \[
-\boxed{
-\text{La esfera es simplemente conexa}
-}
+T(t)=\frac{\alpha'(t)}{\norm{\alpha'(t)}}=\frac{(2,0,2t)}{\sqrt{4+4t^2}}
+=\frac{(1,0,t)}{\sqrt{1+t^2}}\Longrightarrow T(1)=\left(\frac1{\sqrt{2}},0,\frac1{\sqrt{2}}\right).
 \]
-
-En un toro existen curvas cerradas que rodean su agujero y no pueden contraerse a un punto permaneciendo sobre la superficie.
-
-Por tanto:
 
+\problema{Dada la curva con parametrización $\alpha(t)=(2\cos(t),2\sen(t),5t)$, calcula la recta tangente y el plano normal a la curva en el punto $(0,2,5\pi/2)$.}
+De la tercera componente obtenemos el valor del parámetro asociado al punto:
 \[
-\boxed{
-\text{El toro no es simplemente conexo}
-}
+5t=\frac{5\pi}{2}\Longrightarrow t_0=\frac{\pi}{2}\Longrightarrow \alpha\left(\frac{\pi}{2}\right)=\left(0,2,\frac{5\pi}{2}\right).
 \]
-
-\section{Ejercicio 28}
-\subsection{Solución}
-
-Sea:
-
 \[
-D_1
-=
-\left\{
-(x,y,z)\in\R^3:
-1<x^2+y^2+z^2<4
-\right\}.
+\alpha'(t)=(-2\sen(t),2\cos(t),5)\Longrightarrow \alpha'\left(\frac{\pi}{2}\right)=(-2,0,5).
 \]
-
-Es una corona esférica tridimensional. Aunque presenta una región interior eliminada, cualquier curva cerrada puede contraerse a un punto dentro del conjunto.
-
-Por tanto:
-
+La recta tangente es
 \[
-\boxed{
-D_1\text{ es simplemente conexo}
-}
+\vec r_t(s)=\left(0,2,\frac{5\pi}{2}\right)+s(-2,0,5),\qquad s\in\R.
 \]
-
-Sea:
-
+El plano normal es el plano que pasa por el punto de trabajo y cuyo vector normal es el vector tangente a la curva:
 \[
-D_2
-=
-\left\{
-(x,y,z)\in\R^3:
-x^2+y^2\neq0
-\right\}.
+-2(x-0)+0(y-2)+5\left(z-\frac{5\pi}{2}\right)=0\Longrightarrow \boxed{-2x+5z=\frac{25\pi}{2}}.
 \]
 
-Este conjunto es:
-
+\problema{Descompón el vector aceleración de la curva con parametrización $\alpha(t)=(t,t^2,t)$ en el punto asociado al valor $t=1$ en sus componentes normal y tangencial.}
+Calculamos los vectores velocidad y aceleración:
 \[
-\R^3
+\vec v(t)=\alpha'(t)=(1,2t,1)\Longrightarrow\vec v(1)=(1,2,1)
 \]
-
-sin el eje \(Z\).
-
-Una curva cerrada que rodee al eje \(Z\) no puede contraerse a un punto sin atravesarlo.
-
-Por tanto:
-
 \[
-\boxed{
-D_2\text{ no es simplemente conexo}
-}
+\vec a(t)=\alpha''(t)=(0,2,0)\Longrightarrow\vec a(1)=(0,2,0).
 \]
-
-\section{Ejercicio 29}
-\subsection{Solución}
-
-Sea:
-
+El vector tangente unitario en $t=1$ es
 \[
-r(u,v)
-=
-(u,v,u^2+\sen v).
+T(1)=\frac{\vec v(1)}{\norm{\vec v(1)}}=\frac{(1,2,1)}{\sqrt{6}}.
 \]
-
-Las derivadas parciales son:
-
+Calculamos la componente tangencial proyectando el vector aceleración sobre el vector tangente unitario:
 \[
-r_u
-=
-(1,0,2u),
+a_T=\vec a(1)\cdot T(1)=\frac4{\sqrt6}
+\Longrightarrow \vec a_T=a_T T(1)=\frac46(1,2,1)=\left(\frac23,\frac43,\frac23\right).
 \]
-
+La componente normal se obtiene restando la componente tangencial al vector aceleración:
 \[
-r_v
-=
-(0,1,\cos v).
+\vec a_N=\vec a(1)-\vec a_T=(0,2,0)-\left(\frac23,\frac43,\frac23\right)
+=\left(-\frac23,\frac23,-\frac23\right).
 \]
-
-Su producto vectorial es:
-
+Los módulos de las componentes son $a_T=4/\sqrt6$ y $a_N=2/\sqrt3$.\par
+\textbf{Comprobación:}
 \[
-r_u\times r_v
-=
-(-2u,-\cos v,1).
+\vec a_T\cdot\vec a_N=-\frac49+\frac89-\frac49=0,\qquad \vec a_T+\vec a_N=(0,2,0).
 \]
-
-La tercera componente es siempre igual a:
 
-\[
-1,
-\]
+\problema{Determina si los conjuntos $D_1=\R^2-\{(0,0)\}$ y $D_2=\R^3-\{(0,0,0)\}$ son simplemente conexos.}
+Los dos conjuntos son conexos, puesto que se pueden unir dos puntos cualesquiera de cada conjunto mediante un camino que no pase por el origen.
 
-por lo que:
+En $D_1$, consideramos la circunferencia unidad parametrizada por $\alpha(t)=(\cos(t),\sen(t))$, con $t\in[0,2\pi]$. Se trata de una curva cerrada que rodea al origen y que no puede contraerse a un punto sin pasar por el origen. Luego $D_1$ no es simplemente conexo.
 
+En $D_2$, por el contrario, una curva cerrada puede proyectarse radialmente sobre la esfera unidad y contraerse sobre dicha esfera hasta un punto sin pasar por el origen. La proyección radial se puede realizar mediante la deformación
 \[
-r_u\times r_v\neq(0,0,0)
+H(p,s)=\left(1-s+\frac{s}{\norm{p}}\right)p,\qquad p\in D_2,\ s\in[0,1].
 \]
+El factor que multiplica a $p$ es positivo, de manera que durante el proceso no se pasa por el origen. Como la esfera $S^2$ es simplemente conexa, se puede completar la contracción en ella. Por lo tanto, $D_2$ es simplemente conexo.
 
-para todo:
+\problema{Determina si las superficies asociadas a una esfera y a un toro son simplemente conexas.}
+Ambas superficies son conexas, ya que cualquier par de puntos de una misma superficie puede unirse mediante un camino contenido en ella.
 
-\[
-(u,v)\in[-2,2]\times[0,2\pi].
-\]
+En el caso de la esfera, cualquier curva cerrada puede contraerse sobre la superficie de la esfera hasta formar un punto. Para una curva regular a trozos podemos escoger un punto de la esfera que no pertenezca a la curva y utilizar la proyección estereográfica desde ese punto. La esfera sin ese punto se identifica con $\R^2$, donde podemos contraer la curva, y llevar después la contracción de vuelta a la esfera. Luego la esfera es simplemente conexa.
 
-Por tanto:
+En el caso del toro, existen curvas cerradas que recorren el agujero central del toro o una sección meridiana y que no pueden contraerse a un punto sin abandonar la superficie. En efecto, en la parametrización habitual del toro los dos ángulos son periódicos; la proyección sobre cualquiera de los dos círculos envía una de esas curvas a una vuelta completa del círculo, que no es contráctil. Por lo tanto, el toro no es simplemente conexo.
 
+\problema{Determina si $D_1=\{(x,y,z)\in\R^3\mid 1<x^2+y^2+z^2<4\}$ y $D_2=\{(x,y,z)\in\R^3\mid x^2+y^2\neq0\}$ son conjuntos simplemente conexos.}
+El conjunto $D_1$ está formado por los puntos del espacio comprendidos entre dos esferas concéntricas de radios $1$ y $2$, sin incluir las superficies de dichas esferas:
 \[
-\boxed{
-r\text{ es una parametrización regular}
-}
+D_1=\{p\in\R^3\mid1<\norm{p}<2\}.
 \]
-
-\section{Ejercicio 30}
-\subsection{Solución}
-
-Sea:
+Es un conjunto conexo. Toda curva cerrada contenida en $D_1$ puede proyectarse radialmente sobre la esfera de radio $3/2$ sin abandonar el conjunto. Durante dicha deformación, el radio varía linealmente entre $\norm{p}$ y $3/2$, y por lo tanto permanece en $(1,2)$. Como la esfera es simplemente conexa, la curva puede contraerse sobre ella hasta un punto. Luego $D_1$ es simplemente conexo.
 
+El conjunto $D_2$ es el espacio al que se le ha eliminado el eje $Z$:
 \[
-r(u,v)
-=
-(u+v^2,u+4v,u^2-u).
+D_2=\R^3-\{(0,0,z)\mid z\in\R\}=(\R^2-\{(0,0)\})\times\R.
 \]
+Este conjunto también es conexo. Sin embargo, la curva cerrada $\alpha(t)=(\cos(t),\sen(t),0)$, con $t\in[0,2\pi]$, no puede contraerse a un punto dentro de $D_2$. Si pudiera hacerse, al proyectar dicha contracción sobre el plano $XY$ obtendríamos una contracción de la circunferencia unidad en $\R^2-\{(0,0)\}$, lo que no es posible. Luego $D_2$ no es simplemente conexo.
 
-Las derivadas parciales son:
-
+\problema{Se considera la superficie $S$ con representación paramétrica $\vec r(u,v)=(u,v,u^2+\sen(v))$, con $u\in[-2,2]$ y $v\in[0,2\pi]$. Determina si la parametrización es regular.}
+La función $\vec r(u,v)$ es de clase $C^1$ (de hecho, sus componentes son de clase $C^\infty$). Calculamos sus derivadas parciales:
 \[
-r_u
-=
-(1,1,2u-1),
+\vec r_u=\frac{\partial\vec r}{\partial u}=(1,0,2u)\qquad
+\vec r_v=\frac{\partial\vec r}{\partial v}=(0,1,\cos(v)).
 \]
-
 \[
-r_v
-=
-(2v,4,0).
+\vec r_u\times\vec r_v=\begin{vmatrix}\vec i&\vec j&\vec k\\1&0&2u\\0&1&\cos(v)\end{vmatrix}
+=(-2u,-\cos(v),1)\neq(0,0,0).
 \]
+Puesto que la tercera componente del producto vectorial es siempre igual a $1$, podemos afirmar que la parametrización es regular para todo $(u,v)\in[-2,2]\times[0,2\pi]$.
 
-Su producto vectorial es:
-
+\problema{Dada la superficie $S$ de representación paramétrica $\vec r(u,v)=(u+v^2,u+4v,u^2-u)$, con $(u,v)\in\R^2$, determina si la parametrización es regular.}
+La función $\vec r(u,v)$ es de clase $C^1$ en $\R^2$, ya que sus componentes son funciones polinómicas. Calculamos sus derivadas parciales y el producto vectorial:
 \[
-r_u\times r_v
-=
-(4-8u,\,
-2v(2u-1),\,
-4-2v).
+\vec r_u=(1,1,2u-1)\qquad\vec r_v=(2v,4,0).
 \]
-
-Para:
-
 \[
-u=\frac12,
-\qquad
-v=2,
+\vec r_u\times\vec r_v=\begin{vmatrix}\vec i&\vec j&\vec k\\1&1&2u-1\\2v&4&0\end{vmatrix}
+=(-4(2u-1),2v(2u-1),4-2v).
 \]
-
-se obtiene:
-
+Para que el producto vectorial se anule deben cumplirse simultáneamente las siguientes condiciones:
 \[
-r_u\times r_v
-=
-(0,0,0).
+\begin{cases}-4(2u-1)=0\\2v(2u-1)=0\\4-2v=0\end{cases}
+\Longrightarrow \begin{cases}u=1/2\\v=2.\end{cases}
 \]
+En efecto, para dichos valores $\vec r_u=(1,1,0)$ y $\vec r_v=(4,4,0)$, de manera que ambos vectores son linealmente dependientes.
 
-Por tanto:
-
+Por lo tanto, la parametrización no es regular en todo $\R^2$. Es regular en $\R^2-\{(1/2,2)\}$, y el punto de la superficie asociado al par de parámetros problemático es
 \[
-\boxed{
-r\text{ no es una parametrización regular}
-}
+\vec r\left(\frac12,2\right)=\left(\frac92,\frac{17}{2},-\frac14\right).
 \]
-
 \end{document}

@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{amsmath}
+\usepackage[charter]{mathdesign}
+\usepackage{noto-sans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=15mm,right=15mm,top=19mm,bottom=19mm,headheight=15pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem,cancel,mathtools,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{verdeEjercicio}{HTML}{008744}
+\definecolor{fondoEnunciado}{HTML}{F7F7F7}
+\providecommand{\sen}{\operatorname{sen}}
+\providecommand{\Ln}{\operatorname{Ln}}
+\DeclareMathOperator{\rg}{rg}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Tema 5 - Integrales de superficie}
+\fancyhead[R]{\small Solución de los problemas}
+\fancyfoot[L]{\small Análisis Matemático III}
+\fancyfoot[R]{\small Pág. \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcounter{problema}
+\newcommand{\problema}[1]{\par\addvspace{10pt}\Needspace{125pt}\refstepcounter{problema}%
+  \noindent\textcolor{verdeEjercicio}{\textbf{PROBLEMA \theproblema}}\par\nopagebreak
+  \begin{tcolorbox}[enhanced,breakable,colback=fondoEnunciado,colframe=verdeEjercicio,boxrule=0.55pt,arc=1mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=2pt,after skip=8pt]#1\end{tcolorbox}\nopagebreak
+  \textbf{Solución:}\par\nopagebreak}
+\newcommand{\apartado}[1]{\par\medskip\textbf{#1)}\;}
+\pgfplotsset{curva/.style={width=0.31\textwidth,height=5.1cm,axis lines=middle,grid=both,minor tick num=1,major grid style={gray!28},minor grid style={gray!12},xlabel={$x$},ylabel={$y$},tick label style={font=\scriptsize},label style={font=\small},samples=160,axis equal image}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large Análisis Matemático III\par}
+\vspace{2.6cm}
+{\Huge\bfseries TEMA 5\par}
+\vspace{0.8cm}
+{\LARGE\bfseries SOLUCIÓN DE\par\medskip LOS PROBLEMAS\par}
+\vspace{1.2cm}
+{\Large Integrales de superficie\par}
+\vfill
+{\large Curso 2026--2027\par}
+\end{titlepage}
+\setcounter{page}{1}
+
+\problema{Calcula $\displaystyle\iint_S(y^2+2yz)\dd S$, donde $S$ es la parte en el primer octante del plano $2x+y+2z=6$.}
+Despejamos la variable $z$ y calculamos las derivadas parciales de la función que define la superficie:
+\[
+z=f(x,y)=3-x-\frac y2\Longrightarrow f_x=-1,\quad f_y=-\frac12.
+\]
+\[
+\dd S=\sqrt{1+f_x^2+f_y^2}\dd x\dd y=\frac32\dd x\dd y.
+\]
+Como $z\geq0$, la proyección sobre el plano $XY$ viene dada por $2x+y\leq6$, con $x,y\geq0$.
+\begin{center}
+\begin{tikzpicture}[scale=.7,>=stealth]
+\fill[verdeEjercicio!15] (0,0)--(3,0)--(0,6)--cycle;
+\draw[->] (-.3,0)--(4,0) node[right]{$x$};\draw[->] (0,-.3)--(0,6.6) node[above]{$y$};
+\draw[verdeEjercicio,thick] (3,0)--(0,6) node[midway,above right]{$2x+y=6$};
+\node[below] at (3,0){$3$};\node[left] at (0,6){$6$};\node at (.8,1.8){$R_{xy}$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+\iint_S(y^2+2yz)\dd S=\frac32\int_0^6\int_0^{3-y/2}\left(y^2+2y\left(3-x-\frac y2\right)\right)\dd x\dd y=\\
+=\frac32\int_0^6\left[6yx-yx^2\right]_0^{3-y/2}\dd y
+=\frac32\int_0^6\left(9y-\frac{y^3}{4}\right)\dd y=\\
+=\frac32\left[\frac{9y^2}{2}-\frac{y^4}{16}\right]_0^6=\frac{243}{2}.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_S(x+y+z)\dd S$, donde $S$ es la porción del plano $x+2y+4z=4$ del primer octante.}
+\[
+z=1-\frac x4-\frac y2\Longrightarrow \dd S=\sqrt{1+\frac1{16}+\frac14}\dd x\dd y=\frac{\sqrt{21}}4\dd x\dd y.
+\]
+La proyección sobre $XY$ es el triángulo de vértices $(0,0)$, $(4,0)$ y $(0,2)$, por lo que $0\leq y\leq2$ y $0\leq x\leq4-2y$.
+\begin{gather*}
+\iint_S(x+y+z)\dd S=\frac{\sqrt{21}}4\int_0^2\int_0^{4-2y}\left(1+\frac{3x}4+\frac y2\right)\dd x\dd y=\\
+=\frac{\sqrt{21}}4\int_0^2\left[x+\frac{3x^2}8+\frac{xy}2\right]_0^{4-2y}\dd y
+=\frac{\sqrt{21}}4\int_0^2\left(10-6y+\frac{y^2}2\right)\dd y=\\
+=\frac{\sqrt{21}}4\left[10y-3y^2+\frac{y^3}6\right]_0^2=\frac{7\sqrt{21}}3.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_S(x+z)\dd S$, donde $S$ es la porción en el primer octante del cilindro $y^2+z^2=9$ entre $x=0$ y $x=4$.}
+Utilizaremos una parametrización del cilindro cuyo eje coincide con el eje $X$:
+\[
+\vec r(u,v)=(u,3\cos(v),3\sen(v)),\quad 0\leq u\leq4,\quad 0\leq v\leq\frac\pi2.
+\]
+\[
+\vec r_u=(1,0,0),\quad \vec r_v=(0,-3\sen(v),3\cos(v)).
+\]
+\[
+\vec r_u\times\vec r_v=(0,-3\cos(v),-3\sen(v))\Longrightarrow\norm{\vec r_u\times\vec r_v}=3.
+\]
+\begin{gather*}
+\iint_S(x+z)\dd S=3\int_0^{\pi/2}\int_0^4(u+3\sen(v))\dd u\dd v=\\
+=3\int_0^{\pi/2}\left[\frac{u^2}2+3u\sen(v)\right]_0^4\dd v
+=3\left[8v-12\cos(v)\right]_0^{\pi/2}=12\pi+36.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_S xz^2\dd S$, donde $S$ es la porción del cilindro parabólico $y=2x^2+1$ que se encuentra en el primer octante limitado por los planos $x=0$, $x=2$, $z=4$, $z=8$.}
+En este caso la proyección sobre el plano $XZ$ es el rectángulo $[0,2]\times[4,8]$.
+\[
+y=g(x,z)=2x^2+1\Longrightarrow g_x=4x,\quad g_z=0\Longrightarrow \dd S=\sqrt{1+16x^2}\dd x\dd z.
+\]
+\begin{gather*}
+\iint_Sxz^2\dd S=\int_0^2 x\sqrt{1+16x^2}\dd x\int_4^8 z^2\dd z=\\
+=\left[\frac{(1+16x^2)^{3/2}}{48}\right]_0^2\left[\frac{z^3}3\right]_4^8
+=\frac{28}{9}(65\sqrt{65}-1).
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_S z^2\dd S$, donde $S$ es la superficie total del cono definido por $\sqrt{x^2+y^2}\leq z\leq2$.}
+La superficie consta de la parte lateral $S_1$ y la tapa circular $S_2$ situada en $z=2$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=stealth]
+\fill[verdeEjercicio!12] (-2,2)--(0,0)--(2,2) arc (0:-180:2 and .38);
+\draw[verdeEjercicio,thick] (-2,2)--(0,0)--(2,2);\draw[verdeEjercicio,thick,fill=verdeEjercicio!15] (0,2) ellipse (2 and .38);
+\draw[->] (0,-.25)--(0,2.85) node[above]{$z$};\draw[dashed] (0,2)--(2,2) node[midway,above]{$2$};\node[left] at (-.7,1){$S_1$};\node[right] at (2,2){$S_2$};
+\end{tikzpicture}
+\end{center}
+Para $S_1$ utilizaremos $\vec r(r,\theta)=(r\cos(\theta),r\sen(\theta),r)$, con $0\leq r\leq2$ y $0\leq\theta\leq2\pi$.
+\[
+\vec r_r\times\vec r_\theta=(-r\cos(\theta),-r\sen(\theta),r)\Longrightarrow\norm{\vec r_r\times\vec r_\theta}=\sqrt2r.
+\]
+\[
+\iint_{S_1}z^2\dd S=\int_0^{2\pi}\int_0^2 r^2\sqrt2r\dd r\dd\theta=2\pi\sqrt2\left[\frac{r^4}4\right]_0^2=8\pi\sqrt2.
+\]
+En $S_2$ se cumple $z=2$ y $\dd S=\dd x\dd y$. Por lo tanto,
+\[
+\iint_{S_2}z^2\dd S=4\int_0^{2\pi}\int_0^2r\dd r\dd\theta=16\pi.
+\]
+\[
+\iint_S z^2\dd S=8\pi\sqrt2+16\pi=8\pi(\sqrt2+2).
+\]
+
+\problema{Calcula $\displaystyle\iint_S(x-y)\dd S$, donde $S$ es el cilindro $x^2+y^2=1$ con $0\leq z\leq2$, incluyendo las tapas circulares del cilindro.}
+Denominaremos $S_1$ a la superficie lateral y $S_2,S_3$ a las tapas inferior y superior. Para la superficie lateral:
+\[
+\vec r(u,v)=(\cos(u),\sen(u),v),\quad 0\leq u\leq2\pi,\quad 0\leq v\leq2.
+\]
+\[
+\vec r_u\times\vec r_v=(\cos(u),\sen(u),0)\Longrightarrow\norm{\vec r_u\times\vec r_v}=1.
+\]
+\[
+\iint_{S_1}(x-y)\dd S=2\int_0^{2\pi}(\cos(u)-\sen(u))\dd u=2[\sen(u)+\cos(u)]_0^{2\pi}=0.
+\]
+En ambas tapas el recinto de integración es el círculo unidad, y $\dd S=\dd x\dd y$.
+\[
+\iint_{S_i}(x-y)\dd S=\int_0^{2\pi}\int_0^1r^2(\cos(\theta)-\sen(\theta))\dd r\dd\theta=0\quad (i=2,3).
+\]
+Por lo tanto, la integral sobre $S$ es nula. De manera alternativa, se puede justificar el resultado mediante la simetría respecto del plano $x=y$.
+
+\problema{Calcula $\displaystyle\iint_S5\dd S$, donde $S$ es la superficie dada por $\vec r(u,v)=(u,u^2,v)$ con $0\leq u\leq2$, $0\leq v\leq u$.}
+\[
+\vec r_u=(1,2u,0),\quad \vec r_v=(0,0,1)\Longrightarrow \vec r_u\times\vec r_v=(2u,-1,0).
+\]
+\begin{gather*}
+\iint_S5\dd S=5\int_0^2\int_0^u\sqrt{4u^2+1}\dd v\dd u
+=5\int_0^2u\sqrt{4u^2+1}\dd u=\\
+=5\left[\frac{(4u^2+1)^{3/2}}{12}\right]_0^2=\frac5{12}(17\sqrt{17}-1).
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_S(x^2-z)\dd S$, donde $S$ es la superficie parametrizada por $\vec r(u,v)=(v,u^2+v,1)$ para $0\leq u\leq2$ y $0\leq v\leq3$.}
+\[
+\vec r_u=(0,2u,0),\quad \vec r_v=(1,1,0)\Longrightarrow \vec r_u\times\vec r_v=(0,0,-2u).
+\]
+Puesto que $u\geq0$, el módulo del producto vectorial es $2u$. La parametrización es inyectiva y regular salvo en el borde $u=0$, de área nula.
+\begin{gather*}
+\iint_S(x^2-z)\dd S=\int_0^3\int_0^2(v^2-1)2u\dd u\dd v
+=\int_0^3(v^2-1)[u^2]_0^2\dd v=\\
+=4\left[\frac{v^3}3-v\right]_0^3=24.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_S\frac{1}{\sqrt{x^2+y^2+z^2}}\dd S$, donde $S$ es la superficie cilíndrica definida mediante $\vec r(u,v)=(a\cos(u),a\sen(u),v)$ con $0\leq u\leq2\pi$, $0\leq v\leq2$, $a>0$.}
+\[
+\vec r_u=(-a\sen(u),a\cos(u),0),\quad \vec r_v=(0,0,1).
+\]
+\[
+\vec r_u\times\vec r_v=(a\cos(u),a\sen(u),0)\Longrightarrow \norm{\vec r_u\times\vec r_v}=a.
+\]
+\begin{gather*}
+\iint_S\frac{\dd S}{\sqrt{x^2+y^2+z^2}}=\int_0^{2\pi}\int_0^2\frac{a}{\sqrt{a^2+v^2}}\dd v\dd u=\\
+=2\pi a\left[\Ln\left(v+\sqrt{a^2+v^2}\right)\right]_0^2
+=2\pi a\Ln\left(\frac{2+\sqrt{a^2+4}}a\right).
+\end{gather*}
+
+\problema{Calcula la integral de superficie del campo vectorial $\vec F(x,y,z)=(-y,x,0)$ si $S$ es la superficie parametrizada como $\vec r(u,v)=(u,v^2-u,u+v)$ con $0\leq u\leq3$, $0\leq v\leq4$, con la orientación inducida por la parametrización.}
+\[
+\vec r_u=(1,-1,1),\quad \vec r_v=(0,2v,1)\Longrightarrow \vec r_u\times\vec r_v=(-1-2v,-1,2v).
+\]
+\begin{gather*}
+\vec F(\vec r(u,v))=(u-v^2,u,0)\\
+\Longrightarrow \vec F(\vec r(u,v))\cdot(\vec r_u\times\vec r_v)=(u-v^2)(-1-2v)-u\\
+=v^2+2v^3-2u-2uv.
+\end{gather*}
+\begin{gather*}
+\iint_S\vec F\cdot\dd\vec S=\int_0^4\int_0^3(v^2+2v^3-2u-2uv)\dd u\dd v=\\
+=\int_0^4[(v^2+2v^3)u-(1+v)u^2]_0^3\dd v
+=\left[v^3+\frac32v^4-9v-\frac92v^2\right]_0^4=340.
+\end{gather*}
+
+\problema{Calcula la integral de superficie del campo vectorial $\vec F(x,y,z)=(0,-z,y)$ si $S$ es la porción de la esfera unitaria que se encuentra en el primer octante orientada hacia el exterior de la esfera.}
+En la esfera unidad el vector normal unitario exterior es $\vec N=(x,y,z)$, puesto que $x^2+y^2+z^2=1$.
+\[
+\vec F\cdot\vec N=(0,-z,y)\cdot(x,y,z)=-zy+yz=0.
+\]
+El campo es tangente a la superficie en todos sus puntos, por lo que su componente normal es nula. Por lo tanto,
+\[
+\iint_S\vec F\cdot\dd\vec S=\iint_S0\dd S=0.
+\]
+
+\problema{Determina el área de la porción de la esfera $x^2+y^2+z^2=a^2$ que se encuentra sobre el plano $XY$ y dentro del cilindro $x^2+y^2=b^2$, donde $0<b<a$.}
+En la semiesfera superior se cumple $z=f(x,y)=\sqrt{a^2-x^2-y^2}$. La proyección de la superficie sobre el plano $XY$ es el círculo de radio $b$ centrado en el origen.
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=stealth]
+\fill[verdeEjercicio!16] (-1.2,1.6) arc (126.8699:53.1301:2)--(1.2,1.6)--cycle;
+\draw[gray] (2,0) arc(0:180:2);\draw[verdeEjercicio,thick] (-1.2,1.6) arc(126.8699:53.1301:2);
+\draw[dashed] (-1.2,0)--(-1.2,2.25) (1.2,0)--(1.2,2.25);
+\draw[->] (-2.3,0)--(2.5,0) node[right]{$x$};\draw[->] (0,-.2)--(0,2.65) node[above]{$z$};
+\draw[dashed] (-1.2,1.6)--(1.2,1.6);\node[left] at (0,1.45){$\sqrt{a^2-b^2}$};
+\node[below] at (1.2,0){$b$};\node[below] at (-1.2,0){$-b$};\node[right] at (0,2){$a$};
+\end{tikzpicture}
+\end{center}
+\[
+f_x=\frac{-x}{\sqrt{a^2-x^2-y^2}},\quad f_y=\frac{-y}{\sqrt{a^2-x^2-y^2}}.
+\]
+\[
+\sqrt{1+f_x^2+f_y^2}=\sqrt{\frac{a^2}{a^2-x^2-y^2}}=\frac a{\sqrt{a^2-x^2-y^2}}.
+\]
+Utilizando coordenadas polares:
+\begin{gather*}
+\text{Área}=\iint_S\dd S=\int_0^{2\pi}\int_0^b\frac{ar}{\sqrt{a^2-r^2}}\dd r\dd\theta=\\
+=2\pi a\left[-\sqrt{a^2-r^2}\right]_0^b=2\pi a\left(a-\sqrt{a^2-b^2}\right).
+\end{gather*}
+
+\problema{Determina el área de la superficie lateral (sin incluir la base) de un cono genérico de altura $h$ y radio $a$.}
+Situamos el vértice en el origen y la base en el plano $z=h$. Por semejanza de triángulos, $z=(h/a)r$. Suponemos $a,h>0$.
+\[
+\vec r(r,\theta)=\left(r\cos(\theta),r\sen(\theta),\frac ha r\right),\quad 0\leq r\leq a,\quad 0\leq\theta\leq2\pi.
+\]
+\[
+\vec r_r=\left(\cos(\theta),\sen(\theta),\frac ha\right),\quad \vec r_\theta=(-r\sen(\theta),r\cos(\theta),0).
+\]
+\[
+\vec r_r\times\vec r_\theta=\left(-\frac{hr}a\cos(\theta),-\frac{hr}a\sen(\theta),r\right)
+\Longrightarrow \norm{\vec r_r\times\vec r_\theta}=\frac r a\sqrt{a^2+h^2}.
+\]
+\begin{gather*}
+\text{Área}=\int_0^{2\pi}\int_0^a\frac r a\sqrt{a^2+h^2}\dd r\dd\theta
+=\frac{2\pi\sqrt{a^2+h^2}}a\left[\frac{r^2}2\right]_0^a=\\
+=\pi a\sqrt{a^2+h^2}.
+\end{gather*}
+Nota: $\sqrt{a^2+h^2}$ es la longitud de la generatriz del cono.
+
+\problema{Determina el área de la superficie con parametrización $\vec r(u,v)=(u+v,u^2,2v)$ para $0\leq u\leq3$, $0\leq v\leq2$.}
+\[
+\vec r_u=(1,2u,0),\quad \vec r_v=(1,0,2)\Longrightarrow \vec r_u\times\vec r_v=(4u,-2,-2u).
+\]
+\[
+\norm{\vec r_u\times\vec r_v}=\sqrt{16u^2+4+4u^2}=2\sqrt{5u^2+1}.
+\]
+\begin{gather*}
+\text{Área}=\int_0^3\int_0^2 2\sqrt{5u^2+1}\dd v\dd u=4\int_0^3\sqrt{5u^2+1}\dd u=\\
+=\frac4{\sqrt5}\int_0^{3\sqrt5}\sqrt{1+t^2}\dd t
+=\frac2{\sqrt5}\left[t\sqrt{1+t^2}+\Ln(t+\sqrt{1+t^2})\right]_0^{3\sqrt5}=\\
+=6\sqrt{46}+\frac2{\sqrt5}\Ln(3\sqrt5+\sqrt{46}).
+\end{gather*}
+En el tercer paso se ha realizado el cambio $t=\sqrt5u$.
+
+\problema{Calcula la masa de la superficie del paraboloide $z=1+x^2+y^2$ que se encuentra en el primer octante con $1\leq z\leq5$ si la densidad en cada punto de la superficie es proporcional a su distancia al plano $z=0$.}
+La densidad viene dada por $\mu(x,y,z)=kz$, con $k>0$. Puesto que $1\leq1+x^2+y^2\leq5$, la proyección sobre $XY$ es el cuarto de círculo de radio 2 del primer cuadrante.
+\[
+f_x=2x,\quad f_y=2y\Longrightarrow \dd S=\sqrt{1+4x^2+4y^2}\dd x\dd y.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.25,>=stealth]
+\fill[verdeEjercicio!15] (0,0)--(2,0) arc(0:90:2)--cycle;
+\draw[->] (-.25,0)--(2.6,0) node[right]{$x$};\draw[->] (0,-.25)--(0,2.5) node[above]{$y$};
+\draw[verdeEjercicio,thick] (2,0) arc(0:90:2);\node[below] at (2,0){$2$};\node[left] at (0,2){$2$};\node at (.65,.65){$R_{xy}$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+m(S)=\iint_S\mu\dd S=k\int_0^{\pi/2}\int_0^2(1+r^2)\sqrt{1+4r^2}\,r\dd r\dd\theta=\\
+=\frac{k\pi}2\int_0^2(1+r^2)r\sqrt{1+4r^2}\dd r.
+\end{gather*}
+Realizamos el cambio de variable $t=1+4r^2$, con lo que $r\dd r=\dd t/8$ y $1+r^2=(t+3)/4$.
+\begin{gather*}
+m(S)=\frac{k\pi}{64}\int_1^{17}(t+3)\sqrt t\dd t
+=\frac{k\pi}{64}\left[\frac25t^{5/2}+2t^{3/2}\right]_1^{17}=\\
+=\frac{k\pi}{160}(374\sqrt{17}-6).
+\end{gather*}
+
+\problema{Calcula la masa de una lámina en forma de cono dada por la expresión $z=4-2\sqrt{x^2+y^2}$ con $0\leq z\leq4$ si en cada punto de la superficie la densidad es proporcional a la distancia entre el punto y el eje $Z$.}
+La densidad es $\mu(x,y,z)=k\sqrt{x^2+y^2}$, con $k>0$. El cono se puede parametrizar como
+\[
+\vec r(r,\theta)=(r\cos(\theta),r\sen(\theta),4-2r),\quad 0\leq r\leq2,\quad 0\leq\theta\leq2\pi.
+\]
+\[
+\vec r_r\times\vec r_\theta=(2r\cos(\theta),2r\sen(\theta),r)\Longrightarrow \norm{\vec r_r\times\vec r_\theta}=\sqrt5r.
+\]
+\[
+m(S)=\int_0^{2\pi}\int_0^2kr\sqrt5r\dd r\dd\theta=2\pi k\sqrt5\left[\frac{r^3}3\right]_0^2=\frac{16\pi k\sqrt5}3.
+\]
+Se considera únicamente la lámina cónica descrita por la ecuación, sin añadir una base circular.
+
+\problema{Calcula la masa de una lámina dada por la expresión $z=1+x+2y$ con $0\leq x\leq4$ y $0\leq y\leq2$ si la densidad está dada por la función $\mu(x,y,z)=x^2yz$.}
+\[
+f_x=1,\quad f_y=2\Longrightarrow \dd S=\sqrt{1+1+4}\dd x\dd y=\sqrt6\dd x\dd y.
+\]
+\begin{gather*}
+m(S)=\sqrt6\int_0^4\int_0^2x^2y(1+x+2y)\dd y\dd x=\\
+=\sqrt6\int_0^4 x^2\left[\frac{(1+x)y^2}2+\frac{2y^3}3\right]_0^2\dd x=\\
+=\sqrt6\int_0^4\left(\frac{22}3x^2+2x^3\right)\dd x
+=\sqrt6\left[\frac{22}9x^3+\frac{x^4}2\right]_0^4=\frac{2560\sqrt6}9.
+\end{gather*}
+
+\problema{Calcula el flujo del campo vectorial $\vec F(x,y,z)=(x,-1,z)$ a través de la superficie $S$ dada por la ecuación $z=x\cos(y)$ con $0\leq x\leq1$, $\pi/4\leq y\leq\pi/3$ y orientación hacia abajo.}
+Utilizaremos la parametrización $\vec r(x,y)=(x,y,x\cos(y))$.
+\[
+\vec r_x=(1,0,\cos(y)),\quad \vec r_y=(0,1,-x\sen(y)).
+\]
+\[
+\vec r_x\times\vec r_y=(-\cos(y),x\sen(y),1).
+\]
+Puesto que su tercera componente es positiva, el vector normal anterior apunta hacia arriba. Para la orientación requerida debemos cambiar su signo:
+\[
+\vec n=(\cos(y),-x\sen(y),-1).
+\]
+\[
+\vec F(\vec r(x,y))\cdot\vec n=x\cos(y)+x\sen(y)-x\cos(y)=x\sen(y).
+\]
+\begin{gather*}
+\text{Flujo}=\int_{\pi/4}^{\pi/3}\int_0^1x\sen(y)\dd x\dd y=\\
+=\left[\frac{x^2}2\right]_0^1[-\cos(y)]_{\pi/4}^{\pi/3}=\frac12\left(-\frac12+\frac{\sqrt2}2\right)=\frac{\sqrt2-1}4.
+\end{gather*}
+
+\problema{Calcula el flujo del campo vectorial $\vec F(x,y,z)=(y,x,z)$ a través de la superficie $S$ con parametrización $\vec r(u,v)=(\cos(v),\sen(v),u)$ con $0\leq u\leq2$, $\pi/2\leq v\leq\pi$, con la orientación inducida por la parametrización.}
+\[
+\vec r_u=(0,0,1),\quad \vec r_v=(-\sen(v),\cos(v),0)\Longrightarrow \vec r_u\times\vec r_v=(-\cos(v),-\sen(v),0).
+\]
+El vector normal inducido apunta hacia el eje del cilindro, es decir, hacia el interior.
+\begin{center}
+\begin{tikzpicture}[scale=1.65,>=stealth]
+\draw[->] (-1.45,0)--(1.15,0) node[right]{$x$};\draw[->] (0,-.25)--(0,1.35) node[above]{$y$};
+\draw[verdeEjercicio,very thick] (0,1) arc(90:180:1);
+\draw[->,thick] (-.707,.707)--(-.15,.15) node[midway,below left]{$\vec n$};
+\node[left] at (-1,0){$-1$};\node[right] at (0,1){$1$};
+\end{tikzpicture}
+\end{center}
+\[
+\vec F(\vec r(u,v))=(\sen(v),\cos(v),u)\Longrightarrow \vec F\cdot(\vec r_u\times\vec r_v)=-2\sen(v)\cos(v).
+\]
+\begin{gather*}
+\text{Flujo}=\int_{\pi/2}^{\pi}\int_0^2-2\sen(v)\cos(v)\dd u\dd v=\\
+=-2[\sen^2(v)]_{\pi/2}^{\pi}=-2(0-1)=2.
+\end{gather*}
+
+\problema{Calcula el flujo del campo vectorial $\vec F(x,y,z)=(y,-x,z)$ a través de la superficie cónica $z=\sqrt{x^2+y^2}$ con $0\leq z\leq2$ orientada hacia arriba.}
+Utilizaremos la parametrización $\vec r(r,\theta)=(r\cos(\theta),r\sen(\theta),r)$, con $r\in[0,2]$ y $\theta\in[0,2\pi]$.
+\[
+\vec r_r=(\cos(\theta),\sen(\theta),1),\quad \vec r_\theta=(-r\sen(\theta),r\cos(\theta),0).
+\]
+\[
+\vec r_r\times\vec r_\theta=(-r\cos(\theta),-r\sen(\theta),r).
+\]
+La tercera componente es positiva para $r>0$, por lo que la orientación coincide con la requerida. El vértice tiene área nula y no afecta al cálculo.
+\begin{gather*}
+\vec F(\vec r(r,\theta))=(r\sen(\theta),-r\cos(\theta),r)\\
+\Longrightarrow \vec F\cdot(\vec r_r\times\vec r_\theta)=-r^2\sen(\theta)\cos(\theta)+r^2\cos(\theta)\sen(\theta)+r^2=r^2.
+\end{gather*}
+\[
+\text{Flujo}=\int_0^{2\pi}\int_0^2r^2\dd r\dd\theta=2\pi\left[\frac{r^3}3\right]_0^2=\frac{16\pi}3.
+\]
+\end{document}

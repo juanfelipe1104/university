@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{amsmath}
+\usepackage[charter]{mathdesign}
+\usepackage{noto-sans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=15mm,right=15mm,top=19mm,bottom=19mm,headheight=15pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem,cancel,mathtools,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{verdeEjercicio}{HTML}{008744}
+\definecolor{fondoEnunciado}{HTML}{F7F7F7}
+\providecommand{\sen}{\operatorname{sen}}
+\providecommand{\Ln}{\operatorname{Ln}}
+\DeclareMathOperator{\rg}{rg}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Tema 6 - Teoremas integrales}
+\fancyhead[R]{\small Solución de los problemas}
+\fancyfoot[L]{\small Análisis Matemático III}
+\fancyfoot[R]{\small Pág. \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcounter{problema}
+\newcommand{\problema}[1]{\par\addvspace{10pt}\Needspace{125pt}\refstepcounter{problema}%
+  \noindent\textcolor{verdeEjercicio}{\textbf{PROBLEMA \theproblema}}\par\nopagebreak
+  \begin{tcolorbox}[enhanced,breakable,colback=fondoEnunciado,colframe=verdeEjercicio,boxrule=0.55pt,arc=1mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=2pt,after skip=8pt]#1\end{tcolorbox}\nopagebreak
+  \textbf{Solución:}\par\nopagebreak}
+\newcommand{\apartado}[1]{\par\medskip\textbf{#1)}\;}
+\pgfplotsset{curva/.style={width=0.31\textwidth,height=5.1cm,axis lines=middle,grid=both,minor tick num=1,major grid style={gray!28},minor grid style={gray!12},xlabel={$x$},ylabel={$y$},tick label style={font=\scriptsize},label style={font=\small},samples=160,axis equal image}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large Análisis Matemático III\par}
+\vspace{2.6cm}
+{\Huge\bfseries TEMA 6\par}
+\vspace{0.8cm}
+{\LARGE\bfseries SOLUCIÓN DE\par\medskip LOS PROBLEMAS\par}
+\vspace{1.2cm}
+{\Large Teoremas integrales\par}
+\vfill
+{\large Curso 2026--2027\par}
+\end{titlepage}
+\setcounter{page}{1}
+
+\problema{Comprueba el teorema de Gauss con el campo $\vec F=(4x,-2y^2,z^2)$ y el recinto limitado por $x^2+y^2=4$, $z=0$, $z=3$.}
+El campo es de clase $C^1$ en todo $\R^3$ y la frontera del cilindro es cerrada y regular a trozos. Comprobaremos ambos miembros del teorema de Gauss, con la normal exterior.
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth]
+\fill[verdeEjercicio!15] (-2,0) arc(180:360:2 and .5)--(2,3) arc(0:180:2 and .5)--cycle;
+\draw[verdeEjercicio,thick] (-2,0)--(-2,3) (2,0)--(2,3) (-2,0) arc(180:360:2 and .5);
+\draw[verdeEjercicio,dashed] (-2,0) arc(180:0:2 and .5);
+\draw[verdeEjercicio,fill=verdeEjercicio!10] (0,3) ellipse(2 and .5);
+\draw[->] (0,3)--(0,4) node[above]{$z$};\node at (0,3){$S_2$};\node at (0,1.4){$S_3$};\node at (-.7,-.65){$S_1$};
+\end{tikzpicture}
+\end{center}
+\apartado{a} Integral de superficie.
+Descomponemos $S=S_1\cup S_2\cup S_3$, siendo $S_1$ la base inferior, $S_2$ la superior y $S_3$ la superficie lateral.
+\[
+\iint_S\vec F\cdot\vec N\dd S=\sum_{i=1}^3\iint_{S_i}\vec F\cdot\vec N\dd S.
+\]
+En las bases utilizamos $\vec r(u,v)=(u\cos(v),u\sen(v),c)$, con $0\leq u\leq2$, $0\leq v\leq2\pi$ y $c=0$ o $c=3$.
+\[
+\vec r_u\times\vec r_v=\begin{vmatrix}\vec i&\vec j&\vec k\\\cos(v)&\sen(v)&0\\-u\sen(v)&u\cos(v)&0\end{vmatrix}=(0,0,u).
+\]
+En $S_1$ utilizamos el vector opuesto, que apunta hacia abajo; en $S_2$ el vector obtenido apunta hacia el exterior.
+\begin{gather*}
+\iint_{S_1}\vec F\cdot\vec N\dd S=\int_0^2\int_0^{2\pi}(4u\cos(v),-2u^2\sen^2(v),0)\cdot(0,0,-u)\dd v\dd u=0,\\
+\iint_{S_2}\vec F\cdot\vec N\dd S=\int_0^2\int_0^{2\pi}9u\dd v\dd u=18\pi\left[\frac{u^2}{2}\right]_0^2=36\pi.
+\end{gather*}
+Para $S_3$ utilizamos $\vec r(u,v)=(2\cos(u),2\sen(u),v)$, con $u\in[0,2\pi]$ y $v\in[0,3]$.
+\[
+\vec r_u\times\vec r_v=\begin{vmatrix}\vec i&\vec j&\vec k\\-2\sen(u)&2\cos(u)&0\\0&0&1\end{vmatrix}=(2\cos(u),2\sen(u),0).
+\]
+Este vector apunta hacia el exterior del cilindro.
+\begin{gather*}
+\iint_{S_3}\vec F\cdot\vec N\dd S=\int_0^{2\pi}\int_0^3(16\cos^2(u)-16\sen^3(u))\dd v\dd u=\\
+=48\int_0^{2\pi}\left(\frac{1+\cos(2u)}2-\sen(u)+\sen(u)\cos^2(u)\right)\dd u=\\
+=48\left[\frac u2+\frac{\sen(2u)}4+\cos(u)-\frac{\cos^3(u)}3\right]_0^{2\pi}=48\pi.
+\end{gather*}
+Luego, el flujo total es $0+36\pi+48\pi=84\pi$.
+\apartado{b} Integral de volumen.
+\[
+\nabla\cdot\vec F=\frac{\partial(4x)}{\partial x}+\frac{\partial(-2y^2)}{\partial y}+\frac{\partial(z^2)}{\partial z}=4-4y+2z.
+\]
+Utilizamos coordenadas cilíndricas, con $0\leq r\leq2$, $0\leq\theta\leq2\pi$, $0\leq z\leq3$ y $|J|=r$.
+\begin{gather*}
+\iiint_D\nabla\cdot\vec F\dd V=\int_0^{2\pi}\int_0^2\int_0^3(4-4r\sen(\theta)+2z)r\dd z\dd r\dd\theta=\\
+=\int_0^{2\pi}\int_0^2(21-12r\sen(\theta))r\dd r\dd\theta=\\
+=\int_0^{2\pi}(42-32\sen(\theta))\dd\theta=84\pi.
+\end{gather*}
+Ambas integrales coinciden, por lo que se verifica el teorema de Gauss.
+
+\problema{Calcula $\displaystyle\iint_S\vec F\cdot\vec N\dd S$, donde $\vec F=(4xz,-y^2,yz)$ y $S$ es la superficie del cubo $[0,1]^3$, con normal exterior.}
+Aplicamos Gauss, puesto que el campo es polinómico y $S$ es la frontera del cubo $D=[0,1]^3$.
+\[
+\nabla\cdot\vec F=4z-2y+y=4z-y.
+\]
+\begin{gather*}
+\iint_S\vec F\cdot\vec N\dd S=\iiint_D(4z-y)\dd V=\int_0^1\int_0^1\int_0^1(4z-y)\dd z\dd y\dd x=\\
+=\int_0^1\int_0^1[2z^2-yz]_0^1\dd y\dd x=\int_0^1\left[2y-\frac{y^2}2\right]_0^1\dd x=\frac32.
+\end{gather*}
+\textit{Nota:} El teorema permite sustituir las seis integrales de superficie por una única integral triple.
+
+\problema{Halla el flujo exterior de $\vec F=(2x^2+y^2+z^2,2y^2+z^2+x^2,2z^2+x^2+y^2)$ a través del cubo de arista unidad centrado en el origen.}
+El sólido es $D=[-1/2,1/2]^3$. El campo es de clase $C^1$ y podemos aplicar Gauss.
+\[
+\nabla\cdot\vec F=4x+4y+4z.
+\]
+\begin{gather*}
+\iint_S\vec F\cdot\vec N\dd S=4\int_{-1/2}^{1/2}\int_{-1/2}^{1/2}\int_{-1/2}^{1/2}(x+y+z)\dd z\dd y\dd x=\\
+=4\int_{-1/2}^{1/2}\int_{-1/2}^{1/2}(x+y)\dd y\dd x=4\int_{-1/2}^{1/2}x\dd x=0.
+\end{gather*}
+\textit{Nota:} La divergencia es impar respecto del origen y el recinto es simétrico respecto de dicho punto.
+
+\problema{Halla el flujo de $\vec F=(x,y,z)$ a través de la cara externa del elipsoide $\frac{(x-p)^2}{a^2}+\frac{(y-q)^2}{b^2}+\frac{(z-r)^2}{c^2}=1$.}
+Sean $a,b,c>0$ los semiejes. Como $\nabla\cdot\vec F=3$, aplicando Gauss obtenemos tres veces el volumen del elipsoide. Utilizamos el cambio
+\[
+\left\{\begin{aligned}x&=p+a\rho\cos(\theta)\sen(\phi),\\y&=q+b\rho\sen(\theta)\sen(\phi),\\z&=r+c\rho\cos(\phi).\end{aligned}\right.
+\]
+Al sustituir en la ecuación del elipsoide, obtenemos $\rho^2=1$. Por tanto, $\rho\in[0,1]$, $\theta\in[0,2\pi]$, $\phi\in[0,\pi]$.
+\begin{gather*}
+J=\begin{vmatrix}a\cos\theta\sen\phi&-a\rho\sen\theta\sen\phi&a\rho\cos\theta\cos\phi\\b\sen\theta\sen\phi&b\rho\cos\theta\sen\phi&b\rho\sen\theta\cos\phi\\c\cos\phi&0&-c\rho\sen\phi\end{vmatrix}\\
+=-abc\rho^2\sen\phi(\sen^2\phi+\cos^2\phi)=-abc\rho^2\sen\phi\Longrightarrow |J|=abc\rho^2\sen\phi.
+\end{gather*}
+\begin{gather*}
+\iint_S\vec F\cdot\vec N\dd S=3abc\int_0^{2\pi}\int_0^\pi\int_0^1\rho^2\sen(\phi)\dd\rho\dd\phi\dd\theta=\\
+=3abc\cdot2\pi[-\cos(\phi)]_0^\pi\left[\frac{\rho^3}3\right]_0^1=4\pi abc.
+\end{gather*}
+
+\problema{Dado $F=x^2+2y^2+3z^2-2xy+2xz+yz-3x-4y+2z+1$ y un campo vectorial $\vec W$ de clase $C^2$, calcula el flujo exterior de $\nabla F+\operatorname{rot}\vec W$ a través de la esfera de radio $R$ y centro $(a,b,c)$.}
+Llamamos $\vec G=\nabla F+\nabla\times\vec W$. Por el teorema de Schwarz, si $\vec W=(P,Q,H)$ es de clase $C^2$,
+\[
+\nabla\cdot(\nabla\times\vec W)=H_{yx}-Q_{zx}+P_{zy}-H_{xy}+Q_{xz}-P_{yz}=0.
+\]
+Por otra parte,
+\begin{gather*}
+\nabla F=(2x-2y+2z-3,4y-2x+z-4,6z+2x+y+2),\\
+\nabla\cdot(\nabla F)=2+4+6=12\Longrightarrow\nabla\cdot\vec G=12.
+\end{gather*}
+Aplicamos Gauss a la bola $D$ y utilizamos coordenadas esféricas centradas en $(a,b,c)$:
+\begin{gather*}
+\iint_S\vec G\cdot\vec N\dd S=12\iiint_D\dd V=12\int_0^{2\pi}\int_0^\pi\int_0^R\rho^2\sen(\phi)\dd\rho\dd\phi\dd\theta=\\
+=12\cdot2\pi\cdot2\cdot\frac{R^3}3=16\pi R^3.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_S\vec r\cdot\vec N\dd S$, donde $\vec r=(x,y,z)$ es el vector de posición y $S$ limita un sólido de volumen $V$, con normal exterior.}
+Suponiendo que la frontera cumple las hipótesis de Gauss, tenemos
+\[
+\nabla\cdot\vec r=1+1+1=3\Longrightarrow\iint_S\vec r\cdot\vec N\dd S=\iiint_D3\dd V=3V.
+\]
+\textit{Nota:} De aquí se obtiene la fórmula $V=\frac13\iint_S\vec r\cdot\vec N\dd S$.
+
+\problema{Comprueba el teorema de Stokes para $\vec F=(-y,2x,x+z)$ en la semiesfera $x^2+y^2+z^2=9$, $z\geq0$, orientada hacia el exterior.}
+El campo es de clase $C^1$ y la frontera $C$ de la semiesfera es la circunferencia de radio 3 en $z=0$. La normal exterior induce el sentido antihorario visto desde arriba.
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=stealth]
+\fill[verdeEjercicio!12] (-2,0) arc(180:0:2)--(2,0) arc(0:-180:2 and .55)--cycle;
+\draw[verdeEjercicio,thick] (-2,0) arc(180:0:2);
+\draw[verdeEjercicio,dashed] (-2,0) arc(180:0:2 and .55);
+\draw[verdeEjercicio,thick,->] (-2,0) arc(180:275:2 and .55);
+\draw[verdeEjercicio,thick] (0,-.55) arc(270:360:2 and .55);
+\draw[->] (0,0)--(0,2.7) node[above]{$z$};\draw[->,red!70!black] (.9,1.55)--(1.35,2.35) node[right]{$\vec N$};\node at (0,-.85){$C$};\node at (-.8,1){$S$};
+\end{tikzpicture}
+\end{center}
+\apartado{a} Integral de línea.
+\[
+\vec r(t)=(3\cos(t),3\sen(t),0),\quad t\in[0,2\pi].
+\]
+\begin{gather*}
+\oint_C\vec F\cdot\dd\vec r=\int_0^{2\pi}(9\sen^2(t)+18\cos^2(t))\dd t=\\
+=9\int_0^{2\pi}\left(1+\frac{1+\cos(2t)}2\right)\dd t=27\pi.
+\end{gather*}
+\apartado{b} Integral de superficie.
+\[
+\nabla\times\vec F=\begin{vmatrix}\vec i&\vec j&\vec k\\\partial_x&\partial_y&\partial_z\\-y&2x&x+z\end{vmatrix}=(0,-1,3).
+\]
+Parametrizamos $S$ mediante
+\[
+\vec r(u,v)=(3\cos(u)\sen(v),3\sen(u)\sen(v),3\cos(v)),\quad u\in[0,2\pi],\ v\in[0,\pi/2].
+\]
+El producto vectorial apunta hacia dentro, por lo que utilizamos
+\[
+-\vec r_u\times\vec r_v=9(\cos(u)\sen^2(v),\sen(u)\sen^2(v),\sen(v)\cos(v)).
+\]
+\begin{gather*}
+\iint_S(\nabla\times\vec F)\cdot\vec N\dd S=\int_0^{2\pi}\int_0^{\pi/2}(-9\sen(u)\sen^2(v)+27\sen(v)\cos(v))\dd v\dd u=\\
+=\int_0^{2\pi}\left(-\frac{9\pi}4\sen(u)+\frac{27}2\right)\dd u=27\pi.
+\end{gather*}
+\apartado{c} Superficie alternativa.
+El disco $S'$ de radio 3 en $z=0$ tiene el mismo borde y normal hacia arriba compatible con $C$. Por tanto,
+\[
+\iint_{S'}(\nabla\times\vec F)\cdot\vec N\dd S=\iint_{S'}3\dd S=27\pi.
+\]
+Se verifica el teorema de Stokes.
+
+\problema{Comprueba el teorema de Stokes para $\vec F=(2x-y,-yz^2,-y^2z)$, siendo $S$ la semiesfera superior unitaria orientada hacia el exterior y $C$ su borde.}
+El campo es polinómico. La orientación inducida en $C$ es antihoraria vista desde el semieje $Z$ positivo.
+\apartado{a} Integral de línea.
+\[
+\vec r(t)=(\cos(t),\sen(t),0),\quad t\in[0,2\pi].
+\]
+\begin{gather*}
+\oint_C\vec F\cdot\dd\vec r=\int_0^{2\pi}(2\cos(t)-\sen(t))(-\sen(t))\dd t=\\
+=\left[-\sen^2(t)+\frac t2-\frac{\sen(2t)}4\right]_0^{2\pi}=\pi.
+\end{gather*}
+\apartado{b} Integral de superficie.
+\[
+\nabla\times\vec F=\begin{vmatrix}\vec i&\vec j&\vec k\\\partial_x&\partial_y&\partial_z\\2x-y&-yz^2&-y^2z\end{vmatrix}=(-2yz+2yz,0,1)=(0,0,1).
+\]
+Para $\vec r(u,v)=(\cos(u)\sen(v),\sen(u)\sen(v),\cos(v))$, $u\in[0,2\pi]$, $v\in[0,\pi/2]$, la normal exterior no unitaria es
+\[
+-\vec r_u\times\vec r_v=(\cos(u)\sen^2(v),\sen(u)\sen^2(v),\sen(v)\cos(v)).
+\]
+\[
+\iint_S(\nabla\times\vec F)\cdot\vec N\dd S=\int_0^{2\pi}\int_0^{\pi/2}\sen(v)\cos(v)\dd v\dd u=2\pi\left[\frac{\sen^2(v)}2\right]_0^{\pi/2}=\pi.
+\]
+\apartado{c} Superficie alternativa.
+Sobre el disco unidad en $z=0$, con normal $(0,0,1)$, la integral del rotacional es directamente su área, $\pi$. Las tres integrales coinciden.
+
+\problema{Calcula $\displaystyle\oint_C(y+2z)\dd x+(x+2z)\dd y+(x+2y)\dd z$, donde $C$ es la intersección de $x^2+y^2+z^2=1$ y $x+2y+2z=0$, con proyección positiva sobre $XY$.}
+Tomamos como superficie el disco de radio 1 contenido en el plano indicado. Su normal compatible con la orientación es $\vec N=(1,2,2)/3$.
+\[
+\nabla\times\vec F=\begin{vmatrix}\vec i&\vec j&\vec k\\\partial_x&\partial_y&\partial_z\\y+2z&x+2z&x+2y\end{vmatrix}=(2-2,2-1,1-1)=(0,1,0).
+\]
+Como el campo es de clase $C^1$, aplicamos Stokes:
+\[
+\oint_C\vec F\cdot\dd\vec r=\iint_S(0,1,0)\cdot\left(\frac13,\frac23,\frac23\right)\dd S=\frac23\pi=\boxed{\frac{2\pi}3}.
+\]
+
+\problema{Calcula $\displaystyle\oint_C yz\dd x+xz\dd y+xy\dd z$, donde $C$ es la intersección de $x^2+y^2+z^2=16$ y $x+y+z=1$.}
+\[
+\nabla\times\vec F=(x-x,y-y,z-z)=(0,0,0).
+\]
+Aplicamos Stokes sobre el disco del plano $x+y+z=1$ situado dentro de la esfera:
+\[
+\oint_C\vec F\cdot\dd\vec r=\iint_S(\nabla\times\vec F)\cdot\vec N\dd S=0.
+\]
+\textit{Nota:} También se puede utilizar que $\vec F=\nabla(xyz)$ es conservativo en $\R^3$; el resultado es independiente de la orientación.
+
+\problema{Calcula $\displaystyle\oint_C e^{y+z}\dd x+e^{x+z}\dd y+e^{x+y}\dd z$, donde $C$ es la intersección de $x^2+y^2+z^2=5$ y $x+y+z=1$, con proyección positiva sobre $XY$.}
+El campo es de clase $C^1$. Tomamos el disco contenido en el plano, con normal $\vec N=(1,1,1)/\sqrt3$, cuya tercera componente es positiva.
+\[
+\nabla\times\vec F=(e^{x+y}-e^{x+z},e^{y+z}-e^{x+y},e^{x+z}-e^{y+z}).
+\]
+\begin{gather*}
+\oint_C\vec F\cdot\dd\vec r=\iint_S(\nabla\times\vec F)\cdot\vec N\dd S=\\
+=\frac1{\sqrt3}\iint_S(e^{x+y}-e^{x+z}+e^{y+z}-e^{x+y}+e^{x+z}-e^{y+z})\dd S=0.
+\end{gather*}
+El rotacional no es nulo en general, pero su componente normal al plano sí lo es.
+
+\problema{Calcula $\displaystyle\oint_C(z-y)\dd x+(x-z)\dd y+(y-x)\dd z$, donde $C$ es el triángulo de vértices $P_1=(2,0,0)$, $P_2=(0,2,0)$ y $P_3=(0,0,2)$ recorridos en ese orden.}
+El triángulo está contenido en el plano $x+y+z=2$. Para determinar la orientación calculamos
+\[
+\overrightarrow{P_1P_2}\times\overrightarrow{P_1P_3}=\begin{vmatrix}\vec i&\vec j&\vec k\\-2&2&0\\-2&0&2\end{vmatrix}=(4,4,4).
+\]
+Por tanto, $\vec N=(1,1,1)/\sqrt3$ y $\text{Área}(S)=\frac12\norm{(4,4,4)}=2\sqrt3$.
+\[
+\nabla\times\vec F=(1+1,1+1,1+1)=(2,2,2).
+\]
+Aplicamos Stokes al campo polinómico:
+\[
+\oint_C\vec F\cdot\dd\vec r=\iint_S\frac6{\sqrt3}\dd S=2\sqrt3\cdot2\sqrt3=12.
+\]
+Como alternativa, proyectamos el triángulo sobre $XY$. Puesto que $z=2-x-y$, el vector normal no unitario hacia arriba es $(1,1,1)$ y la proyección es $0\leq x\leq2$, $0\leq y\leq2-x$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=stealth]
+\fill[verdeEjercicio!15] (0,0)--(2,0)--(0,2)--cycle;
+\draw[->] (-.25,0)--(2.6,0) node[right]{$x$};\draw[->] (0,-.25)--(0,2.6) node[above]{$y$};
+\draw[verdeEjercicio,thick,->] (0,0)--(1.1,0);\draw[verdeEjercicio,thick,->] (2,0)--(.9,1.1);\draw[verdeEjercicio,thick] (.9,1.1)--(0,2);\draw[verdeEjercicio,thick,->] (0,2)--(0,.8);
+\node[below] at (2,0){$2$};\node[left] at (0,2){$2$};\node at (.55,.55){$R_{xy}$};\node[above right] at (1,1){$y=2-x$};
+\end{tikzpicture}
+\end{center}
+\[
+\oint_C\vec F\cdot\dd\vec r=6\int_0^2\int_0^{2-x}\dd y\dd x=6\left[2x-\frac{x^2}2\right]_0^2=12.
+\]
+
+\problema{Comprueba el teorema de Green para $\displaystyle\oint_C(xy+y^2)\dd x+x^2\dd y$, donde $C$ limita la región entre $y=x$ e $y=x^2$.}
+Las curvas se cortan cuando $x=x^2\Longrightarrow x=0$ o $x=1$. Tomamos el sentido positivo, recorriendo primero la parábola desde el origen hasta $(1,1)$ y después la recta en sentido contrario.
+\begin{center}
+\begin{tikzpicture}[scale=3,>=stealth]
+\fill[verdeEjercicio!15] (0,0)--(1,1)--plot[domain=1:0,samples=60](\x,{\x*\x})--cycle;
+\draw[->] (-.1,0)--(1.2,0) node[right]{$x$};\draw[->] (0,-.1)--(0,1.2) node[above]{$y$};
+\draw[verdeEjercicio,thick] (0,0)--(1,1) node[above left]{$(1,1)$};
+\draw[verdeEjercicio,thick] plot[domain=0:1,samples=60](\x,{\x*\x});
+\draw[->,verdeEjercicio,thick] (.65,.65)--(.48,.48);\draw[->,verdeEjercicio,thick] (.55,.3025)--(.65,.4225);
+\node[above left] at (.45,.45){$C_2$};\node[below right] at (.65,.42){$C_1$};\node at (.65,.55){$R$};
+\end{tikzpicture}
+\end{center}
+\apartado{a} Integral de línea.
+\[
+C_1:\vec r(t)=(t,t^2),\quad C_2:\vec r(t)=(1-t,1-t),\quad t\in[0,1].
+\]
+\begin{gather*}
+I_1=\int_0^1(t^3+t^4+2t^3)\dd t=\left[\frac{t^5}5+\frac{3t^4}4\right]_0^1=\frac{19}{20},\\
+I_2=\int_0^1-3(1-t)^2\dd t=[(1-t)^3]_0^1=-1.
+\end{gather*}
+Luego $I_1+I_2=-1/20$.
+\apartado{b} Integral doble.
+Las funciones $P=xy+y^2$ y $Q=x^2$ son de clase $C^1$ en todo el plano.
+\begin{gather*}
+\iint_R(Q_x-P_y)\dd x\dd y=\int_0^1\int_{x^2}^x(x-2y)\dd y\dd x=\\
+=\int_0^1[xy-y^2]_{x^2}^x\dd x=\int_0^1(x^4-x^3)\dd x=\left[\frac{x^5}5-\frac{x^4}4\right]_0^1=-\frac1{20}.
+\end{gather*}
+Ambas integrales coinciden.
+
+\problema{Comprueba el teorema de Green para $\displaystyle\oint_C(y-\sen(x))\dd x+\cos(x)\dd y$, siendo $C$ el triángulo de vértices $(0,0)$, $(\pi/2,0)$ y $(\pi/2,1)$ recorrido en sentido positivo.}
+La hipotenusa tiene ecuación $y=2x/\pi$. El recinto viene dado por $0\leq x\leq\pi/2$, $0\leq y\leq2x/\pi$.
+\begin{center}
+\begin{tikzpicture}[scale=2,>=stealth]
+\fill[verdeEjercicio!15] (0,0)--(1.57,0)--(1.57,1)--cycle;
+\draw[->] (-.15,0)--(1.95,0) node[right]{$x$};\draw[->] (0,-.15)--(0,1.35) node[above]{$y$};
+\draw[verdeEjercicio,thick] (0,0)--(1.57,0)--(1.57,1)--cycle;
+\draw[->,verdeEjercicio,thick] (.6,0)--(.95,0);\draw[->,verdeEjercicio,thick] (1.57,.3)--(1.57,.65);\draw[->,verdeEjercicio,thick] (1.1,.7)--(.75,.478);
+\node[below] at (1.57,0){$\pi/2$};\node[right] at (1.57,1){$(\pi/2,1)$};\node at (1.12,.25){$R$};
+\end{tikzpicture}
+\end{center}
+\apartado{a} Integral de línea.
+\begin{gather*}
+C_1:\vec r(t)=(t,0),\quad 0\leq t\leq\pi/2,\\
+C_2:\vec r(t)=(\pi/2,t),\quad 0\leq t\leq1,\\
+C_3:\vec r(t)=(t,2t/\pi),\quad t:\pi/2\longrightarrow0.
+\end{gather*}
+\begin{gather*}
+I_1=\int_0^{\pi/2}-\sen(t)\dd t=[\cos(t)]_0^{\pi/2}=-1,\qquad I_2=\int_0^1\cos(\pi/2)\dd t=0,\\
+I_3=\int_{\pi/2}^0\left(\frac{2t}\pi-\sen(t)+\frac2\pi\cos(t)\right)\dd t=\\
+=\left[\frac{t^2}\pi+\cos(t)+\frac2\pi\sen(t)\right]_{\pi/2}^0=1-\frac\pi4-\frac2\pi.
+\end{gather*}
+Por tanto, $I_1+I_2+I_3=-\pi/4-2/\pi$.
+\apartado{b} Integral doble.
+Como $P=y-\sen(x)$ y $Q=\cos(x)$ son de clase $C^1$, calculamos
+\begin{gather*}
+\iint_R(Q_x-P_y)\dd x\dd y=\int_0^1\int_{\pi y/2}^{\pi/2}(-\sen(x)-1)\dd x\dd y=\\
+=\int_0^1\left(-\frac\pi2-\cos(\pi y/2)+\frac{\pi y}2\right)\dd y=\\
+=\left[-\frac{\pi y}2-\frac2\pi\sen(\pi y/2)+\frac{\pi y^2}4\right]_0^1=-\frac\pi4-\frac2\pi.
+\end{gather*}
+Se verifica el teorema de Green.
+
+\problema{Calcula $\displaystyle\oint_C(x-y)\dd x+(x+y)\dd y$, donde $C$ es la circunferencia $x^2+y^2=a^2$ recorrida en sentido positivo.}
+\apartado{a} Integral doble.
+El campo es polinómico y $C$ limita el disco $R$ de radio $|a|$ (suponemos $a\ne0$).
+\[
+\oint_C(x-y)\dd x+(x+y)\dd y=\iint_R(1-(-1))\dd x\dd y=2\pi a^2.
+\]
+\apartado{b} Integral de línea.
+Utilizamos $\vec r(t)=(a\cos(t),a\sen(t))$, $t\in[0,2\pi]$.
+\begin{gather*}
+\oint_C\vec F\cdot\dd\vec r=\int_0^{2\pi}a^2\big((\cos(t)-\sen(t))(-\sen(t))+(\cos(t)+\sen(t))\cos(t)\big)\dd t=\\
+=\int_0^{2\pi}a^2(\sen^2(t)+\cos^2(t))\dd t=2\pi a^2.
+\end{gather*}
+
+\problema{Calcula el área encerrada por la curva $x(t)=a\cos^3(t)$, $y(t)=a\sen^3(t)$, con $0\leq t\leq2\pi$.}
+La astroide se recorre en sentido positivo (para $a\ne0$) y es regular a trozos. Utilizamos la fórmula del área que se obtiene del teorema de Green.
+\begin{center}
+\begin{tikzpicture}[scale=2,>=stealth]
+\fill[verdeEjercicio!15] plot[domain=0:360,samples=180] ({cos(\x)^3},{sin(\x)^3})--cycle;
+\draw[->] (-1.25,0)--(1.25,0) node[right]{$x$};\draw[->] (0,-1.25)--(0,1.25) node[above]{$y$};
+\draw[verdeEjercicio,thick] plot[domain=0:360,samples=180] ({cos(\x)^3},{sin(\x)^3});
+\node[below right] at (1,0){$a$};\node[above left] at (0,1){$a$};
+\end{tikzpicture}
+\end{center}
+\[
+x'(t)=-3a\cos^2(t)\sen(t),\qquad y'(t)=3a\sen^2(t)\cos(t).
+\]
+\begin{gather*}
+\text{Área}=\frac12\oint_C x\dd y-y\dd x=\frac12\int_0^{2\pi}(x(t)y'(t)-y(t)x'(t))\dd t=\\
+=\frac{3a^2}2\int_0^{2\pi}(\cos^4(t)\sen^2(t)+\sen^4(t)\cos^2(t))\dd t=\\
+=\frac{3a^2}2\int_0^{2\pi}\sen^2(t)\cos^2(t)\dd t=\frac{3a^2}8\int_0^{2\pi}\sen^2(2t)\dd t=\\
+=\frac{3a^2}{16}\left[t-\frac{\sen(4t)}4\right]_0^{2\pi}=\frac{3\pi a^2}8.
+\end{gather*}
+Si $a=0$, la curva se reduce al origen y el área es nula, de acuerdo con la fórmula anterior.
+\end{document}

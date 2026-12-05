@@ -1,0 +1,830 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{amsmath}
+\usepackage[charter]{mathdesign}
+\usepackage{noto-sans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=15mm,right=15mm,top=19mm,bottom=19mm,headheight=15pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem,cancel,mathtools,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{verdeEjercicio}{HTML}{008744}
+\definecolor{fondoEnunciado}{HTML}{F7F7F7}
+\providecommand{\sen}{\operatorname{sen}}
+\providecommand{\Ln}{\operatorname{Ln}}
+\DeclareMathOperator{\rg}{rg}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Tema 2 - Integrales dobles}
+\fancyhead[R]{\small Solución de los problemas}
+\fancyfoot[L]{\small Análisis Matemático III}
+\fancyfoot[R]{\small Pág. \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcounter{problema}
+\newcommand{\problema}[1]{\par\addvspace{10pt}\Needspace{125pt}\refstepcounter{problema}%
+  \noindent\textcolor{verdeEjercicio}{\textbf{PROBLEMA \theproblema}}\par\nopagebreak
+  \begin{tcolorbox}[enhanced,breakable,colback=fondoEnunciado,colframe=verdeEjercicio,boxrule=0.55pt,arc=1mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=2pt,after skip=8pt]#1\end{tcolorbox}\nopagebreak
+  \textbf{Solución:}\par\nopagebreak}
+\newcommand{\apartado}[1]{\par\medskip\textbf{#1)}\;}
+\pgfplotsset{curva/.style={width=0.31\textwidth,height=5.1cm,axis lines=middle,grid=both,minor tick num=1,major grid style={gray!28},minor grid style={gray!12},xlabel={$x$},ylabel={$y$},tick label style={font=\scriptsize},label style={font=\small},samples=160,axis equal image}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large Análisis Matemático III\par}
+\vspace{2.6cm}
+{\Huge\bfseries TEMA 2\par}
+\vspace{0.8cm}
+{\LARGE\bfseries SOLUCIÓN DE\par\medskip LOS PROBLEMAS\par}
+\vspace{1.2cm}
+{\Large Integrales dobles\par}
+\vfill
+{\large Curso 2026--2027\par}
+\end{titlepage}
+\setcounter{page}{1}
+
+\problema{Calcula utilizando el concepto de sumas superiores e inferiores la integral de la función $f(x,y)=x^2y^2$ en el recinto $R=[0,1]\times[0,1]$.}
+Dividimos cada lado del recinto en $n$ intervalos de longitud $1/n$. Cada subrectángulo tiene área $1/n^2$. Puesto que la función es creciente respecto de ambas variables en el recinto, sus extremos en el subrectángulo de índices $i,j$ son
+\[
+m_{ij}=\frac{(i-1)^2(j-1)^2}{n^4},\qquad M_{ij}=\frac{i^2j^2}{n^4}.
+\]
+Las sumas inferior y superior de la partición $P_n$ son:
+\begin{gather*}
+L(P_n,f)=\frac1{n^6}\left(\sum_{i=1}^n(i-1)^2\right)^2
+=\frac1{n^6}\left(\frac{(n-1)n(2n-1)}6\right)^2,\\
+U(P_n,f)=\frac1{n^6}\left(\sum_{i=1}^ni^2\right)^2
+=\frac1{n^6}\left(\frac{n(n+1)(2n+1)}6\right)^2.
+\end{gather*}
+La norma de la partición es $\sqrt2/n$, que tiende a cero. Calculamos los límites:
+\[
+\lim_{n\to\infty}L(P_n,f)=\lim_{n\to\infty}U(P_n,f)=\frac19.
+\]
+Por lo tanto, $\displaystyle\iint_R x^2y^2\dd x\dd y=\frac19$.
+
+\problema{Calcula $\displaystyle\iint_R xy\dd x\dd y$, sabiendo que $R$ es el recinto limitado por $1\leq x\leq2$ y $3\leq y\leq4$.}
+\begin{gather*}
+\iint_R xy\dd x\dd y=\int_1^2x\left(\int_3^4y\dd y\right)\dd x
+=\left[\frac{x^2}{2}\right]_1^2\left[\frac{y^2}{2}\right]_3^4=\frac32\cdot\frac72=\frac{21}{4}.
+\end{gather*}
+
+\problema{Dado el recinto $R=[0,2]\times[0,3]$, calcula la integral $\displaystyle\iint_R(x^2+4y)\dd x\dd y$.}
+\begin{gather*}
+\int_0^2\int_0^3(x^2+4y)\dd y\dd x=\int_0^2[x^2y+2y^2]_0^3\dd x\\
+=\int_0^2(3x^2+18)\dd x=[x^3+18x]_0^2=44.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_R\sen(x)\cos(y)\dd x\dd y$, donde $R=[-\pi/2,0]\times[0,\pi/2]$.}
+\[
+\int_{-\pi/2}^0\sen(x)\dd x\int_0^{\pi/2}\cos(y)\dd y
+=[-\cos(x)]_{-\pi/2}^0[\sen(y)]_0^{\pi/2}=-1.
+\]
+
+\problema{Calcula $\displaystyle\iint_R x\sen(xy)\dd x\dd y$, donde $R=[-\pi,\pi]\times[0,1]$.}
+Integrando primero respecto de $y$, se obtiene:
+\begin{gather*}
+\int_{-\pi}^{\pi}\int_0^1 x\sen(xy)\dd y\dd x
+=\int_{-\pi}^{\pi}[-\cos(xy)]_0^1\dd x\\
+=\int_{-\pi}^{\pi}(1-\cos(x))\dd x=[x-\sen(x)]_{-\pi}^{\pi}=2\pi.
+\end{gather*}
+
+\problema{Dado el recinto $R=[0,1]\times[0,1]$, calcula la integral $\displaystyle\iint_R x^y\dd x\dd y$.}
+Conviene integrar primero respecto de $x$:
+\[
+\int_0^1\int_0^1x^y\dd x\dd y=\int_0^1\left[\frac{x^{y+1}}{y+1}\right]_0^1\dd y
+=\int_0^1\frac1{y+1}\dd y=[\Ln(y+1)]_0^1=\Ln(2).
+\]
+El valor que se asigne a $0^0$ en el origen no altera la integral.
+
+\problema{Calcula $\displaystyle\iint_R\sqrt{1+x^2}\dd x\dd y$ si $R$ es el triángulo encerrado por las rectas $y=x$, $y=0$ y $x=1$.}
+El recinto viene dado por $0\leq x\leq1$, $0\leq y\leq x$.
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+\fill[verdeEjercicio!15] (0,0)--(1,0)--(1,1)--cycle;
+\draw[->] (-.15,0)--(1.45,0) node[right]{$x$};\draw[->](0,-.12)--(0,1.3)node[above]{$y$};
+\draw[verdeEjercicio,thick](0,0)--(1.15,1.15);\node[above left]at(.63,.63){$y=x$};\draw[verdeEjercicio,thick](1,0)--(1,1.15);\node[right]at(1,.55){$x=1$};\node at (.7,.25){$R$};\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+\iint_R\sqrt{1+x^2}\dd x\dd y=\int_0^1\int_0^x\sqrt{1+x^2}\dd y\dd x
+=\int_0^1 x\sqrt{1+x^2}\dd x\\
+=\left[\frac{(1+x^2)^{3/2}}3\right]_0^1=\frac{2\sqrt2-1}{3}.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\int_0^1\int_{2x}^2e^{-y^2}\dd y\dd x$ cambiando el orden de integración.}
+El recinto está limitado por $x=0$, $y=2x$ e $y=2$. Al despejar $x$ de $y=2x$, obtenemos:
+\[
+R=\{(x,y)\in\R^2\mid 0\leq y\leq2,\ 0\leq x\leq y/2\}.
+\]
+\begin{center}\begin{tikzpicture}[scale=1.5]
+\fill[verdeEjercicio!15](0,0)--(0,2)--(1,2)--cycle;
+\draw[->](-.2,0)--(1.6,0)node[right]{$x$};\draw[->](0,-.15)--(0,2.4)node[above]{$y$};\draw[verdeEjercicio,thick](0,0)--(1.1,2.2)node[right]{$y=2x$};\draw[verdeEjercicio,thick](0,2)--(1.4,2)node[right]{$y=2$};\draw[->,thick](0,1.1)--(.55,1.1);\node at (.2,1.6){$R$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+\int_0^2\int_0^{y/2}e^{-y^2}\dd x\dd y=\frac12\int_0^2ye^{-y^2}\dd y
+=\left[-\frac14e^{-y^2}\right]_0^2=\frac{1-e^{-4}}4.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_R x\sen(y)\dd x\dd y$, donde $R$ es la región limitada por $y=x$ e $y=x^2$.}
+Calculamos los puntos de corte: $x=x^2\Longrightarrow x(x-1)=0\Longrightarrow x=0,1$.
+En vista de que $x\geq0$ en el recinto, lo describimos mediante $0\leq y\leq1$, $y\leq x\leq\sqrt y$.
+\begin{center}\begin{tikzpicture}[scale=2.5]
+\fill[verdeEjercicio!15](0,0)--(1,1)--plot[domain=1:0,samples=60](\x,{\x*\x})--cycle;
+\draw[->](-.1,0)--(1.4,0)node[right]{$x$};\draw[->](0,-.1)--(0,1.3)node[above]{$y$};\draw[verdeEjercicio,thick](0,0)--(1.2,1.2);\node[above left]at(.75,.75){$y=x$};\draw[verdeEjercicio,thick]plot[domain=0:1.12](\x,{\x*\x});\node[below right]at(.87,.75){$y=x^2$};\node at (.52,.4){$R$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+\int_0^1\int_y^{\sqrt y}x\sen(y)\dd x\dd y
+=\frac12\int_0^1(y-y^2)\sen(y)\dd y\\
+=\frac12\left[(y^2-y-2)\cos(y)+(1-2y)\sen(y)\right]_0^1\\
+=1-\cos(1)-\frac{\sen(1)}2.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_R(xy-y^3)\dd x\dd y$, siendo $R$ la región limitada por las rectas $y=x$, $y=0$, $y=1$ y $x=-1$.}
+El recinto está definido por $0\leq y\leq1$, $-1\leq x\leq y$.
+\begin{gather*}
+\int_0^1\int_{-1}^y(xy-y^3)\dd x\dd y
+=\int_0^1\left[\frac{x^2y}{2}-xy^3\right]_{-1}^y\dd y\\
+=\int_0^1\left(-y^4-\frac{y^3}{2}-\frac y2\right)\dd y
+=\left[-\frac{y^5}{5}-\frac{y^4}{8}-\frac{y^2}{4}\right]_0^1=-\frac{23}{40}.
+\end{gather*}
+
+\problema{Halla el valor de $\displaystyle\iint_R\frac{x}{y-4}\dd x\dd y$, donde $R$ es el conjunto encerrado entre $y=0$, $x+y=2$ y $y=x^2$ que contiene al punto $(1,1/2)$.}
+Las intersecciones de la recta y la parábola se obtienen de $x^2=2-x\Longrightarrow x=1,-2$. El recinto que contiene el punto indicado tiene vértices $(0,0),(2,0),(1,1)$ y se describe mediante $0\leq y\leq1$, $\sqrt y\leq x\leq2-y$.
+\begin{center}\begin{tikzpicture}[scale=1.7]
+\fill[verdeEjercicio!15](0,0)--(2,0)--(1,1)--plot[domain=1:0,samples=60](\x,{\x*\x})--cycle;
+\draw[->](-.2,0)--(2.5,0)node[right]{$x$};\draw[->](0,-.1)--(0,1.7)node[above]{$y$};\draw[verdeEjercicio,thick]plot[domain=0:1.25](\x,{\x*\x})node[above]{$y=x^2$};\draw[verdeEjercicio,thick](.45,1.55)--(2,0)node[above right]{$x+y=2$};\fill(1,.5)circle(1pt);\node[right]at(1,.5){\scriptsize $(1,1/2)$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+\int_0^1\int_{\sqrt y}^{2-y}\frac{x}{y-4}\dd x\dd y
+=\frac12\int_0^1\frac{(2-y)^2-y}{y-4}\dd y\\
+=\frac12\int_0^1\frac{(y-1)(y-4)}{y-4}\dd y
+=\frac12\left[\frac{y^2}2-y\right]_0^1=-\frac14.
+\end{gather*}
+
+\problema{Dado $R=\{(x,y)\in\R^2\mid x^2\leq y,\ x\geq0,\ y\leq1\}$, calcula $\displaystyle\iint_R|y-x|\dd x\dd y$.}
+Para $0\leq y\leq1$ se cumple $0\leq y\leq\sqrt y$. La recta $x=y$ divide el recinto en dos partes donde el integrando tiene distinta expresión.
+\begin{gather*}
+\iint_R|y-x|\dd x\dd y=\int_0^1\left(\int_0^y(y-x)\dd x+\int_y^{\sqrt y}(x-y)\dd x\right)\dd y\\
+=\int_0^1\left(\frac{y^2}{2}+\frac y2-y\sqrt y+\frac{y^2}{2}\right)\dd y\\
+=\left[\frac{y^2}{4}-\frac25y^{5/2}+\frac{y^3}{3}\right]_0^1=\frac{11}{60}.
+\end{gather*}
+
+\problema{Invierte el orden de integración en las siguientes integrales:\par
+ a) $\displaystyle\int_0^1\int_{x^3}^{\sqrt x}f(x,y)\dd y\dd x$\quad
+ b) $\displaystyle\int_{-1}^1\int_0^{\sqrt{1-x^2}}f(x,y)\dd y\dd x$\par
+ c) $\displaystyle\int_0^a\int_0^{\sqrt{2ax-x^2}}f(x,y)\dd y\dd x\quad(a>0)$\quad
+ d) $\displaystyle\int_0^2\int_1^{e^x}f(x,y)\dd y\dd x$.}
+Las gráficas siguientes muestran los cuatro recintos de integración. El segmento horizontal de cada figura indica el nuevo sentido de recorrido tras invertir el orden de integración.
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.5cm,font=\small]
+\begin{scope}
+\fill[verdeEjercicio!15]plot[domain=0:1,samples=60](\x,{\x^3})--plot[domain=1:0,samples=60](\x,{sqrt(\x)})--cycle;
+\draw[->](-.12,0)--(1.35,0)node[right]{$x$};\draw[->](0,-.12)--(0,1.35)node[above]{$y$};
+\draw[verdeEjercicio,thick]plot[domain=0:1,samples=60](\x,{\x^3});\draw[verdeEjercicio,thick]plot[domain=0:1,samples=60](\x,{sqrt(\x)});
+\draw[->,thick](.25,.5)--(.794,.5);\node[above left]at(.28,.65){$\sqrt x$};\node[below right]at(.8,.5){$x^3$};\node[below]at(.5,-.35){a)};
+\node[below]at(1,0){$1$};\node[left]at(0,1){$1$};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\fill[verdeEjercicio!15](-1,0)--(1,0)arc(0:180:1)--cycle;
+\draw[->](-1.25,0)--(1.35,0)node[right]{$x$};\draw[->](0,-.12)--(0,1.35)node[above]{$y$};\draw[verdeEjercicio,thick](1,0)arc(0:180:1);
+\draw[->,thick](-.866,.5)--(.866,.5);\node[above right]at(.65,.77){$x^2+y^2=1$};\node[below]at(0,-.35){b)};\node[below]at(-1,0){$-1$};\node[below]at(1,0){$1$};
+\end{scope}
+\begin{scope}[yshift=-3.4cm]
+\fill[verdeEjercicio!15](0,0)--(1,0)--(1,1)arc(90:180:1)--cycle;
+\draw[->](-.12,0)--(1.45,0)node[right]{$x$};\draw[->](0,-.12)--(0,1.35)node[above]{$y$};\draw[verdeEjercicio,thick](1,0)--(1,1)arc(90:180:1);
+\draw[->,thick](.2,.6)--(1,.6);\node[right]at(1,.82){$x=a$};\node[above]at(.45,1.06){$(x-a)^2+y^2=a^2$};\node[below]at(1,0){$a$};\node[left]at(0,1){$a$};\node[below]at(.5,-.35){c)};
+\end{scope}
+\begin{scope}[xshift=4.2cm,yshift=-3.4cm,xscale=.8,yscale=.24]
+\fill[verdeEjercicio!15](0,1)--(2,1)--(2,7.389)--plot[domain=2:0,samples=60](\x,{exp(\x)})--cycle;
+\draw[->](-.18,0)--(2.5,0)node[right]{$x$};\draw[->](0,-.4)--(0,8.4)node[above]{$y$};\draw[verdeEjercicio,thick]plot[domain=0:2,samples=60](\x,{exp(\x)})--(2,1)--(0,1);
+\draw[->,thick]({ln(3)},3)--(2,3);\node[above left]at(1.5,4.48){$y=e^x$};\node[below]at(2,0){$2$};\node[left]at(0,1){$1$};\node[left]at(0,7.389){$e^2$};\node[below]at(1,-2.2){d)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\apartado{a} Las curvas $y=x^3$ e $y=\sqrt x$ se cortan en $(0,0)$ y $(1,1)$. Despejando $x$, obtenemos $y^2\leq x\leq\sqrt[3]y$.
+\[
+\int_0^1\int_{x^3}^{\sqrt x}f(x,y)\dd y\dd x=\int_0^1\int_{y^2}^{\sqrt[3]y}f(x,y)\dd x\dd y.
+\]
+\apartado{b} El recinto es la mitad superior del círculo unidad. Las fronteras horizontales se obtienen de $x^2+y^2=1$:
+\[
+\int_{-1}^1\int_0^{\sqrt{1-x^2}}f(x,y)\dd y\dd x
+=\int_0^1\int_{-\sqrt{1-y^2}}^{\sqrt{1-y^2}}f(x,y)\dd x\dd y.
+\]
+\apartado{c} La circunferencia $(x-a)^2+y^2=a^2$ delimita el recinto junto con $y=0$ y $x=a$. Utilizamos su rama izquierda.
+\[
+\int_0^a\int_0^{\sqrt{2ax-x^2}}f(x,y)\dd y\dd x
+=\int_0^a\int_{a-\sqrt{a^2-y^2}}^a f(x,y)\dd x\dd y.
+\]
+\apartado{d} De $y=e^x$ se obtiene $x=\Ln(y)$, de modo que
+\[
+\int_0^2\int_1^{e^x}f(x,y)\dd y\dd x=\int_1^{e^2}\int_{\Ln(y)}^2 f(x,y)\dd x\dd y.
+\]
+
+\problema{Calcula las siguientes integrales utilizando coordenadas polares:\par
+ a) $\displaystyle\int_0^a\int_0^{\sqrt{a^2-x^2}}\sqrt{a^2-x^2-y^2}\dd y\dd x$\quad
+ b) $\displaystyle\int_0^a\int_0^{\sqrt{a^2-y^2}}(x^2+y^2)\dd x\dd y$\par
+ c) $\displaystyle\int_0^1\int_0^1 e^{-(x^2+y^2)}\dd y\dd x$\quad
+ d) $\displaystyle\int_0^{2a}\int_0^{\sqrt{2ax-x^2}}\dd y\dd x$.}
+Utilizaremos $x=r\cos(\theta)$, $y=r\sen(\theta)$, $|J|=r$, suponiendo $a>0$ en los apartados que contienen dicho parámetro.
+\apartado{a} El recinto es el cuarto de círculo de radio $a$ del primer cuadrante.
+\begin{gather*}
+\int_0^{\pi/2}\int_0^a\sqrt{a^2-r^2}\,r\dd r\dd\theta
+=\frac\pi2\left[-\frac{(a^2-r^2)^{3/2}}3\right]_0^a=\frac{\pi a^3}{6}.
+\end{gather*}
+\apartado{b} El recinto coincide con el del apartado anterior.
+\[
+\int_0^{\pi/2}\int_0^a r^3\dd r\dd\theta=\frac\pi2\left[\frac{r^4}{4}\right]_0^a=\frac{\pi a^4}{8}.
+\]
+\apartado{c} El recinto es un cuadrado. El rayo polar sale por $x=1$ si $0\leq\theta\leq\pi/4$, y por $y=1$ si $\pi/4\leq\theta\leq\pi/2$.
+\begin{center}\begin{tikzpicture}[scale=2.3]
+\fill[verdeEjercicio!15](0,0)rectangle(1,1);\draw[verdeEjercicio,thick](0,0)rectangle(1,1);
+\draw[->](-.1,0)--(1.4,0)node[right]{$x$};\draw[->](0,-.1)--(0,1.3)node[above]{$y$};\draw[dashed](0,0)--(1,1);\draw[->](0,0)--(1,.45);\draw[->](0,0)--(.4,1);\node[right]at(1,.45){$r=1/\cos\theta$};\node[above]at(.5,1){$r=1/\sen\theta$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+I=\int_0^{\pi/4}\int_0^{1/\cos\theta}e^{-r^2}r\dd r\dd\theta+
+\int_{\pi/4}^{\pi/2}\int_0^{1/\sen\theta}e^{-r^2}r\dd r\dd\theta\\
+=2\int_0^{\pi/4}\left[-\frac12e^{-r^2}\right]_0^{1/\cos\theta}\dd\theta
+=\int_0^{\pi/4}(1-e^{-\sec^2\theta})\dd\theta.
+\end{gather*}
+Esta última integral no tiene una primitiva elemental. Su valor exacto puede escribirse como $\frac\pi4\operatorname{erf}^2(1)$, donde $\operatorname{erf}(s)=\frac2{\sqrt\pi}\int_0^s e^{-t^2}\dd t$, puesto que la integral original es el cuadrado de $\int_0^1e^{-x^2}\dd x$. Numéricamente, $I\simeq0.557746$.
+\apartado{d} La frontera circular cumple $x^2+y^2=2ax$, es decir, $r=2a\cos\theta$. Al estar en el semiplano superior, $0\leq\theta\leq\pi/2$.
+\[
+\int_0^{\pi/2}\int_0^{2a\cos\theta}r\dd r\dd\theta
+=2a^2\int_0^{\pi/2}\cos^2\theta\dd\theta=\frac{\pi a^2}{2}.
+\]
+
+\problema{Calcula $\displaystyle\iint_R\frac{\sen(\sqrt{x^2+y^2})}{\sqrt{x^2+y^2}}\dd x\dd y$, donde $R$ es la región entre las circunferencias de radios $\pi/2$ y $\pi$ centradas en el origen.}
+En coordenadas polares, $\pi/2\leq r\leq\pi$, $0\leq\theta\leq2\pi$.
+\[
+\int_0^{2\pi}\int_{\pi/2}^{\pi}\frac{\sen(r)}r r\dd r\dd\theta
+=2\pi[-\cos(r)]_{\pi/2}^{\pi}=2\pi.
+\]
+
+\problema{Calcula $\displaystyle\iint_R\frac{\dd x\dd y}{\sqrt{x^2+y^2}}$, donde $R=\{(x,y)\in\R^2\mid(x-1)^2+y^2\leq1,\ x\geq1,\ y\geq0\}$.}
+Las fronteras en coordenadas polares son $r=2\cos\theta$ y $r=1/\cos\theta$. Al igualar ambas expresiones obtenemos $\cos^2\theta=1/2\Longrightarrow\theta=\pi/4$ en el primer cuadrante.
+\begin{center}\begin{tikzpicture}[scale=2]
+\fill[verdeEjercicio!15](1,0)--(2,0)arc(0:90:1)--cycle;
+\draw[->](-.1,0)--(2.4,0)node[right]{$x$};\draw[->](0,-.1)--(0,1.4)node[above]{$y$};\draw[verdeEjercicio,thick](2,0)arc(0:90:1);\draw[verdeEjercicio,thick](1,0)--(1,1);\draw[dashed](0,0)--(1,1);\draw[->](0,0)--(1.8,.45);\node at(1.45,.25){$R$};\node[below]at(1,0){$1$};\node[below]at(2,0){$2$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+\int_0^{\pi/4}\int_{\sec\theta}^{2\cos\theta}\frac1r r\dd r\dd\theta
+=\int_0^{\pi/4}(2\cos\theta-\sec\theta)\dd\theta\\
+=\left[2\sen\theta-\Ln(\sec\theta+\tan\theta)\right]_0^{\pi/4}
+=\sqrt2-\Ln(1+\sqrt2).
+\end{gather*}
+
+\problema{Halla $\displaystyle\iint_R\frac{(x-1)^2+y^2}{x-1}\dd x\dd y$, donde $R=\{(x,y)\in\R^2\mid(x-2)^2+y^2\leq1,\ x\geq2\}$.}
+Realizamos un cambio a coordenadas polares centradas en $(1,0)$:
+\[
+x=1+r\cos\theta,\qquad y=r\sen\theta,\qquad |J|=r.
+\]
+La circunferencia se transforma en $r=2\cos\theta$ y la recta $x=2$ en $r=\sec\theta$. Por simetría respecto del eje $X$, basta integrar para $0\leq\theta\leq\pi/4$ y multiplicar por dos.
+\begin{center}\begin{tikzpicture}[scale=1.6]
+\fill[verdeEjercicio!15](2,-1)arc(-90:90:1)--cycle;
+\draw[->](-.15,0)--(3.55,0)node[right]{$x$};\draw[->](0,-1.15)--(0,1.35)node[above]{$y$};\draw[gray,dashed](2,0)circle(1);
+\draw[verdeEjercicio,thick](2,-1)arc(-90:90:1)--cycle;
+\draw[dashed](1,0)--(2,1);\draw[dashed](1,0)--(2,-1);\draw[->,thick](1,0)--(2.85,.45);\node[above]at(1.65,.17){$r$};\fill(1,0)circle(1.5pt);\node[below]at(1,0){$(1,0)$};\node[below left]at(2,0){$2$};\node[right]at(2,1){$x=2$};\node at(2.42,-.45){$R$};
+\end{tikzpicture}\end{center}
+
+\begin{gather*}
+I=2\int_0^{\pi/4}\int_{\sec\theta}^{2\cos\theta}\frac{r^2}{\cos\theta}\dd r\dd\theta
+=\frac23\int_0^{\pi/4}(8\cos^2\theta-\sec^4\theta)\dd\theta\\
+=\frac23\left[4\theta+2\sen(2\theta)-\tan\theta-\frac{\tan^3\theta}{3}\right]_0^{\pi/4}
+=\frac{2\pi}{3}+\frac49.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_R(x+y)^2e^{x-y}\dd x\dd y$, siendo $R$ el paralelogramo delimitado por $x+y=1$, $x+y=4$, $x-y=-1$ y $x-y=1$.}
+Utilizaremos el cambio de variables
+\[
+\begin{cases}u=x+y\\v=x-y\end{cases}\Longrightarrow
+\begin{cases}x=(u+v)/2\\y=(u-v)/2\end{cases}\qquad
+J=\begin{vmatrix}1/2&1/2\\1/2&-1/2\end{vmatrix}=-\frac12.
+\]
+El recinto original se transforma en $R^*=[1,4]\times[-1,1]$.
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\begin{scope}
+\fill[verdeEjercicio!15](0,1)--(1,0)--(2.5,1.5)--(1.5,2.5)--cycle;
+\draw[verdeEjercicio,thick](0,1)--(1,0)--(2.5,1.5)--(1.5,2.5)--cycle;
+\draw[->](-.4,0)--(3,0)node[right]{$x$};\draw[->](0,-.4)--(0,3)node[above]{$y$};
+\node at(1.25,1.25){$R$};\node[above left]at(.5,.5){\scriptsize $x+y=1$};\node[above right]at(2,2){\scriptsize $x+y=4$};\node[below right]at(1.75,.75){\scriptsize $x-y=1$};\node[above left]at(.75,1.75){\scriptsize $x-y=-1$};
+\end{scope}
+\draw[->,thick] (3.4,1.2)--(4.5,1.2)node[midway,above]{$T^{-1}$};
+\begin{scope}[xshift=5cm,yshift=1.2cm,xscale=.75]
+\fill[verdeEjercicio!15](1,-1)rectangle(4,1);\draw[verdeEjercicio,thick](1,-1)rectangle(4,1);
+\draw[->](-.2,0)--(4.6,0)node[right]{$u$};\draw[->](0,-1.3)--(0,1.4)node[above]{$v$};
+\node at(2.5,.45){$R^*$};\node[below]at(1,0){$1$};\node[below]at(4,0){$4$};\node[left]at(0,1){$1$};\node[left]at(0,-1){$-1$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\[
+\frac12\int_1^4\int_{-1}^1 u^2e^v\dd v\dd u
+=\frac12\left[\frac{u^3}3\right]_1^4[e^v]_{-1}^1
+=\frac{21}{2}\left(e-e^{-1}\right).
+\]
+
+\problema{Halla $\displaystyle\iint_Rxy\dd x\dd y$, donde $R$ está limitado por $x^2+y^2=4$, $x^2+y^2=9$, $x^2-y^2=4$ y $x^2-y^2=1$ en el primer cuadrante.}
+Realizamos el cambio $u=x^2+y^2$, $v=x^2-y^2$.
+\[
+\begin{cases}x=\sqrt{(u+v)/2}\\y=\sqrt{(u-v)/2}\end{cases}\qquad
+\frac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}2x&2y\\2x&-2y\end{vmatrix}=-8xy
+\Longrightarrow |J|=\frac1{8xy}.
+\]
+En el primer cuadrante el cambio es unívoco, y el recinto transformado es $R^*=[4,9]\times[1,4]$. El jacobiano inverso no está definido en el vértice $(4,4)$, que es un conjunto de área nula.
+\begin{center}\begin{tikzpicture}[scale=1.1]
+% sector between circles and hyperbolas, parameterized by u and v
+\fill[verdeEjercicio!15] plot[domain=1:4,samples=60,variable=\t]({sqrt((4+\t)/2)},{sqrt((4-\t)/2)}) -- plot[domain=4:9,samples=60,variable=\t]({sqrt((\t+4)/2)},{sqrt((\t-4)/2)}) -- plot[domain=4:1,samples=60,variable=\t]({sqrt((9+\t)/2)},{sqrt((9-\t)/2)}) -- plot[domain=9:4,samples=60,variable=\t]({sqrt((\t+1)/2)},{sqrt((\t-1)/2)})--cycle;
+\draw[->](0,0)--(3.7,0)node[right]{$x$};\draw[->](0,0)--(0,3.5)node[above]{$y$};
+\draw[gray] (2,0)arc(0:90:2);\draw[gray] (3,0)arc(0:90:3);
+\draw[verdeEjercicio,thick]plot[domain=0:2.2,samples=60]( {sqrt(1+\x*\x)},\x)node[above]{$v=1$};
+\draw[verdeEjercicio,thick]plot[domain=0:2.0,samples=60]({sqrt(4+\x*\x)},\x)node[right]{$v=4$};\node at(2.05,1.25){$R$};
+\node[above left]at(1.2,1.6){$u=4$};\node[above left]at(1.4,2.65){$u=9$};
+\end{tikzpicture}\end{center}
+\[
+\iint_Rxy\dd x\dd y=\int_4^9\int_1^4xy\frac1{8xy}\dd v\dd u
+=\frac18(9-4)(4-1)=\frac{15}{8}.
+\]
+
+\problema{Halla $\displaystyle\iint_R\frac{y^3}{x}\dd x\dd y$, donde $R$ está definido por $x\geq0$, $1\leq xy\leq2$, $1/2\leq y/x\leq2$.}
+Utilizaremos $u=xy$, $v=y/x$. Las condiciones aseguran que $x,y>0$.
+\[
+\begin{cases}x=\sqrt{u/v}\\y=\sqrt{uv}\end{cases}\qquad
+\frac{\partial(u,v)}{\partial(x,y)}=
+\begin{vmatrix}y&x\\-y/x^2&1/x\end{vmatrix}=2\frac yx=2v.
+\]
+Por lo tanto, $|J|=1/(2v)$, y además $y^3/x=(xy)(y/x)^2=uv^2$.
+\begin{gather*}
+\iint_R\frac{y^3}{x}\dd x\dd y=\int_1^2\int_{1/2}^2uv^2\frac1{2v}\dd v\dd u\\
+=\frac12\left[\frac{u^2}2\right]_1^2\left[\frac{v^2}2\right]_{1/2}^2
+=\frac{45}{32}.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iint_R\frac{x^3y+xy^3}{xy+1}(x^2-y^2)^{xy-1}\dd x\dd y$, donde $R=\{(x,y)\in\R^2\mid y\geq0,\ x\geq y,\ xy\leq1,\ x^2-y^2\leq1\}$.}
+Elegimos $u=xy$ y $v=x^2-y^2$. De las condiciones del recinto se deduce $0\leq u\leq1$, $0\leq v\leq1$.
+\[
+\frac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}y&x\\2x&-2y\end{vmatrix}=-2(x^2+y^2)
+\Longrightarrow |J|=\frac1{2(x^2+y^2)}.
+\]
+La transformación inversa en el recinto es única, puesto que $x,y\geq0$ y
+\[
+x^2=\frac{\sqrt{v^2+4u^2}+v}{2},\qquad y^2=\frac{\sqrt{v^2+4u^2}-v}{2}.
+\]
+El integrando es no negativo, por lo que podemos utilizar Tonelli y el cambio de variable en el interior, tomando límites hacia las fronteras. Como $x^3y+xy^3=u(x^2+y^2)$, se obtiene:
+\begin{gather*}
+I=\int_0^1\int_0^1\frac{u}{2(u+1)}v^{u-1}\dd v\dd u\\
+=\int_0^1\frac{u}{2(u+1)}\left[\frac{v^u}{u}\right]_0^1\dd u
+=\frac12\int_0^1\frac1{u+1}\dd u=\frac{\Ln(2)}2.
+\end{gather*}
+La evaluación interior se realiza para $u>0$; el borde $u=0$ no modifica el resultado. La integral impropia es convergente.
+
+\problema{Calcula el área de la región limitada por $y=4x-x^2$, $y=0$ e $y=-3x+6$ que incluye el punto $(3,1)$.}
+Calculamos los puntos de corte de las fronteras:
+\begin{gather*}
+4x-x^2=0\Longrightarrow x=0,4,\qquad -3x+6=0\Longrightarrow x=2,\\
+4x-x^2=-3x+6\Longrightarrow (x-1)(x-6)=0\Longrightarrow x=1,6.
+\end{gather*}
+El recinto que contiene el punto indicado está limitado superiormente por la parábola e inferiormente por la recta entre $x=1$ y $x=2$, y por el eje $X$ entre $x=2$ y $x=4$.
+\begin{center}\begin{tikzpicture}[xscale=1.1,yscale=.7]
+\fill[verdeEjercicio!15](1,3)--(2,0)--(4,0)--plot[domain=4:1,samples=80](\x,{4*\x-\x*\x})--cycle;
+\draw[->](-.3,0)--(5,0)node[right]{$x$};\draw[->](0,-.3)--(0,5)node[above]{$y$};
+\draw[verdeEjercicio,thick]plot[domain=0:4](\x,{4*\x-\x*\x})node[above right]{$y=4x-x^2$};\draw[verdeEjercicio,thick](.45,4.65)--(2.15,-.45)node[right]{$y=-3x+6$};\foreach \x in {1,2,4}{\node[below]at(\x,0){$\x$};}\draw[dashed](1,0)--(1,3);\fill(3,1)circle(1.6pt)node[right]{$(3,1)$};\node at(2.6,2.5){$R$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+\text{Área}=\int_1^2\int_{6-3x}^{4x-x^2}\dd y\dd x+\int_2^4\int_0^{4x-x^2}\dd y\dd x\\
+=\int_1^2(7x-x^2-6)\dd x+\int_2^4(4x-x^2)\dd x\\
+=\left[\frac72x^2-\frac{x^3}3-6x\right]_1^2+\left[2x^2-\frac{x^3}3\right]_2^4=\frac{13}{6}+\frac{16}{3}=\frac{15}{2}.
+\end{gather*}
+
+\problema{Calcula el área de la lemniscata $(x^2+y^2)^2=a^2(x^2-y^2)$, donde $a>0$.}
+Pasamos a coordenadas polares:
+\[
+r^4=a^2r^2(\cos^2\theta-\sen^2\theta)\Longrightarrow r^2=a^2\cos(2\theta)\quad(r>0).
+\]
+Para que $r$ sea real debe cumplirse $\cos(2\theta)\geq0$. Por simetría respecto de ambos ejes, basta calcular el área del recinto del primer cuadrante, correspondiente a $0\leq\theta\leq\pi/4$, y multiplicar por cuatro.
+\begin{center}\begin{tikzpicture}[scale=2]
+\fill[verdeEjercicio!15] (0,0)--plot[domain=-45:45,samples=100,variable=\t]({sqrt(max(0,cos(2*\t)))*cos(\t)},{sqrt(max(0,cos(2*\t)))*sin(\t)})--cycle;
+\fill[verdeEjercicio!15] (0,0)--plot[domain=135:225,samples=100,variable=\t]({sqrt(max(0,cos(2*\t)))*cos(\t)},{sqrt(max(0,cos(2*\t)))*sin(\t)})--cycle;
+\draw[->](-1.3,0)--(1.4,0)node[right]{$x$};\draw[->](0,-.65)--(0,.7)node[above]{$y$};
+\foreach \a/\b in {-45/45,135/225}{\draw[verdeEjercicio,thick]plot[domain=\a:\b,samples=100,variable=\t]({sqrt(max(0,cos(2*\t)))*cos(\t)},{sqrt(max(0,cos(2*\t)))*sin(\t)});}
+\node[below]at(1,0){$a$};\node[below]at(-1,0){$-a$};\draw[dashed](0,0)--(.6,.6)node[above]{$\theta=\pi/4$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+\text{Área}=4\int_0^{\pi/4}\int_0^{a\sqrt{\cos(2\theta)}}r\dd r\dd\theta
+=2a^2\int_0^{\pi/4}\cos(2\theta)\dd\theta\\
+=a^2[\sen(2\theta)]_0^{\pi/4}=a^2.
+\end{gather*}
+
+\problema{Calcula el área de la rosa polar de 4 pétalos representada por $r=\cos(4\theta)$.}
+En el Tema 1 se adopta la convención $r\geq0$ para las coordenadas polares. Con esta convención, la curva $r=\cos(4\theta)$ tiene cuatro pétalos, correspondientes a los intervalos en los que $\cos(4\theta)\geq0$. Por simetría, basta calcular el área de uno de ellos y multiplicar por cuatro.
+El pétalo centrado en el semieje $X$ positivo se obtiene para $-\pi/8\leq\theta\leq\pi/8$.
+\begin{center}\begin{tikzpicture}[scale=2]
+\foreach \a in {0,90,180,270}{\begin{scope}[rotate=\a]\fill[verdeEjercicio!15](0,0)--plot[domain=-22.5:22.5,samples=80,variable=\t]({cos(4*\t)*cos(\t)},{cos(4*\t)*sin(\t)})--cycle;\draw[verdeEjercicio,thick]plot[domain=-22.5:22.5,samples=80,variable=\t]({cos(4*\t)*cos(\t)},{cos(4*\t)*sin(\t)});\end{scope}}
+\draw[->](-1.25,0)--(1.3,0)node[right]{$x$};\draw[->](0,-1.2)--(0,1.25)node[above]{$y$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+A_{\text{pétalo}}=\int_{-\pi/8}^{\pi/8}\int_0^{\cos(4\theta)}r\dd r\dd\theta
+=\frac14\int_{-\pi/8}^{\pi/8}(1+\cos(8\theta))\dd\theta\\
+=\frac14\left[\theta+\frac{\sen(8\theta)}8\right]_{-\pi/8}^{\pi/8}=\frac\pi{16}.
+\end{gather*}
+Por lo tanto, el área pedida es
+\[
+\text{Área}=4A_{\text{pétalo}}=4\cdot\frac\pi{16}=\frac\pi4.
+\]
+\textbf{Nota:} Si se admitieran radios negativos, la gráfica de $r=\cos(4\theta)$ tendría ocho pétalos y el área total sería $\pi/2$. El resultado $\pi/4$ corresponde a la convención de los apuntes y a los cuatro pétalos del enunciado.
+
+\problema{Utiliza coordenadas polares para calcular el área encerrada por $(x-3)^2+y^2=9$.}
+\[
+(x-3)^2+y^2=9\Longrightarrow x^2+y^2=6x\Longrightarrow r=6\cos\theta\quad(r>0).
+\]
+La circunferencia está situada en el semiplano derecho, por lo que $-\pi/2\leq\theta\leq\pi/2$.
+\begin{gather*}
+\text{Área}=\int_{-\pi/2}^{\pi/2}\int_0^{6\cos\theta}r\dd r\dd\theta
+=18\int_{-\pi/2}^{\pi/2}\cos^2\theta\dd\theta\\
+=9\left[\theta+\frac{\sen(2\theta)}2\right]_{-\pi/2}^{\pi/2}=9\pi.
+\end{gather*}
+
+\problema{Calcula el área de la región situada dentro de la cardioide $r=1+\cos(\theta)$ y fuera de la circunferencia $r=1$.}
+Calculamos los ángulos de intersección:
+\[
+1+\cos\theta=1\Longrightarrow \cos\theta=0\Longrightarrow\theta=\pm\pi/2.
+\]
+La cardioide queda fuera de la circunferencia cuando $\cos\theta\geq0$. Por lo tanto, los límites son $-\pi/2\leq\theta\leq\pi/2$ y $1\leq r\leq1+\cos\theta$.
+\begin{center}\begin{tikzpicture}[scale=1.65]
+\fill[verdeEjercicio!18]plot[domain=-90:90,samples=100,variable=\t]({(1+cos(\t))*cos(\t)},{(1+cos(\t))*sin(\t)})--plot[domain=90:-90,samples=80,variable=\t]({cos(\t)},{sin(\t)})--cycle;
+\draw[->](-1.2,0)--(2.4,0)node[right]{$x$};\draw[->](0,-1.5)--(0,1.6)node[above]{$y$};\draw[gray,thick](0,0)circle(1);
+\draw[verdeEjercicio,thick]plot[domain=-180:180,samples=160,variable=\t]({(1+cos(\t))*cos(\t)},{(1+cos(\t))*sin(\t)});\node at(1.5,.35){$R$};\node[above right]at(1.55,1){$r=1+\cos\theta$};\node[above left]at(-.7,.7){$r=1$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+\text{Área}=\int_{-\pi/2}^{\pi/2}\int_1^{1+\cos\theta}r\dd r\dd\theta
+=\int_0^{\pi/2}\big((1+\cos\theta)^2-1\big)\dd\theta\\
+=\int_0^{\pi/2}(2\cos\theta+\cos^2\theta)\dd\theta
+=\left[2\sen\theta+\frac\theta2+\frac{\sen(2\theta)}4\right]_0^{\pi/2}=2+\frac\pi4.
+\end{gather*}
+
+\problema{Sea $R$ el conjunto de puntos del primer cuadrante encerrados por $(x^2+y^2)^3=xy^3$.\par a) Halla el área $A$ del recinto $R$.\par b) Calcula $\displaystyle\iint_R\sqrt[4]{xy}\dd x\dd y$.}
+Realizamos el cambio a coordenadas polares:
+\[
+r^6=r^4\cos\theta\sen^3\theta\Longrightarrow r^2=\cos\theta\sen^3\theta\quad(r>0).
+\]
+El recinto queda descrito por $0\leq\theta\leq\pi/2$, $0\leq r\leq\sqrt{\cos\theta\sen^3\theta}$.
+\begin{center}\begin{tikzpicture}[scale=4]
+\fill[verdeEjercicio!15](0,0)--plot[domain=0:90,samples=100,variable=\t]({sqrt(max(0,cos(\t)*sin(\t)^3))*cos(\t)},{sqrt(max(0,cos(\t)*sin(\t)^3))*sin(\t)})--cycle;
+\draw[->](0,0)--(.85,0)node[right]{$x$};\draw[->](0,0)--(0,.85)node[above]{$y$};\draw[verdeEjercicio,thick]plot[domain=0:90,samples=100,variable=\t]({sqrt(max(0,cos(\t)*sin(\t)^3))*cos(\t)},{sqrt(max(0,cos(\t)*sin(\t)^3))*sin(\t)});\node at(.15,.27){$R$};
+\end{tikzpicture}\end{center}
+\apartado{a}
+\[
+A=\int_0^{\pi/2}\int_0^{\sqrt{\cos\theta\sen^3\theta}}r\dd r\dd\theta
+=\frac12\int_0^{\pi/2}\cos\theta\sen^3\theta\dd\theta
+=\frac18[\sen^4\theta]_0^{\pi/2}=\frac18.
+\]
+\apartado{b} Puesto que $\sqrt[4]{xy}=r^{1/2}(\cos\theta\sen\theta)^{1/4}$, se obtiene:
+\begin{gather*}
+I=\int_0^{\pi/2}(\cos\theta\sen\theta)^{1/4}\int_0^{\sqrt{\cos\theta\sen^3\theta}}r^{3/2}\dd r\dd\theta\\
+=\frac25\int_0^{\pi/2}\cos^{3/2}\theta\sen^4\theta\dd\theta.
+\end{gather*}
+Hacemos $s=\sen^2\theta$, $ds=2\sen\theta\cos\theta\dd\theta$:
+\[
+I=\frac15\int_0^1s^{3/2}(1-s)^{1/4}\dd s
+=\frac15 B\left(\frac52,\frac54\right).
+\]
+La función beta se define como $B(p,q)=\int_0^1s^{p-1}(1-s)^{q-1}\dd s$. Es una forma exacta del resultado cuando no se dispone de una primitiva elemental; el valor aproximado es $0.054484$.
+
+\problema{Halla el área de la porción del plano $z=2-x-y$ que se encuentra sobre el círculo $x^2+y^2\leq1$.}
+Utilizaremos la expresión del área de una superficie dada por $z=f(x,y)$:
+\[
+A_S=\iint_R\sqrt{1+f_x^2(x,y)+f_y^2(x,y)}\dd x\dd y.
+\]
+En nuestro caso, $f_x=-1$ y $f_y=-1$. Luego
+\[
+A_S=\iint_R\sqrt3\dd x\dd y=\sqrt3\int_0^{2\pi}\int_0^1r\dd r\dd\theta=\pi\sqrt3.
+\]
+
+\problema{Halla el área de la superficie del paraboloide $z=1+x^2+y^2$ que se encuentra sobre el círculo de radio unidad centrado en el origen.}
+Calculamos las derivadas parciales: $f_x=2x$, $f_y=2y$. El recinto de integración es el círculo unidad.
+\begin{gather*}
+A_S=\iint_R\sqrt{1+4x^2+4y^2}\dd x\dd y
+=\int_0^{2\pi}\int_0^1\sqrt{1+4r^2}\,r\dd r\dd\theta\\
+=2\pi\left[\frac{(1+4r^2)^{3/2}}{12}\right]_0^1
+=\frac\pi6(5\sqrt5-1).
+\end{gather*}
+
+\problema{Calcula el área encerrada entre la curva paramétrica $\alpha(t)=(t-\sen(t),1-\cos(t))$ y el eje $X$ en el primer cuadrante para $t\in[0,2\pi]$.}
+La curva es un arco de cicloide. Como $x'(t)=1-\cos(t)\geq0$ e $y(t)=1-\cos(t)\geq0$, podemos utilizar la fórmula del área bajo una curva paramétrica.
+\begin{center}\begin{tikzpicture}[scale=.85]
+\fill[verdeEjercicio!15](0,0)--plot[domain=0:6.283185,samples=130,variable=\t]({\t-sin(deg(\t))},{1-cos(deg(\t))})--(6.283185,0)--cycle;
+\draw[->](-.3,0)--(7,0)node[right]{$x$};\draw[->](0,-.3)--(0,2.5)node[above]{$y$};\draw[verdeEjercicio,thick]plot[domain=0:6.283185,samples=130,variable=\t]({\t-sin(deg(\t))},{1-cos(deg(\t))});\node[below]at(6.283185,0){$2\pi$};\node[above]at(3.14159,2){$(\pi,2)$};\node at(3.14159,.65){$R$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+\text{Área}=\int_0^{2\pi}y(t)|x'(t)|\dd t=\int_0^{2\pi}(1-\cos(t))^2\dd t\\
+=\int_0^{2\pi}\left(\frac32-2\cos(t)+\frac12\cos(2t)\right)\dd t
+=\left[\frac32t-2\sen(t)+\frac14\sen(2t)\right]_0^{2\pi}=3\pi.
+\end{gather*}
+
+\problema{Dada la curva $\alpha(t)=(t^2+1,2t-t^2)$, $t\in\R$, calcula el área del recinto limitado por la curva y el eje $X$.}
+Los puntos de corte con el eje $X$ se obtienen de
+\[
+2t-t^2=t(2-t)=0\Longrightarrow t=0,2\Longrightarrow (1,0),(5,0).
+\]
+Para $t\in[0,2]$, $y(t)\geq0$ y $x'(t)=2t\geq0$.
+\begin{gather*}
+\text{Área}=\int_0^2(2t-t^2)|2t|\dd t=\int_0^2(4t^2-2t^3)\dd t\\
+=\left[\frac43t^3-\frac12t^4\right]_0^2=\frac{32}{3}-8=\frac83.
+\end{gather*}
+
+\problema{Calcula el área de una superficie esférica de radio $R$.}
+Sea $R>0$. Por simetría, basta calcular el área de la semiesfera superior y multiplicar por dos. Su ecuación es $z=f(x,y)=\sqrt{R^2-x^2-y^2}$ sobre el disco $D=\{(x,y):x^2+y^2\leq R^2\}$.
+\[
+f_x=\frac{-x}{\sqrt{R^2-x^2-y^2}},\qquad f_y=\frac{-y}{\sqrt{R^2-x^2-y^2}}.
+\]
+\[
+\sqrt{1+f_x^2+f_y^2}=\sqrt{\frac{R^2}{R^2-x^2-y^2}}=\frac{R}{\sqrt{R^2-x^2-y^2}}.
+\]
+El integrando no está acotado en la frontera, por lo que calculamos el área como una integral impropia tomando discos de radio $b<R$.
+\begin{gather*}
+A_S=2\lim_{b\to R^-}\int_0^{2\pi}\int_0^b\frac{Rr}{\sqrt{R^2-r^2}}\dd r\dd\theta\\
+=4\pi R\lim_{b\to R^-}[-\sqrt{R^2-r^2}]_0^b
+=4\pi R^2.
+\end{gather*}
+
+\problema{Halla el volumen de la región sólida acotada por $f(x,y)=e^{-x^2}$ y los planos $z=0$, $y=0$, $y=x$ y $x=1$.}
+La proyección del sólido sobre el plano $XY$ es el triángulo $0\leq x\leq1$, $0\leq y\leq x$. La altura es $e^{-x^2}-0$.
+\begin{gather*}
+V=\int_0^1\int_0^x e^{-x^2}\dd y\dd x=\int_0^1xe^{-x^2}\dd x
+=\left[-\frac12e^{-x^2}\right]_0^1=\frac{1-e^{-1}}2.
+\end{gather*}
+
+\problema{Halla el volumen del sólido encerrado entre $S_1=\{(x,y,z)\in\R^3\mid z=2x^2+y^2\}$ y $S_2=\{(x,y,z)\in\R^3\mid z=4-y^2\}$.}
+Igualamos ambas expresiones para determinar la proyección de la curva de intersección:
+\[
+2x^2+y^2=4-y^2\Longrightarrow 2(x^2+y^2)=4\Longrightarrow x^2+y^2=2.
+\]
+En el interior del círculo de radio $\sqrt2$ se cumple $4-y^2\geq2x^2+y^2$, de modo que la altura del sólido es $4-2x^2-2y^2$.
+\begin{gather*}
+V=\iint_D(4-2x^2-2y^2)\dd x\dd y=\int_0^{2\pi}\int_0^{\sqrt2}(4-2r^2)r\dd r\dd\theta\\
+=2\pi\left[2r^2-\frac{r^4}2\right]_0^{\sqrt2}=4\pi.
+\end{gather*}
+
+\problema{Calcula el volumen del sólido encerrado por $z=4-x^2-y^2$, el cilindro $(x-1)^2+y^2=1$ y el plano $z=0$.}
+El disco del cilindro está contenido en $x^2+y^2\leq4$, por lo que la superficie superior es el paraboloide. Utilizaremos coordenadas polares centradas en $(1,0)$:
+\[
+x=1+r\cos\theta,\qquad y=r\sen\theta,\qquad |J|=r,
+\quad 0\leq r\leq1,\quad 0\leq\theta\leq2\pi.
+\]
+\begin{gather*}
+V=\int_0^{2\pi}\int_0^1\big(4-(1+r\cos\theta)^2-r^2\sen^2\theta\big)r\dd r\dd\theta\\
+=\int_0^{2\pi}\int_0^1(3-r^2-2r\cos\theta)r\dd r\dd\theta\\
+=\int_0^{2\pi}\left(\frac32-\frac14-\frac23\cos\theta\right)\dd\theta=\frac{5\pi}2.
+\end{gather*}
+
+\problema{Halla el volumen del sólido definido por $x^2+y^2\leq4x$, $z\geq0$ y $4z\leq|xy|$.}
+El recinto de integración es el disco $(x-2)^2+y^2\leq4$. En coordenadas polares centradas en el origen, $0\leq r\leq4\cos\theta$, $-\pi/2\leq\theta\leq\pi/2$.
+La altura del sólido es $|xy|/4$. Por simetría respecto del eje $X$, basta considerar $0\leq\theta\leq\pi/2$, donde $xy\geq0$, y multiplicar por dos.
+\begin{gather*}
+V=2\int_0^{\pi/2}\int_0^{4\cos\theta}\frac{r^2\cos\theta\sen\theta}{4}\,r\dd r\dd\theta\\
+=32\int_0^{\pi/2}\cos^5\theta\sen\theta\dd\theta
+=32\left[-\frac{\cos^6\theta}{6}\right]_0^{\pi/2}=\frac{16}{3}.
+\end{gather*}
+
+\problema{La temperatura de una placa es proporcional a su distancia al origen. La placa ocupa la región $R=\{(x,y)\in\R^2\mid x^2+y^2\leq25\}$. Sabiendo que en $(1,0)$ su temperatura es $100\,{}^\circ\mathrm{C}$, halla su temperatura media.}
+La temperatura es de la forma $T(x,y)=k\sqrt{x^2+y^2}$. Determinamos la constante $k$ a partir del dato proporcionado:
+\[
+T(1,0)=100\Longrightarrow k\sqrt{1^2+0^2}=100\Longrightarrow k=100.
+\]
+El recinto es un disco de radio $5$ y área $25\pi$. Por lo tanto, el promedio integral será:
+\begin{gather*}
+\overline T=\frac{\iint_R T(x,y)\dd x\dd y}{\text{Área}(R)}
+=\frac1{25\pi}\int_0^{2\pi}\int_0^5 100r\cdot r\dd r\dd\theta\\
+=8\left[\frac{r^3}{3}\right]_0^5=\frac{1000}{3}\,{}^\circ\mathrm{C}\simeq333.33\,{}^\circ\mathrm{C}.
+\end{gather*}
+
+\problema{Una lámina tiene la forma de la región del primer cuadrante limitada por $y=\sen(x)$ e $y=\cos(x)$ entre $x=0$ y $x=\pi/4$. Determina su centro de masas si la densidad es $\mu(x,y)=y$.}
+En el intervalo $[0,\pi/4]$ se cumple $\sen(x)\leq\cos(x)$, por lo que el recinto está definido mediante
+\[
+R=\{(x,y)\in\R^2\mid 0\leq x\leq\pi/4,\ \sen(x)\leq y\leq\cos(x)\}.
+\]
+\begin{center}\begin{tikzpicture}[scale=3]
+\fill[verdeEjercicio!15](0,0)--(0,1)--plot[domain=0:.785398,samples=60](\x,{cos(deg(\x))})--plot[domain=.785398:0,samples=60](\x,{sin(deg(\x))})--cycle;
+\draw[->](-.1,0)--(1.2,0)node[right]{$x$};\draw[->](0,-.1)--(0,1.3)node[above]{$y$};
+\draw[verdeEjercicio,thick]plot[domain=0:1.04,samples=60](\x,{sin(deg(\x))})node[right]{$y=\sen(x)$};
+\draw[verdeEjercicio,thick]plot[domain=0:1.04,samples=60](\x,{cos(deg(\x))})node[right]{$y=\cos(x)$};
+\draw[dashed](.785398,0)--(.785398,.7071);\node[below]at(.785398,0){$\pi/4$};\node[left]at(0,1){$1$};\node at(.23,.6){$R$};
+\end{tikzpicture}\end{center}
+Calculamos en primer lugar la masa de la lámina:
+\begin{gather*}
+m(R)=\iint_R y\dd x\dd y=\int_0^{\pi/4}\int_{\sen x}^{\cos x}y\dd y\dd x\\
+=\frac12\int_0^{\pi/4}(\cos^2x-\sen^2x)\dd x
+=\frac12\int_0^{\pi/4}\cos(2x)\dd x=\frac14.
+\end{gather*}
+Calculamos a continuación los momentos respecto de los ejes $X$ e $Y$:
+\begin{gather*}
+M_x(R)=\iint_R y\mu(x,y)\dd x\dd y=\int_0^{\pi/4}\int_{\sen x}^{\cos x}y^2\dd y\dd x\\
+=\frac13\int_0^{\pi/4}(\cos^3x-\sen^3x)\dd x\\
+=\frac13\left[\sen x-\frac{\sen^3x}{3}+\cos x-\frac{\cos^3x}{3}\right]_0^{\pi/4}
+=\frac{5\sqrt2-4}{18}.
+\end{gather*}
+\begin{gather*}
+M_y(R)=\iint_R x\mu(x,y)\dd x\dd y=\int_0^{\pi/4}\int_{\sen x}^{\cos x}xy\dd y\dd x\\
+=\frac12\int_0^{\pi/4}x\cos(2x)\dd x
+=\frac12\left[\frac{x\sen(2x)}2+\frac{\cos(2x)}4\right]_0^{\pi/4}\\
+=\frac\pi{16}-\frac18.
+\end{gather*}
+Con los valores obtenidos, el centro de masas de la lámina es el punto
+\[
+(\overline x,\overline y)=\left(\frac{M_y(R)}{m(R)},\frac{M_x(R)}{m(R)}\right)
+=\boxed{\left(\frac\pi4-\frac12,\frac{10\sqrt2-8}{9}\right)}.
+\]
+
+\problema{Una lámina tiene la forma de la región encerrada por la gráfica de la elipse $x^2/4+y^2/16=1$ y el eje $X$ en el semiplano superior. Localiza su centro de masas si $\mu(x,y)=|x|y$.}
+Puesto que el recinto y la densidad son simétricos respecto del eje $Y$, se cumple $M_y(R)=0$, con lo que $\overline x=0$. Para calcular la masa y el momento respecto del eje $X$, utilizaremos el cambio
+\[
+\begin{cases}x=2r\cos\theta\\y=4r\sen\theta\end{cases}\qquad
+J=\begin{vmatrix}2\cos\theta&-2r\sen\theta\\4\sen\theta&4r\cos\theta\end{vmatrix}=8r.
+\]
+El recinto transformado es $0\leq r\leq1$, $0\leq\theta\leq\pi$. Por simetría podemos calcular las integrales sobre el primer cuadrante y multiplicarlas por dos, eliminando el valor absoluto en dicho cuadrante.
+\begin{center}\begin{tikzpicture}[scale=.85]
+\fill[verdeEjercicio!15](-2,0)--(2,0)arc[start angle=0,end angle=180,x radius=2,y radius=4]--cycle;
+\draw[->](-2.6,0)--(2.7,0)node[right]{$x$};\draw[->](0,-.4)--(0,4.6)node[above]{$y$};
+\draw[verdeEjercicio,thick](2,0)arc[start angle=0,end angle=180,x radius=2,y radius=4];\node[below]at(-2,0){$-2$};\node[below]at(2,0){$2$};\node[above left]at(0,4){$4$};\node at(1,1.8){$R$};
+\end{tikzpicture}\end{center}
+\begin{gather*}
+m(R)=2\int_0^{\pi/2}\int_0^1(2r\cos\theta)(4r\sen\theta)8r\dd r\dd\theta\\
+=128\int_0^1r^3\dd r\int_0^{\pi/2}\cos\theta\sen\theta\dd\theta
+=128\cdot\frac14\cdot\frac12=16.
+\end{gather*}
+\begin{gather*}
+M_x(R)=2\int_0^{\pi/2}\int_0^1(2r\cos\theta)(4r\sen\theta)^2 8r\dd r\dd\theta\\
+=512\int_0^1r^4\dd r\int_0^{\pi/2}\cos\theta\sen^2\theta\dd\theta
+=512\cdot\frac15\cdot\frac13=\frac{512}{15}.
+\end{gather*}
+Por lo tanto, el centro de masas de la lámina es el punto
+\[
+(\overline x,\overline y)=\left(0,\frac{512/15}{16}\right)=\boxed{\left(0,\frac{32}{15}\right)}.
+\]
+
+\problema{Dada una lámina en forma de la mitad de un disco, $R=\{(x,y)\in\R^2\mid x^2+y^2\leq9,\ x\geq0\}$, obtén su centro de masas si $\mu(x,y)=x^2+y^2$.}
+En coordenadas polares el recinto está definido por $0\leq r\leq3$, $-\pi/2\leq\theta\leq\pi/2$, y la densidad es $\mu=r^2$.
+Por simetría respecto del eje $X$, $M_x(R)=0$ y, por lo tanto, $\overline y=0$.
+\begin{gather*}
+m(R)=\int_{-\pi/2}^{\pi/2}\int_0^3r^2\cdot r\dd r\dd\theta
+=\pi\left[\frac{r^4}{4}\right]_0^3=\frac{81\pi}4,\\
+M_y(R)=\int_{-\pi/2}^{\pi/2}\int_0^3(r\cos\theta)r^2\cdot r\dd r\dd\theta
+=\left[\frac{r^5}{5}\right]_0^3[\sen\theta]_{-\pi/2}^{\pi/2}=\frac{486}{5}.
+\end{gather*}
+Luego el centro de masas es
+\[
+(\overline x,\overline y)=\left(\frac{486/5}{81\pi/4},0\right)=\boxed{\left(\frac{24}{5\pi},0\right)}.
+\]
+
+\problema{Calcula $\displaystyle\iint_R\frac{\dd x\dd y}{\sqrt{1-x^2-y^2}}$, donde $R$ es el círculo unidad centrado en el origen.}
+El integrando no está acotado en la circunferencia $x^2+y^2=1$. Consideramos el recinto $R_b=\{(x,y)\in\R^2\mid x^2+y^2\leq b^2\}$, con $0<b<1$, y calculamos el límite cuando $b$ tiende a $1$ por la izquierda.
+\begin{gather*}
+\iint_R\frac{\dd x\dd y}{\sqrt{1-x^2-y^2}}=\lim_{b\to1^-}\iint_{R_b}\frac{\dd x\dd y}{\sqrt{1-x^2-y^2}}\\
+=\lim_{b\to1^-}\int_0^{2\pi}\int_0^b\frac{r}{\sqrt{1-r^2}}\dd r\dd\theta
+=2\pi\lim_{b\to1^-}[-\sqrt{1-r^2}]_0^b\\
+=2\pi\lim_{b\to1^-}(1-\sqrt{1-b^2})=2\pi.
+\end{gather*}
+Puesto que el integrando es no negativo y el límite es finito, la integral impropia es absolutamente convergente.
+
+\problema{Calcula $\displaystyle\iint_R\frac{xy^2}{(x^2+y^2)^3}\dd x\dd y$, donde $R=\{(x,y)\in\R^2\mid x\geq0,\ y\geq x^2,\ y\geq1\}$.}
+El recinto no es acotado. Como $y\geq1$ y $x\geq0$, de $y\geq x^2$ se deduce $0\leq x\leq\sqrt y$. Consideramos primero el recinto acotado $R_b$ dado por $1\leq y\leq b$, $0\leq x\leq\sqrt y$.
+\begin{center}\begin{tikzpicture}[scale=1]
+\fill[verdeEjercicio!15](0,1)--(1,1)--plot[domain=1:2,samples=70](\x,{\x*\x})--(0,4)--cycle;
+\draw[->](-.2,0)--(2.8,0)node[right]{$x$};\draw[->](0,-.2)--(0,4.7)node[above]{$y$};
+\draw[verdeEjercicio,thick]plot[domain=0:2.1,samples=60](\x,{\x*\x})node[right]{$y=x^2$};\draw[verdeEjercicio,thick](0,1)--(2.5,1)node[right]{$y=1$};\draw[dashed](0,4)--(2,4);\node[left]at(0,4){$b$};\draw[->](.45,3.8)--(.45,4.5);\node at(.65,2.4){$R_b$};
+\end{tikzpicture}\end{center}
+El integrando es no negativo, así que el límite sobre estos recintos crecientes proporciona la integral impropia, incluso antes de conocer su convergencia.
+\begin{gather*}
+I=\lim_{b\to\infty}\int_1^b\int_0^{\sqrt y}\frac{xy^2}{(x^2+y^2)^3}\dd x\dd y\\
+=\lim_{b\to\infty}\int_1^b\left[-\frac{y^2}{4(x^2+y^2)^2}\right]_0^{\sqrt y}\dd y\\
+=\frac14\lim_{b\to\infty}\int_1^b\left(\frac1{y^2}-\frac{y^2}{(y+y^2)^2}\right)\dd y\\
+=\frac14\lim_{b\to\infty}\int_1^b\left(\frac1{y^2}-\frac1{(y+1)^2}\right)\dd y\\
+=\frac14\lim_{b\to\infty}\left[-\frac1y+\frac1{y+1}\right]_1^b
+=\frac14\left(0+1-\frac12\right)=\frac18.
+\end{gather*}
+La integral impropia es convergente y, por tratarse de una función no negativa, también absolutamente convergente.
+
+\problema{Calcula $\displaystyle\iint_R\frac{\dd x\dd y}{x-y}$, donde $R=\{(x,y)\in\R^2\mid0\leq x\leq1,\ 0\leq y\leq x\}$.}
+El integrando no está acotado al aproximarnos a la recta $y=x$. Utilizaremos recintos que excluyan una franja de anchura controlada junto a dicha recta:
+\[
+R_\varepsilon=\{(x,y)\in\R^2\mid \varepsilon\leq x\leq1,\ 0\leq y\leq x-\varepsilon\},\qquad0<\varepsilon<1.
+\]
+Al ser el integrando positivo en el interior del recinto, obtenemos la integral impropia tomando el límite siguiente:
+\begin{gather*}
+I=\lim_{\varepsilon\to0^+}\int_\varepsilon^1\int_0^{x-\varepsilon}\frac{\dd y\dd x}{x-y}
+=\lim_{\varepsilon\to0^+}\int_\varepsilon^1[-\Ln(x-y)]_0^{x-\varepsilon}\dd x\\
+=\lim_{\varepsilon\to0^+}\int_\varepsilon^1(\Ln(x)-\Ln(\varepsilon))\dd x\\
+=\lim_{\varepsilon\to0^+}[x\Ln(x)-x-x\Ln(\varepsilon)]_\varepsilon^1\\
+=\lim_{\varepsilon\to0^+}(-1-\Ln(\varepsilon)+\varepsilon)=+\infty.
+\end{gather*}
+Por lo tanto, la integral doble impropia es divergente.
+
+\problema{Halla el volumen del sólido formado por los puntos situados por encima del plano $z=0$ y por debajo de $z=-\Ln(\sqrt{x^2+y^2})$.}
+Para que el recinto sólido exista, la cota superior debe ser no negativa. En coordenadas polares,
+\[
+-\Ln(r)\geq0\Longrightarrow \Ln(r)\leq0\Longrightarrow 0<r\leq1.
+\]
+La proyección es el disco unidad sin el origen, donde la función no está acotada. Consideramos primero la corona circular $\varepsilon\leq r\leq1$.
+\begin{gather*}
+V=\lim_{\varepsilon\to0^+}\int_0^{2\pi}\int_\varepsilon^1(-\Ln r)r\dd r\dd\theta
+=-2\pi\lim_{\varepsilon\to0^+}\int_\varepsilon^1r\Ln(r)\dd r.
+\end{gather*}
+Integramos por partes:
+\[
+\left\{\begin{array}{ll}u=\Ln(r)&\Longrightarrow du=\dfrac{\dd r}{r}\\dv=r\dd r&\Longrightarrow v=\dfrac{r^2}{2}\end{array}\right.
+\]
+\begin{gather*}
+V=-2\pi\lim_{\varepsilon\to0^+}\left[\frac{r^2}2\Ln(r)-\frac{r^2}4\right]_\varepsilon^1\\
+=2\pi\lim_{\varepsilon\to0^+}\left(\frac14+\frac{\varepsilon^2}2\Ln(\varepsilon)-\frac{\varepsilon^2}4\right)=\frac\pi2.
+\end{gather*}
+En el último paso hemos utilizado que $\lim_{r\to0^+}r^2\Ln(r)=0$. Aunque el sólido tiene altura no acotada, su volumen es finito.
+
+\problema{Demuestra que $\displaystyle\int_0^\infty e^{-x^2}\dd x=\frac{\sqrt\pi}{2}$ utilizando integrales dobles.}
+Sea $I=\int_0^\infty e^{-x^2}\dd x$. En primer lugar comprobamos que la integral converge: para $x\geq1$, se cumple $0<e^{-x^2}\leq e^{-x}$, y la integral de esta última función es convergente en $[1,\infty)$. En $[0,1]$ el integrando es continuo.
+Al multiplicar $I$ por sí misma y aplicar el teorema de Fubini, obtenemos:
+\begin{gather*}
+I^2=\left(\int_0^\infty e^{-x^2}\dd x\right)\left(\int_0^\infty e^{-y^2}\dd y\right)
+=\int_0^\infty\int_0^\infty e^{-(x^2+y^2)}\dd y\dd x.
+\end{gather*}
+Utilizaremos coordenadas polares, tomando como recintos acotados los cuartos de círculo de radio $b$ en el primer cuadrante. Al ser el integrando no negativo, su integral sobre el cuadrante completo es el límite de dichas integrales.
+\begin{gather*}
+I^2=\lim_{b\to\infty}\int_0^{\pi/2}\int_0^b e^{-r^2}r\dd r\dd\theta
+=\frac\pi2\lim_{b\to\infty}\left[-\frac12e^{-r^2}\right]_0^b\\
+=\frac\pi4\lim_{b\to\infty}(1-e^{-b^2})=\frac\pi4.
+\end{gather*}
+Puesto que $I>0$, tomamos la raíz cuadrada positiva:
+\[
+\boxed{\int_0^\infty e^{-x^2}\dd x=\frac{\sqrt\pi}2}.
+\]
+
+\problema{Demuestra que $\displaystyle\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$ utilizando integrales dobles.}
+Partimos de la integral doble impropia
+\[
+I=\int_0^1\int_0^1\frac{\dd x\dd y}{1-x^2y^2}.
+\]
+Para $0\leq x,y<1$ podemos desarrollar la función del integrando mediante la suma de una serie geométrica:
+\[
+\frac1{1-x^2y^2}=\sum_{k=0}^\infty x^{2k}y^{2k}.
+\]
+Los sumandos son no negativos, por lo que podemos intercambiar la suma y la integral mediante el teorema de convergencia monótona, sin necesidad de suponer todavía que la integral es finita.
+\begin{gather*}
+I=\sum_{k=0}^\infty\int_0^1\int_0^1x^{2k}y^{2k}\dd x\dd y
+=\sum_{k=0}^\infty\left[\frac{x^{2k+1}}{2k+1}\right]_0^1\left[\frac{y^{2k+1}}{2k+1}\right]_0^1\\
+=\sum_{k=0}^\infty\frac1{(2k+1)^2}.
+\end{gather*}
+Calcularemos ahora el valor de $I$ realizando el cambio de variables
+\[
+x=\frac{\sen(u)}{\cos(v)},\qquad y=\frac{\sen(v)}{\cos(u)}.
+\]
+Si $0<u$, $0<v$ y $u+v<\pi/2$, se cumple $0<x<1$ y $0<y<1$, puesto que $\sen(u)<\cos(v)$ y $\sen(v)<\cos(u)$. Recíprocamente, para $(x,y)\in(0,1)^2$ tenemos
+\[
+\sen^2u=x^2(1-\sen^2v),\qquad \sen^2v=y^2(1-\sen^2u),
+\]
+lo que permite determinar de forma única $u,v\in(0,\pi/2)$:
+\[
+\sen^2u=\frac{x^2(1-y^2)}{1-x^2y^2},\qquad
+\sen^2v=\frac{y^2(1-x^2)}{1-x^2y^2}.
+\]
+Además, $x<1$ implica $u+v<\pi/2$. Luego la transformación es biyectiva entre los interiores de los recintos, y el recinto transformado es el triángulo $R^*$ definido por $0\leq u\leq\pi/2$, $0\leq v\leq\pi/2-u$.
+\begin{center}\begin{tikzpicture}[scale=2]
+\fill[verdeEjercicio!15](0,0)rectangle(1,1);\draw[verdeEjercicio,thick](0,0)rectangle(1,1);\draw[->](-.12,0)--(1.35,0)node[right]{$x$};\draw[->](0,-.12)--(0,1.35)node[above]{$y$};\node[below]at(1,0){$1$};\node[left]at(0,1){$1$};\node at(.5,.5){$R$};
+\draw[->,thick](1.65,.55)--(2.45,.55);
+\begin{scope}[xshift=3cm]
+\fill[verdeEjercicio!15](0,0)--(1.5708,0)--(0,1.5708)--cycle;\draw[verdeEjercicio,thick](0,0)--(1.5708,0)--(0,1.5708)--cycle;\draw[->](-.12,0)--(1.9,0)node[right]{$u$};\draw[->](0,-.12)--(0,1.9)node[above]{$v$};\node[below]at(1.5708,0){$\pi/2$};\node[left]at(0,1.5708){$\pi/2$};\node at(.48,.48){$R^*$};\node[above right]at(.8,.77){$u+v=\pi/2$};
+\end{scope}
+\end{tikzpicture}\end{center}
+Calculamos el determinante del jacobiano asociado al cambio de variables:
+\begin{gather*}
+J=\begin{vmatrix}
+\dfrac{\cos u}{\cos v}&\dfrac{\sen u\sen v}{\cos^2v}\\[5pt]
+\dfrac{\sen v\sen u}{\cos^2u}&\dfrac{\cos v}{\cos u}
+\end{vmatrix}\\[5pt]
+=1-\frac{\sen^2u\sen^2v}{\cos^2u\cos^2v}=1-x^2y^2.
+\end{gather*}
+En el interior del recinto se cumple $J>0$. Aplicamos el cambio de variables en subrecintos interiores y hacemos que estos agoten el triángulo. El integrando transformado es la función constante $1$, pues el jacobiano cancela exactamente el denominador.
+\begin{gather*}
+I=\iint_{R^*}\frac{1-x^2y^2}{1-x^2y^2}\dd u\dd v
+=\int_0^{\pi/2}\int_0^{\pi/2-u}\dd v\dd u\\
+=\int_0^{\pi/2}\left(\frac\pi2-u\right)\dd u
+=\left[\frac\pi2u-\frac{u^2}2\right]_0^{\pi/2}=\frac{\pi^2}{8}.
+\end{gather*}
+Sea $S=\sum_{n=1}^\infty1/n^2$, serie que es convergente por ser de tipo $p$ con $p=2>1$. Separamos sus términos de índice par e impar:
+\begin{gather*}
+S=\sum_{n=1}^\infty\frac1{(2n)^2}+\sum_{k=0}^\infty\frac1{(2k+1)^2}
+=\frac14 S+I\\
+\Longrightarrow \frac34 S=\frac{\pi^2}{8}\Longrightarrow S=\frac43\frac{\pi^2}{8}=\frac{\pi^2}{6}.
+\end{gather*}
+Por lo tanto, queda demostrado que
+\[
+\boxed{\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6}.
+\]
+
+\end{document}

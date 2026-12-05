@@ -1,0 +1,583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{amsmath}
+\usepackage[charter]{mathdesign}
+\usepackage{noto-sans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=15mm,right=15mm,top=19mm,bottom=19mm,headheight=15pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem,cancel,mathtools,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{verdeEjercicio}{HTML}{008744}
+\definecolor{fondoEnunciado}{HTML}{F7F7F7}
+\providecommand{\sen}{\operatorname{sen}}
+\providecommand{\Ln}{\operatorname{Ln}}
+\DeclareMathOperator{\rg}{rg}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Tema 3 - Integrales triples}
+\fancyhead[R]{\small Solución de los problemas}
+\fancyfoot[L]{\small Análisis Matemático III}
+\fancyfoot[R]{\small Pág. \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcounter{problema}
+\newcommand{\problema}[1]{\par\addvspace{10pt}\Needspace{125pt}\refstepcounter{problema}%
+  \noindent\textcolor{verdeEjercicio}{\textbf{PROBLEMA \theproblema}}\par\nopagebreak
+  \begin{tcolorbox}[enhanced,breakable,colback=fondoEnunciado,colframe=verdeEjercicio,boxrule=0.55pt,arc=1mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=2pt,after skip=8pt]#1\end{tcolorbox}\nopagebreak
+  \textbf{Solución:}\par\nopagebreak}
+\newcommand{\apartado}[1]{\par\medskip\textbf{#1)}\;}
+\pgfplotsset{curva/.style={width=0.31\textwidth,height=5.1cm,axis lines=middle,grid=both,minor tick num=1,major grid style={gray!28},minor grid style={gray!12},xlabel={$x$},ylabel={$y$},tick label style={font=\scriptsize},label style={font=\small},samples=160,axis equal image}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large Análisis Matemático III\par}
+\vspace{2.6cm}
+{\Huge\bfseries TEMA 3\par}
+\vspace{0.8cm}
+{\LARGE\bfseries SOLUCIÓN DE\par\medskip LOS PROBLEMAS\par}
+\vspace{1.2cm}
+{\Large Integrales triples\par}
+\vfill
+{\large Curso 2026--2027\par}
+\end{titlepage}
+\setcounter{page}{1}
+
+\problema{Calcula la integral $\displaystyle\int_2^4\int_{-2}^2\int_{-1}^1(x+y+z)\dd x\dd y\dd z$.}
+\begin{gather*}
+\int_2^4\int_{-2}^2\left[\frac{x^2}{2}+yx+zx\right]_{-1}^1\dd y\dd z
+=\int_2^4\int_{-2}^2(2y+2z)\dd y\dd z\\
+=\int_2^4[y^2+2zy]_{-2}^2\dd z=\int_2^4 8z\dd z=[4z^2]_2^4=48.
+\end{gather*}
+
+\problema{Calcula la integral $\displaystyle\int_0^6\int_0^{6-x}\int_0^{6-x-z}\dd y\dd z\dd x$.}
+\begin{gather*}
+\int_0^6\int_0^{6-x}(6-x-z)\dd z\dd x
+=\int_0^6\left[(6-x)z-\frac{z^2}{2}\right]_0^{6-x}\dd x\\
+=\frac12\int_0^6(6-x)^2\dd x=\frac12\left[-\frac{(6-x)^3}{3}\right]_0^6=36.
+\end{gather*}
+
+\problema{Calcula la integral $\displaystyle\int_0^{\sqrt2}\int_{\sqrt y}^{2}\int_0^{e^{x^2}}x\dd z\dd x\dd y$.}
+\begin{gather*}
+\int_0^{\sqrt2}\int_{\sqrt y}^{2}[xz]_0^{e^{x^2}}\dd x\dd y
+=\int_0^{\sqrt2}\left[\frac{e^{x^2}}2\right]_{\sqrt y}^{2}\dd y\\
+=\frac12\int_0^{\sqrt2}(e^4-e^y)\dd y
+=\frac{\sqrt2e^4-e^{\sqrt2}+1}{2}.
+\end{gather*}
+
+\problema{Calcula la integral $\displaystyle\int_0^{\pi/2}\int_0^{y^2}\int_0^y\cos\left(\frac{x}{y}\right)\dd z\dd x\dd y$.}
+Para $y>0$, el integrando no depende de $z$. El valor en la frontera $y=0$ no afecta a la integral.
+\begin{gather*}
+\int_0^{\pi/2}\int_0^{y^2}y\cos(x/y)\dd x\dd y
+=\int_0^{\pi/2}[y^2\sen(x/y)]_0^{y^2}\dd y\\
+=\int_0^{\pi/2}y^2\sen(y)\dd y
+=[-y^2\cos(y)+2y\sen(y)+2\cos(y)]_0^{\pi/2}=\pi-2.
+\end{gather*}
+
+\problema{Calcula la integral $\displaystyle\int_0^2\int_0^x\int_0^{x+y}e^x(y+2z)\dd z\dd y\dd x$.}
+\begin{gather*}
+\int_0^2e^x\int_0^x[yz+z^2]_0^{x+y}\dd y\dd x
+=\int_0^2e^x\int_0^x(x^2+3xy+2y^2)\dd y\dd x\\
+=\int_0^2e^x\left[x^2y+\frac{3xy^2}{2}+\frac{2y^3}{3}\right]_0^x\dd x
+=\frac{19}{6}\int_0^2x^3e^x\dd x\\
+=\frac{19}{6}[e^x(x^3-3x^2+6x-6)]_0^2
+=\frac{19}{3}(e^2+3).
+\end{gather*}
+
+\problema{Calcula la integral $\displaystyle\int_0^{\sqrt{\pi/2}}\int_x^{\sqrt{\pi/2}}\int_1^3\sen(y^2)\dd z\dd y\dd x$.}
+El recinto de integración proyectado sobre el plano $XY$ viene dado por $0\leq x\leq y\leq\sqrt{\pi/2}$. Invertimos el orden de integración en dicho plano:
+\[
+0\leq y\leq\sqrt{\pi/2},\qquad 0\leq x\leq y.
+\]
+\begin{gather*}
+2\int_0^{\sqrt{\pi/2}}\int_x^{\sqrt{\pi/2}}\sen(y^2)\dd y\dd x
+=2\int_0^{\sqrt{\pi/2}}\int_0^y\sen(y^2)\dd x\dd y\\
+=\int_0^{\sqrt{\pi/2}}2y\sen(y^2)\dd y
+=[-\cos(y^2)]_0^{\sqrt{\pi/2}}=1.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iiint_D\frac{\dd x\dd y\dd z}{x(x+1)}$, donde $D$ está en el primer octante por encima del triángulo de vértices $(0,0,0)$, $(1,0,0)$ y $(0,1,0)$ y por debajo del paraboloide hiperbólico $z=xy$.}
+La proyección sobre el plano $XY$ es el triángulo limitado por los ejes y la recta $x+y=1$. Por tanto,
+\[
+0\leq x\leq1,\qquad 0\leq y\leq1-x,\qquad 0\leq z\leq xy.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=2.3]
+\fill[verdeEjercicio!18] (0,0)--(1,0)--(0,1)--cycle;
+\draw[->] (-.15,0)--(1.3,0) node[right]{$x$};\draw[->] (0,-.15)--(0,1.3) node[above]{$y$};
+\draw[verdeEjercicio,thick] (1,0)--(0,1) node[midway,above right]{$y=1-x$};
+\node[below] at (1,0){$1$};\node[left] at (0,1){$1$};\node at (.3,.3){$R_{xy}$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+\iiint_D\frac{\dd V}{x(x+1)}=\int_0^1\int_0^{1-x}\frac{xy}{x(x+1)}\dd y\dd x
+=\frac12\int_0^1\frac{(1-x)^2}{x+1}\dd x\\
+=\frac12\int_0^1\left(x-3+\frac4{x+1}\right)\dd x
+=2\Ln(2)-\frac54.
+\end{gather*}
+La integral impropia converge, puesto que tras integrar respecto de $z$ la expresión resultante es acotada.
+
+\problema{Calcula el volumen del tetraedro situado en el primer octante y limitado por los tres planos coordenados y el plano que pasa por $(a,0,0)$, $(0,b,0)$ y $(0,0,c)$.}
+Suponemos $a,b,c>0$. La ecuación del plano es
+\[
+\frac{x}{a}+\frac{y}{b}+\frac{z}{c}=1\Longrightarrow z=c\left(1-\frac{x}{a}-\frac{y}{b}\right).
+\]
+Al hacer $z=0$ obtenemos $y=b(1-x/a)$, de modo que
+\begin{gather*}
+V=\int_0^a\int_0^{b(1-x/a)}\int_0^{c(1-x/a-y/b)}\dd z\dd y\dd x\\
+=c\int_0^a\left[\left(1-\frac xa\right)y-\frac{y^2}{2b}\right]_0^{b(1-x/a)}\dd x\\
+=\frac{bc}{2}\int_0^a\left(1-\frac xa\right)^2\dd x=\frac{abc}{6}.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iiint_D\frac{z}{\sqrt{(1-x)^5}}\dd x\dd y\dd z$ si $D=\{(x,y,z)\in\R^3\mid y\geq0,\ z\geq\sqrt{x^2+y^2},\ y+z\leq1\}$.}
+Igualamos las dos superficies que delimitan el sólido respecto de $z$:
+\[
+\sqrt{x^2+y^2}=1-y\Longrightarrow x^2+y^2=(1-y)^2\Longrightarrow y=\frac{1-x^2}{2}.
+\]
+Como $y\geq0$, resulta $-1\leq x\leq1$. La proyección está comprendida entre el eje $X$ y la parábola anterior.
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\fill[verdeEjercicio!18] (-1,0) parabola bend (0,.5) (1,0)--cycle;
+\draw[->](-1.25,0)--(1.3,0) node[right]{$x$};\draw[->](0,-.12)--(0,.85) node[above]{$y$};
+\draw[verdeEjercicio,thick,domain=-1:1,samples=60] plot (\x,{(1-\x*\x)/2});
+\node[right] at (.55,.55){$y=(1-x^2)/2$};\node[below] at (-1,0){$-1$};\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+I=\int_{-1}^1\int_0^{(1-x^2)/2}\int_{\sqrt{x^2+y^2}}^{1-y}\frac{z}{(1-x)^{5/2}}\dd z\dd y\dd x\\
+=\int_{-1}^1\int_0^{(1-x^2)/2}\frac{1-x^2-2y}{2(1-x)^{5/2}}\dd y\dd x
+=\frac18\int_{-1}^1\frac{(1+x)^2}{\sqrt{1-x}}\dd x.
+\end{gather*}
+Realizamos el cambio $u=1-x$ y tomamos el límite impropio:
+\[
+I=\frac18\int_0^2(4u^{-1/2}-4u^{1/2}+u^{3/2})\dd u
+=\frac18\left[8\sqrt u-\frac83u^{3/2}+\frac25u^{5/2}\right]_0^2
+=\frac{8\sqrt2}{15}.
+\]
+
+\problema{Halla $\displaystyle\iiint_D\frac{\dd x\dd y\dd z}{\sqrt{|xy|(z-z^2)}}$, donde $z\geq0$, $z\leq1-x^2$ y $z\leq1-y^2$.}
+Para cada valor de $z\in[0,1]$, la sección horizontal es un cuadrado:
+\[
+-\sqrt{1-z}\leq x\leq\sqrt{1-z},\qquad -\sqrt{1-z}\leq y\leq\sqrt{1-z}.
+\]
+Puesto que el integrando es no negativo, podemos utilizar integrales iteradas impropias (teorema de Tonelli).
+\begin{gather*}
+I=\int_0^1\frac{1}{\sqrt{z(1-z)}}\left(2\int_0^{\sqrt{1-z}}x^{-1/2}\dd x\right)^2\dd z\\
+=\int_0^1\frac{16\sqrt{1-z}}{\sqrt{z(1-z)}}\dd z
+=16\int_0^1z^{-1/2}\dd z=32.
+\end{gather*}
+
+\problema{Calcula $\displaystyle\iiint_D(x^2+y^2)^{1/2}\dd x\dd y\dd z$, donde $D=\{(x,y,z)\in\R^3\mid x^2+y^2\leq1,\ 0\leq z\leq1\}$.}
+Utilizaremos coordenadas cilíndricas, con $x=r\cos(\theta)$, $y=r\sen(\theta)$ y $z=z$. El jacobiano asociado al cambio es
+\[
+J=\begin{vmatrix}\cos\theta&-r\sen\theta&0\\\sen\theta&r\cos\theta&0\\0&0&1\end{vmatrix}
+=r(\cos^2\theta+\sen^2\theta)=r.
+\]
+El sólido es un cilindro de radio y altura unidad.
+\[
+I=\int_0^{2\pi}\int_0^1\int_0^1r^2\dd z\dd r\dd\theta
+=2\pi\left[\frac{r^3}{3}\right]_0^1=\frac{2\pi}{3}.
+\]
+
+\problema{Halla $\displaystyle\iiint_D x^2\dd x\dd y\dd z$, donde $2x^2+3y^2+1\leq z\leq x^2+2y^2+2$.}
+Igualamos las expresiones de $z$ para determinar la frontera de la proyección:
+\[
+2x^2+3y^2+1=x^2+2y^2+2\Longrightarrow x^2+y^2=1.
+\]
+La diferencia entre la superficie superior y la inferior es $1-x^2-y^2$. En coordenadas cilíndricas,
+\begin{gather*}
+I=\int_0^{2\pi}\int_0^1\int_{1+2r^2\cos^2\theta+3r^2\sen^2\theta}^{2+r^2\cos^2\theta+2r^2\sen^2\theta}r^3\cos^2\theta\dd z\dd r\dd\theta\\
+=\int_0^{2\pi}\cos^2\theta\dd\theta\int_0^1(r^3-r^5)\dd r
+=\pi\left(\frac14-\frac16\right)=\frac{\pi}{12}.
+\end{gather*}
+
+\problema{Halla $\displaystyle\iiint_D z\dd x\dd y\dd z$, donde $z\geq\sqrt{4x^2+y^2}$ y $2x^2+3y^2+z^2\leq2$.}
+El cono es la superficie inferior y la parte superior del elipsoide es la superior. Igualamos:
+\[
+4x^2+y^2=2-2x^2-3y^2\Longrightarrow 3x^2+2y^2=1.
+\]
+La proyección es una elipse. Utilizamos el cambio $x=r\cos\theta/\sqrt3$, $y=r\sen\theta/\sqrt2$, con $0\leq r\leq1$, $0\leq\theta\leq2\pi$.
+\[
+J=\begin{vmatrix}\cos\theta/\sqrt3&-r\sen\theta/\sqrt3\\\sen\theta/\sqrt2&r\cos\theta/\sqrt2\end{vmatrix}=\frac r{\sqrt6}.
+\]
+\begin{gather*}
+I=\iint_{R_{xy}}\left[\frac{z^2}{2}\right]_{\sqrt{4x^2+y^2}}^{\sqrt{2-2x^2-3y^2}}\dd x\dd y
+=\iint_{R_{xy}}(1-3x^2-2y^2)\dd x\dd y\\
+=\frac{2\pi}{\sqrt6}\int_0^1(1-r^2)r\dd r
+=\frac{\pi}{2\sqrt6}.
+\end{gather*}
+
+\problema{Halla $\displaystyle\iiint_D\frac{x^2yz}{(x^2+y^2)^2}\dd x\dd y\dd z$, donde $D=\{(x,y,z)\in\R^3\mid z\geq0,\ y\geq0,\ x^2+y^2\leq z\leq\sqrt{x^2+y^2+2}\}$.}
+En coordenadas cilíndricas las superficies se expresan como $z=r^2$ y $z=\sqrt{r^2+2}$. Su intersección cumple
+\[
+r^4-r^2-2=0\Longrightarrow(r^2-2)(r^2+1)=0\Longrightarrow r=\sqrt2.
+\]
+Como $y\geq0$, tenemos $0\leq\theta\leq\pi$. El producto del integrando por el jacobiano es $z\cos^2\theta\sen\theta$.
+\begin{gather*}
+I=\int_0^\pi\cos^2\theta\sen\theta\dd\theta\int_0^{\sqrt2}\int_{r^2}^{\sqrt{r^2+2}}z\dd z\dd r\\
+=\frac23\cdot\frac12\int_0^{\sqrt2}(r^2+2-r^4)\dd r
+=\frac13\left[\frac{r^3}{3}+2r-\frac{r^5}{5}\right]_0^{\sqrt2}
+=\frac{28\sqrt2}{45}.
+\end{gather*}
+La singularidad en el eje $Z$ es integrable, como muestra la expresión transformada.
+
+\problema{Halla $\displaystyle\iiint_D\frac{xz}{y}\sen(x^2+y^2)\dd x\dd y\dd z$, donde $0\leq x\leq y$, $0\leq z\leq K$, $x^2+y^2\leq R^2$, $x^2+y^2+z^2\geq R^2$, con $0<R<K$.}
+En coordenadas cilíndricas, la condición $0\leq x\leq y$ delimita el sector $\pi/4\leq\theta\leq\pi/2$. El sólido se encuentra dentro del cilindro de radio $R$ y fuera de la esfera de radio $R$. Como $K>R$, los límites son
+\[
+\frac\pi4\leq\theta\leq\frac\pi2,\qquad 0\leq r\leq R,\qquad \sqrt{R^2-r^2}\leq z\leq K.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\fill[verdeEjercicio!18] (0,1.8)--(1.3,1.8)--(1.3,0) arc(0:90:1.3)--cycle;
+\draw[->] (0,0)--(1.7,0) node[right]{$r$};\draw[->](0,0)--(0,2.1) node[above]{$z$};
+\draw[verdeEjercicio,thick](0,1.3) arc(90:0:1.3);\draw[verdeEjercicio,thick](0,1.8)--(1.3,1.8)--(1.3,0);
+\node[left] at (0,1.8){$K$};\node[below] at (1.3,0){$R$};\node at (.68,1.52){$D$};\node[right] at (1.35,.8){$z=\sqrt{R^2-r^2}$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+I=\int_{\pi/4}^{\pi/2}\frac{\cos\theta}{\sen\theta}\dd\theta
+\int_0^R r\sen(r^2)\left[\frac{z^2}{2}\right]_{\sqrt{R^2-r^2}}^K\dd r\\
+=\frac{\Ln(2)}4\int_0^R r\sen(r^2)(K^2-R^2+r^2)\dd r\\
+=\frac{\Ln(2)}8\int_0^{R^2}(K^2-R^2+u)\sen(u)\dd u\\
+=\frac{\Ln(2)}8\left[-(K^2-R^2+u)\cos(u)+\sen(u)\right]_0^{R^2}\\
+=\frac{\Ln(2)}8\left[K^2-R^2-K^2\cos(R^2)+\sen(R^2)\right].
+\end{gather*}
+
+\problema{Halla $\displaystyle\iiint_D\frac{\arctan(y/x)}{z^2}\dd x\dd y\dd z$, donde $0\leq x\leq y$, $x^2+y^2\leq5$, $x^2+y^2\geq2y$, $\frac12\sqrt{x^2+y^2}\leq z\leq\sqrt{x^2+y^2}$.}
+Utilizaremos coordenadas cilíndricas. Las circunferencias de la proyección se transforman en $r=\sqrt5$ y $r=2\sen\theta$. La segunda desigualdad exige $r\geq2\sen\theta$ para $r>0$ (el origen es un punto aislado de la proyección y no aporta volumen).
+\[
+\frac\pi4\leq\theta\leq\frac\pi2,\qquad 2\sen\theta\leq r\leq\sqrt5,\qquad r/2\leq z\leq r.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\fill[verdeEjercicio!18] (45:{sqrt(5)}) arc(45:90:{sqrt(5)}) -- (0,2) arc(90:0:1)--cycle;
+\draw[->](-.2,0)--(2.6,0)node[right]{$x$};\draw[->](0,-.2)--(0,2.65)node[above]{$y$};
+\draw[gray] (0,1) circle(1);\draw[gray] (0,0) circle({sqrt(5)});
+\draw[verdeEjercicio,thick](45:{sqrt(5)}) arc(45:90:{sqrt(5)}) -- (0,2) arc(90:0:1)--cycle;
+\draw[dashed](0,0)--(1.8,1.8) node[right]{$y=x$};\node[right] at (1.45,.65){$r=2\sen\theta$};
+\end{tikzpicture}
+\end{center}
+Como $\arctan(y/x)=\theta$ en el sector considerado (salvo la frontera), resulta
+\begin{gather*}
+I=\int_{\pi/4}^{\pi/2}\int_{2\sen\theta}^{\sqrt5}\theta r\left[-\frac1z\right]_{r/2}^r\dd r\dd\theta
+=\int_{\pi/4}^{\pi/2}\theta(\sqrt5-2\sen\theta)\dd\theta\\
+=\left[\frac{\sqrt5}{2}\theta^2+2\theta\cos\theta-2\sen\theta\right]_{\pi/4}^{\pi/2}\\
+=\frac{3\sqrt5\pi^2}{32}-2-\frac{\pi\sqrt2}{4}+\sqrt2.
+\end{gather*}
+
+\problema{Halla $\displaystyle\iiint_D\frac{xy}{(x^2+y^2)^2}\dd x\dd y\dd z$, donde $z\geq x^2+y^2$, $z\leq2x$, $z\leq2y$.}
+El sólido se encuentra en el primer octante. Para que exista un intervalo de valores de $z$, es necesario que
+\[
+r^2\leq2r\cos\theta,\qquad r^2\leq2r\sen\theta.
+\]
+La proyección es la intersección de los discos $(x-1)^2+y^2\leq1$ y $x^2+(y-1)^2\leq1$. Las dos rectas superiores intercambian su papel cuando $x=y$ ($\theta=\pi/4$).
+\begin{center}
+\begin{tikzpicture}[scale=1.8]
+\fill[verdeEjercicio!18] (0,0) arc(270:360:1) arc(90:180:1)--cycle;
+\draw[gray](1,0)circle(1);\draw[gray](0,1)circle(1);
+\draw[->](-.2,0)--(2.3,0)node[right]{$x$};\draw[->](0,-.2)--(0,2.3)node[above]{$y$};
+\draw[verdeEjercicio,thick](0,0) arc(270:360:1) arc(90:180:1);
+\draw[dashed](0,0)--(1.4,1.4) node[right]{$y=x$};\node at (.53,.53){$R_{xy}$};
+\end{tikzpicture}
+\end{center}
+Por simetría respecto del plano $x=y$, basta estudiar el sector $0\leq\theta\leq\pi/4$ y multiplicar por dos. En él, $0\leq r\leq2\sen\theta$ y $r^2\leq z\leq2r\sen\theta$.
+\begin{gather*}
+I=2\int_0^{\pi/4}\int_0^{2\sen\theta}\int_{r^2}^{2r\sen\theta}\frac{\cos\theta\sen\theta}{r}\dd z\dd r\dd\theta\\
+=2\int_0^{\pi/4}\cos\theta\sen\theta\int_0^{2\sen\theta}(2\sen\theta-r)\dd r\dd\theta\\
+=4\int_0^{\pi/4}\cos\theta\sen^3\theta\dd\theta=[\sen^4\theta]_0^{\pi/4}=\frac14.
+\end{gather*}
+El integrando es no negativo y el resultado es finito, por lo que la singularidad del origen no impide la convergencia.
+
+\problema{Calcula $\displaystyle\iiint_D(x^2+y^2+z^2)^{5/2}\dd x\dd y\dd z$, donde $D=\{(x,y,z)\in\R^3\mid x^2+y^2+z^2\leq1\}$.}
+Realizamos el cambio a coordenadas esféricas:
+\[
+\left\{\begin{aligned}x&=\rho\cos\theta\sen\varphi\\y&=\rho\sen\theta\sen\varphi\\z&=\rho\cos\varphi\end{aligned}\right.
+\qquad |J|=\rho^2\sen\varphi.
+\]
+Puesto que el recinto es la esfera unidad completa, $0\leq\rho\leq1$, $0\leq\theta\leq2\pi$, $0\leq\varphi\leq\pi$.
+\[
+I=\int_0^{2\pi}\int_0^\pi\int_0^1\rho^7\sen\varphi\dd\rho\dd\varphi\dd\theta
+=2\pi[-\cos\varphi]_0^\pi\left[\frac{\rho^8}{8}\right]_0^1=\frac\pi2.
+\]
+
+\problema{Halla $\displaystyle\iiint_D\sqrt{(x^2+y^2)^3}\dd x\dd y\dd z$, donde $D=\{(x,y,z)\in\R^3\mid z\leq x^2+y^2+z^2\leq2z\}$, utilizando coordenadas esféricas.}
+Las superficies son esferas de centros $(0,0,1/2)$ y $(0,0,1)$, y radios $1/2$ y $1$, respectivamente:
+\[
+x^2+y^2+(z-1/2)^2=1/4,\qquad x^2+y^2+(z-1)^2=1.
+\]
+En coordenadas esféricas, las desigualdades se convierten en
+\[
+\rho\cos\varphi\leq\rho^2\leq2\rho\cos\varphi
+\Longrightarrow \cos\varphi\leq\rho\leq2\cos\varphi\quad(\rho>0).
+\]
+Por lo tanto, $0\leq\varphi\leq\pi/2$, $0\leq\theta\leq2\pi$.
+\begin{center}
+\begin{tikzpicture}[scale=1.8]
+\fill[verdeEjercicio!18] (0,1) circle(1);\fill[white](0,.5)circle(.5);
+\draw[verdeEjercicio,thick](0,1)circle(1);\draw[verdeEjercicio,thick](0,.5)circle(.5);
+\draw[->](-1.25,0)--(1.4,0)node[right]{$x$};\draw[->](0,-.15)--(0,2.3)node[above]{$z$};
+\draw[->,thick] (0,0)--(1.0,1.5);\draw (0,.4) arc(90:56.31:.4);\node at (.22,.47){$\varphi$};
+\node[left] at (-.75,1.75){$\rho=2\cos\varphi$};\node[left] at (-.35,.45){$\rho=\cos\varphi$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+I=\int_0^{2\pi}\int_0^{\pi/2}\int_{\cos\varphi}^{2\cos\varphi}\rho^5\sen^4\varphi\dd\rho\dd\varphi\dd\theta\\
+=21\pi\int_0^{\pi/2}\sen^4\varphi\cos^6\varphi\dd\varphi.
+\end{gather*}
+Para calcular la integral trigonométrica utilizamos integración por partes. Definimos
+\[
+A_{m,n}=\int_0^{\pi/2}\sen^m(t)\cos^n(t)\dd t.
+\]
+Se obtienen las siguientes relaciones de recurrencia:
+\[
+A_{m,n}=\frac{m-1}{m+n}A_{m-2,n}\quad(m\geq2),\qquad
+A_{0,n}=\frac{n-1}{n}A_{0,n-2}\quad(n\geq2).
+\]
+Así,
+\[
+A_{4,6}=\frac3{10}\frac18\frac56\frac34\frac12\frac\pi2=\frac{3\pi}{512}
+\quad\Longrightarrow\quad I=\frac{63\pi^2}{512}.
+\]
+
+\problema{Determina el volumen del sólido limitado por el elipsoide $4x^2+4y^2+z^2=16$.}
+En coordenadas cilíndricas, el elipsoide queda expresado como $4r^2+z^2=16$. La proyección es el disco $0\leq r\leq2$, y las superficies inferior y superior son $z=\pm2\sqrt{4-r^2}$.
+\begin{gather*}
+V=\int_0^{2\pi}\int_0^2\int_{-2\sqrt{4-r^2}}^{2\sqrt{4-r^2}}r\dd z\dd r\dd\theta
+=8\pi\int_0^2r\sqrt{4-r^2}\dd r\\
+=8\pi\left[-\frac{(4-r^2)^{3/2}}3\right]_0^2=\frac{64\pi}{3}.
+\end{gather*}
+
+\problema{Calcula el volumen del sólido limitado por la intersección de la esfera centrada en el origen y radio $3$ y el cono $z^2=x^2+y^2$ por encima del plano $XY$ utilizando coordenadas esféricas.}
+Consideramos el sólido interior al cono superior y a la esfera. En el semiespacio $z\geq0$, la ecuación del cono es $z=\sqrt{x^2+y^2}$:
+\[
+\rho\cos\varphi=\rho\sen\varphi\Longrightarrow\tan\varphi=1\Longrightarrow\varphi=\pi/4.
+\]
+El recinto queda delimitado por $0\leq\varphi\leq\pi/4$, $0\leq\rho\leq3$, $0\leq\theta\leq2\pi$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\fill[verdeEjercicio!18](0,0)--(45:3)arc(45:135:3)--cycle;
+\draw[gray](0,0)circle(3);\draw[verdeEjercicio,thick](0,0)--(45:3)arc(45:135:3)--cycle;
+\draw[->](-3.3,0)--(3.4,0)node[right]{$x$};\draw[->](0,-.3)--(0,3.4)node[above]{$z$};
+\draw (0,.7)arc(90:45:.7);\node at (.45,.85){$\pi/4$};\node[right] at (1.8,1.5){$z=r$};
+\end{tikzpicture}
+\end{center}
+\[
+V=\int_0^{2\pi}\int_0^{\pi/4}\int_0^3\rho^2\sen\varphi\dd\rho\dd\varphi\dd\theta
+=18\pi\left(1-\frac{\sqrt2}{2}\right).
+\]
+Nota: Si se interpretara el enunciado como la parte de la semiesfera exterior al cono, el volumen complementario sería $9\sqrt2\pi$.
+
+\problema{Calcula el volumen del sólido limitado por los cilindros parabólicos $x^2=z$, $x^2=2z$, $z^2=y$, $z^2=3y$, $y^2=x$, $y^2=4x$.}
+Las superficies sugieren el siguiente cambio de variables (en el recinto de volumen positivo, $x,y,z>0$):
+\[
+u=\frac{x^2}{z},\qquad v=\frac{z^2}{y},\qquad w=\frac{y^2}{x}
+\quad\Longrightarrow\quad 1\leq u\leq2,\quad 1\leq v\leq3,\quad 1\leq w\leq4.
+\]
+Calculamos el jacobiano del cambio directo:
+\begin{gather*}
+\frac{\partial(u,v,w)}{\partial(x,y,z)}
+=\begin{vmatrix}2u/x&0&-u/z\\0&-v/y&2v/z\\-w/x&2w/y&0\end{vmatrix}\\
+=\frac{uvw}{xyz}\begin{vmatrix}2&0&-1\\0&-1&2\\-1&2&0\end{vmatrix}=-7,
+\end{gather*}
+puesto que $uvw=xyz$. El cambio es biyectivo en el octante positivo: tomando logaritmos se obtiene un sistema lineal de determinante $-7$, por lo que cada $(u,v,w)$ positivo determina un único $(x,y,z)$ positivo. El jacobiano inverso tiene valor absoluto $1/7$.
+\[
+V=\int_1^2\int_1^3\int_1^4\frac17\dd w\dd v\dd u=\frac{1\cdot2\cdot3}{7}=\frac67.
+\]
+
+\problema{Calcula utilizando coordenadas cilíndricas el volumen de un tronco de cono de base circular y eje perpendicular a la base, entre las alturas $0$ y $h$, si los radios en esas alturas son $R_2$ y $R_1$, respectivamente, con $R_2>R_1$.}
+El radio de la sección horizontal varía linealmente con $z$. La recta que une los puntos $(R_2,0)$ y $(R_1,h)$ en el plano $rz$ tiene expresión
+\[
+r(z)=R_2+\frac{R_1-R_2}{h}z.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\fill[verdeEjercicio!18] (-2,0)--(2,0)--(1,2)--(-1,2)--cycle;
+\draw[verdeEjercicio,thick](-2,0)--(-1,2)--(1,2)--(2,0)--cycle;
+\draw[->] (0,-.2)--(0,2.5) node[above]{$z$};\draw[->](-2.3,0)--(2.5,0)node[right]{$x$};
+\draw[<->](0,2.12)--(1,2.12)node[midway,above]{$R_1$};\draw[<->](0,-.25)--(2,-.25)node[midway,below]{$R_2$};\node[left] at (0,2){$h$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+V=\int_0^{2\pi}\int_0^h\int_0^{R_2+(R_1-R_2)z/h}r\dd r\dd z\dd\theta\\
+=\pi\int_0^h\left(R_2+\frac{R_1-R_2}{h}z\right)^2\dd z\\
+=\pi h\left[R_2^2+R_2(R_1-R_2)+\frac{(R_1-R_2)^2}{3}\right]
+=\frac{\pi h}{3}(R_1^2+R_1R_2+R_2^2).
+\end{gather*}
+
+\problema{Calcula el volumen del sólido limitado a la vez por dos esferas de radio $R$, una de ellas con centro en la superficie de la otra.}
+Elegimos los centros $(0,0,0)$ y $(0,0,R)$. La intersección de sus superficies cumple
+\[
+x^2+y^2+z^2=R^2,\qquad x^2+y^2+(z-R)^2=R^2
+\Longrightarrow z=R/2.
+\]
+El sólido común es simétrico respecto del plano $z=R/2$. Para $R/2\leq z\leq R$, la primera esfera impone el radio menor, $\sqrt{R^2-z^2}$.
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\fill[verdeEjercicio!22] (-.866,.5) arc(150:30:1) arc(-30:-150:1)--cycle;
+\draw[gray](0,0)circle(1);\draw[gray](0,1)circle(1);
+\draw[verdeEjercicio,thick](.866,.5)arc(30:150:1);\draw[verdeEjercicio,thick](-.866,.5)arc(210:330:1);
+\draw[->](0,-1.15)--(0,2.3)node[above]{$z$};\draw[dashed](-1.15,.5)--(1.15,.5)node[right]{$z=R/2$};
+\node[left]at(0,1){$R$};\node[left]at(0,0){$0$};
+\end{tikzpicture}
+\end{center}
+\begin{gather*}
+V=2\int_0^{2\pi}\int_{R/2}^R\int_0^{\sqrt{R^2-z^2}}r\dd r\dd z\dd\theta
+=2\pi\int_{R/2}^R(R^2-z^2)\dd z\\
+=2\pi\left[R^2z-\frac{z^3}{3}\right]_{R/2}^R=\frac{5\pi R^3}{12}.
+\end{gather*}
+
+\problema{La temperatura en los puntos del cubo $D=[-1,1]\times[-1,1]\times[-1,1]$ es proporcional al cuadrado de la distancia al origen. ¿Cuál es la temperatura promedio? ¿En qué puntos del cubo la temperatura es igual a la temperatura promedio?}
+La temperatura tiene la expresión $T(x,y,z)=k(x^2+y^2+z^2)$, donde $k$ es la constante de proporcionalidad. El volumen del cubo es $8$. Por simetría,
+\begin{gather*}
+\iiint_D T(x,y,z)\dd V=3k\iiint_D x^2\dd V
+=3k\int_{-1}^1x^2\dd x\int_{-1}^1\dd y\int_{-1}^1\dd z\\
+=12k\left[\frac{x^3}{3}\right]_{-1}^1=8k.
+\end{gather*}
+Por lo tanto, la temperatura promedio es
+\[
+T_{\text{media}}=\frac{8k}{8}=k.
+\]
+Igualamos la temperatura en un punto cualquiera a la temperatura promedio (suponiendo $k\neq0$):
+\[
+k(x^2+y^2+z^2)=k\Longrightarrow x^2+y^2+z^2=1.
+\]
+Los puntos pedidos forman la superficie de la esfera unidad, completamente contenida en el cubo. Si $k=0$, todos los puntos satisfacen la igualdad.
+
+\problema{Calcula la masa del sólido limitado por la parte del elipsoide $4x^2+4y^2+z^2=16$ que se encuentra por encima del plano $XY$, sabiendo que la densidad es proporcional a la distancia desde el punto al plano $XY$.}
+En el semiespacio $z\geq0$, la distancia al plano $XY$ es $z$, luego $\mu(x,y,z)=kz$, con $k>0$. En coordenadas cilíndricas, para cada altura $z\in[0,4]$ se cumple
+\[
+4r^2+z^2\leq16\Longrightarrow 0\leq r\leq\frac{\sqrt{16-z^2}}2.
+\]
+\begin{gather*}
+m(D)=\int_0^{2\pi}\int_0^4\int_0^{\sqrt{16-z^2}/2}kzr\dd r\dd z\dd\theta\\
+=2\pi k\int_0^4\left[\frac{zr^2}{2}\right]_0^{\sqrt{16-z^2}/2}\dd z
+=\frac{\pi k}{4}\int_0^4(16z-z^3)\dd z\\
+=\frac{\pi k}{4}\left[8z^2-\frac{z^4}{4}\right]_0^4=16\pi k.
+\end{gather*}
+
+\problema{Determina el centro de masas del cubo $D=[0,1]\times[0,1]\times[0,1]$ si la densidad en un punto cualquiera es proporcional al cuadrado de su distancia al origen.}
+La densidad viene dada por $\mu(x,y,z)=k(x^2+y^2+z^2)$, con $k>0$. Calculamos la masa:
+\begin{gather*}
+m(D)=k\int_0^1\int_0^1\int_0^1(x^2+y^2+z^2)\dd x\dd y\dd z
+=3k\int_0^1x^2\dd x=k.
+\end{gather*}
+Por simetría respecto de las permutaciones de las coordenadas, los tres momentos de primer orden son iguales. Calculamos el momento respecto del plano $YZ$:
+\begin{gather*}
+M_{yz}(D)=k\int_0^1\int_0^1\int_0^1(x^3+xy^2+xz^2)\dd x\dd y\dd z\\
+=k\left(\frac14+\frac12\cdot\frac13+\frac12\cdot\frac13\right)=\frac{7k}{12}.
+\end{gather*}
+Por lo tanto, el centro de masas es
+\[
+(\bar x,\bar y,\bar z)=\left(\frac{M_{yz}}m,\frac{M_{xz}}m,\frac{M_{xy}}m\right)
+=\left(\frac7{12},\frac7{12},\frac7{12}\right).
+\]
+
+\problema{Determina el centro de masas del sólido de densidad uniforme situado por encima del plano $XY$, limitado por debajo por el cono $z^2=x^2+y^2$ y por encima por la esfera $x^2+y^2+z^2=9$.}
+Sea $\mu=k>0$ la densidad constante. Se trata del recinto estudiado en el problema 21, con $0\leq\rho\leq3$, $0\leq\varphi\leq\pi/4$ y $0\leq\theta\leq2\pi$. Su masa es
+\[
+m(D)=kV=18\pi k\left(1-\frac{\sqrt2}{2}\right).
+\]
+Puesto que el recinto y la densidad son simétricos respecto de los planos $YZ$ y $XZ$, tenemos $M_{yz}=M_{xz}=0$. Calculamos el momento respecto del plano $XY$:
+\begin{gather*}
+M_{xy}(D)=k\int_0^{2\pi}\int_0^{\pi/4}\int_0^3\rho^3\cos\varphi\sen\varphi\dd\rho\dd\varphi\dd\theta\\
+=2\pi k\left[\frac{\rho^4}{4}\right]_0^3\left[\frac{\sen^2\varphi}{2}\right]_0^{\pi/4}
+=\frac{81\pi k}{8}.
+\end{gather*}
+Por lo tanto,
+\[
+(\bar x,\bar y,\bar z)=\left(0,0,\frac{81\pi k/8}{18\pi k(1-\sqrt2/2)}\right)
+=\left(0,0,\frac{9(2+\sqrt2)}{16}\right).
+\]
+
+\problema{Determina la masa del sólido limitado por los planos $x+2y+3z=6$, $x=0$, $y=0$ y $z=0$, si su función de densidad es $\mu(x,y,z)=x^2yz$.}
+El sólido es un tetraedro de vértices $(0,0,0)$, $(6,0,0)$, $(0,3,0)$ y $(0,0,2)$. Despejamos las variables que acotan la proyección y la altura:
+\[
+0\leq x\leq6,\qquad 0\leq y\leq\frac{6-x}{2},\qquad 0\leq z\leq\frac{6-x-2y}{3}.
+\]
+\begin{gather*}
+m(D)=\int_0^6\int_0^{(6-x)/2}\int_0^{(6-x-2y)/3}x^2yz\dd z\dd y\dd x\\
+=\frac1{18}\int_0^6 x^2\int_0^{(6-x)/2}y(6-x-2y)^2\dd y\dd x.
+\end{gather*}
+Para calcular la integral interior escribimos $A=6-x$:
+\[
+\int_0^{A/2}y(A-2y)^2\dd y
+=\left[\frac{A^2y^2}{2}-\frac{4Ay^3}{3}+y^4\right]_0^{A/2}=\frac{A^4}{48}.
+\]
+\begin{gather*}
+m(D)=\frac1{864}\int_0^6x^2(6-x)^4\dd x\\
+=\frac1{864}\left[432x^3-216x^4+\frac{216x^5}{5}-4x^6+\frac{x^7}{7}\right]_0^6
+=\frac{108}{35}.
+\end{gather*}
+
+\problema{Calcula la integral $\displaystyle\iiint_D\frac{1}{\left(1+(x^2+y^2+z^2)^{3/2}\right)^{3/2}}\dd x\dd y\dd z$ cuando el recinto $D$ es todo $\R^3$.}
+El integrando es no negativo y el recinto no es acotado. Calculamos la integral sobre la esfera de radio $M$ y tomamos el límite cuando $M\to\infty$. En coordenadas esféricas,
+\begin{gather*}
+I=4\pi\lim_{M\to\infty}\int_0^M\frac{\rho^2}{(1+\rho^3)^{3/2}}\dd\rho
+=\frac{4\pi}{3}\lim_{M\to\infty}\left[-\frac{2}{\sqrt{1+\rho^3}}\right]_0^M\\
+=\frac{8\pi}{3}\lim_{M\to\infty}\left(1-\frac1{\sqrt{1+M^3}}\right)=\frac{8\pi}{3}.
+\end{gather*}
+Luego la integral impropia es convergente.
+
+\problema{Calcula la integral $\displaystyle\iiint_D\sqrt{x^2+y^2+z^2}\,e^{-(x^2+y^2+z^2)}\dd x\dd y\dd z$ cuando el recinto $D$ es todo $\R^3$.}
+Utilizaremos coordenadas esféricas y la misma forma de aproximar el recinto que en el problema anterior:
+\begin{gather*}
+I=\lim_{M\to\infty}\int_0^{2\pi}\int_0^\pi\int_0^M\rho^3 e^{-\rho^2}\sen\varphi\dd\rho\dd\varphi\dd\theta\\
+=4\pi\lim_{M\to\infty}\int_0^M\rho^3e^{-\rho^2}\dd\rho.
+\end{gather*}
+Realizamos el cambio $u=\rho^2$, con $\dd u=2\rho\dd\rho$. Después integramos por partes:
+\begin{gather*}
+I=2\pi\lim_{M\to\infty}\int_0^{M^2}ue^{-u}\dd u
+=2\pi\lim_{M\to\infty}[-(u+1)e^{-u}]_0^{M^2}\\
+=2\pi\lim_{M\to\infty}\big(1-(M^2+1)e^{-M^2}\big)=2\pi.
+\end{gather*}
+Por lo tanto, la integral impropia converge.
+
+\problema{Calcula la integral $\displaystyle\iiint_D\frac{x^2y^2z^2}{(x^2+y^2+z^2)^{17/4}}\dd x\dd y\dd z$ en $D=\{(x,y,z)\in\R^3\mid x^2+y^2+z^2\leq1\}$.}
+La función no está acotada en un entorno del origen. Utilizaremos coordenadas esféricas, excluyendo inicialmente una esfera de radio $\varepsilon>0$:
+\begin{gather*}
+\frac{x^2y^2z^2}{(x^2+y^2+z^2)^{17/4}}\,|J|
+=\frac{\rho^6\cos^2\theta\sen^2\theta\sen^4\varphi\cos^2\varphi}{\rho^{17/2}}\,\rho^2\sen\varphi\\
+=\rho^{-1/2}\cos^2\theta\sen^2\theta\sen^5\varphi\cos^2\varphi.
+\end{gather*}
+Las tres integrales se pueden separar:
+\begin{gather*}
+\int_0^{2\pi}\cos^2\theta\sen^2\theta\dd\theta
+=\frac14\int_0^{2\pi}\sen^2(2\theta)\dd\theta=\frac\pi4,\\
+\int_0^\pi\sen^5\varphi\cos^2\varphi\dd\varphi
+=\int_{-1}^1(1-u^2)^2u^2\dd u
+=2\left[\frac{u^3}{3}-\frac{2u^5}{5}+\frac{u^7}{7}\right]_0^1=\frac{16}{105},\\
+\lim_{\varepsilon\to0^+}\int_\varepsilon^1\rho^{-1/2}\dd\rho
+=\lim_{\varepsilon\to0^+}2(1-\sqrt\varepsilon)=2.
+\end{gather*}
+Por lo tanto, la integral impropia es convergente y su valor es
+\[
+I=\frac\pi4\cdot\frac{16}{105}\cdot2=\frac{8\pi}{105}.
+\]
+
+\problema{Calcula la integral $\displaystyle\iiint_D\frac{x^4+2y^4}{x^4+4y^4+z^4}\dd x\dd y\dd z$ en el recinto $D=\{(x,y,z)\in\R^3\mid x^2+y^2+z^2\leq1\}$.}
+El integrando está acotado entre $0$ y $1$ excepto en el origen, donde no está definido. Podemos asignar cualquier valor en ese punto sin modificar el valor de la integral.
+
+Observamos que el recinto no cambia al intercambiar las variables $x$ y $z$. Por otra parte, el denominador del integrando tampoco cambia al realizar dicho intercambio. Por lo tanto,
+\[
+I=\iiint_D\frac{x^4+2y^4}{x^4+4y^4+z^4}\dd V
+=\iiint_D\frac{z^4+2y^4}{x^4+4y^4+z^4}\dd V.
+\]
+Sumamos las dos expresiones:
+\begin{gather*}
+2I=\iiint_D\frac{x^4+2y^4+z^4+2y^4}{x^4+4y^4+z^4}\dd V
+=\iiint_D\dd V\\
+=\int_0^{2\pi}\int_0^\pi\int_0^1\rho^2\sen\varphi\dd\rho\dd\varphi\dd\theta=\frac{4\pi}{3}.
+\end{gather*}
+Luego $\displaystyle I=\frac{2\pi}{3}$.
+
+\end{document}
