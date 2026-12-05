@@ -1,0 +1,358 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{geometry,lmodern,microtype,array,booktabs,xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.4cm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.5em}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\Ker}{\operatorname{Ker}}\newcommand{\Imf}{\operatorname{Im}}\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\mcd}{\operatorname{mcd}}\newcommand{\mcm}{\operatorname{mcm}}
+\newtcolorbox{definicion}[1][]{colback=gray!6,colframe=gray!55,boxrule=.6pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,breakable,#1}
+\newtcolorbox{resultado}[1][]{colback=gray!4,colframe=black!45,boxrule=.6pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,breakable,#1}
+\newtcolorbox{ejemplo}[1][]{colback=gray!2,colframe=gray!45,boxrule=.5pt,arc=2mm,breakable,#1}
+\newtcolorbox{demostracion}[1][]{colback=white,colframe=gray!35,boxrule=.5pt,arc=1mm,breakable,#1}
+
+\title{Teoremas Examen Parcial Grupos}
+\author{Juan Rodriguez}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Propiedad cancelativa}
+\begin{resultado}
+En un grupo, $ac=bc\Rightarrow a=b$ y $ca=cb\Rightarrow a=b$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+De $ac=bc$, multiplicando a la derecha por $c^{-1}$: $a(cc^{-1})=b(cc^{-1})$, luego $a=b$. A la izquierda es análogo.
+\end{demostracion}
+
+\section{Unicidad del elemento neutro}
+\begin{resultado}
+En un grupo no pueden existir dos elementos neutros distintos.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Supongamos que $e$ y $e'$ son ambos elementos neutros. Como $e'$ es neutro, $ee'=e$; como $e$ es neutro, $ee'=e'$. Luego $e=e'$, por lo que el neutro es único.
+\end{demostracion}
+
+\section{Si todo elemento satisface $a^2=e$, el grupo es abeliano}
+\begin{resultado}
+Si $a^2=e$ $\forall$ $a\in G$, entonces $G$ es abeliano.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Como $a^2=e$, tenemos $aa=e$, así que $a=a^{-1}$ para cada $a\in G$. En particular, también $(ab)^{-1}=ab$ porque $ab\in G$. Por la regla del inverso de un producto,
+\[
+ab=(ab)^{-1}=b^{-1}a^{-1}=ba.
+\]
+Como $a,b$ son arbitrarios, $G$ es abeliano.
+\end{demostracion}
+
+\section{Si $(ab)^2=a^2b^2$, el grupo es abeliano}
+\begin{resultado}
+Si $(ab)^2=a^2b^2$ $\forall$ $a,b\in G$, entonces $G$ es abeliano.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Tomamos $a,b\in G$. Por hipótesis,
+\[
+abab=aabb.
+\]
+Cancelamos $a$ a la izquierda en ambos lados y obtenemos $bab=abb$. Cancelamos ahora $b$ a la derecha: $ba=ab$. Como esto vale para cualquier pareja, $G$ es abeliano.
+\end{demostracion}
+
+\section{$\Z_n$ tiene $\varphi(n)$ generadores}
+\begin{resultado}
+Para $n\ge2$, la clase $\overline{k}\in\Z_n$ genera $\Z_n$ si y solo si $\mcd(k,n)=1$. En consecuencia, $\Z_n$ tiene exactamente $\varphi(n)$ generadores.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Por definición, $\overline{k}$ genera $\Z_n$ cuando existe un entero $t$ con $t\overline{k}=\overline{1}$, es decir, $tk\equiv1\pmod n$. Esto equivale a que existan enteros $t,s$ tales que
+\[
+tk\equiv 1\pmod n
+\iff n\mid(tk-1)
+\iff tk-1=qn
+\xRightarrow{s=-q}
+tk+sn=1.
+\]
+Por la identidad de Bézout, tal igualdad es posible exactamente cuando $\mcd(k,n)=1$. Por tanto, los generadores son las clases de los enteros entre $0$ y $n-1$ coprimos con $n$. El número de dichas clases es, por definición, la función de Euler $\varphi(n)$.
+\end{demostracion}
+
+\section{El inverso del inverso}
+\begin{resultado}
+$\forall$ $a\in G$, se cumple $(a^{-1})^{-1}=a$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Por definición del inverso, $aa^{-1}=a^{-1}a=e$. Por tanto, $a$ es un inverso de $a^{-1}$. Como el inverso de cada elemento es único, $(a^{-1})^{-1}=a$.
+\end{demostracion}
+
+\section{Los elementos $ab$ y $ba$ tienen el mismo orden}
+\begin{resultado}
+Para cualesquiera $a,b\in G$, $\ord(ab)=\ord(ba)$, tanto si el orden es finito como si es infinito.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Observamos que
+\[
+ba=a^{-1}(ab)a.
+\]
+De aquí se deduce, $\forall$ entero positivo $m$, que
+\[
+(ba)^m=a^{-1}(ab)^m a.
+\]
+Se prueba por inducción: vale para $m=1$; si vale para $m$, al multiplicar por $ba=a^{-1}(ab)a$, los factores consecutivos $aa^{-1}$ se cancelan.
+Por tanto,
+\[
+(ba)^m=e\iff a^{-1}(ab)^ma=e\iff (ab)^m=e.
+\]
+Ambos elementos tienen exactamente los mismos exponentes positivos que dan el neutro. Si existe alguno, su mínimo (el orden) es el mismo; si no existe, ambos tienen orden infinito.
+\end{demostracion}
+
+\section{Teorema de Cayley}
+\begin{resultado}
+Todo grupo $G$ es isomorfo a un subgrupo de un grupo de permutaciones de $G$; si $|G|=n$, se incrusta en $S_n$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Para $a\in G$, definimos $L_a(x)=ax$. Es biyectiva con inversa $L_{a^{-1}}$. Además $L_a\circ L_b=L_{ab}$ y $L_a=L_b$ implica $a=L_a(e)=L_b(e)=b$. Así $a\mapsto L_a$ es homomorfismo inyectivo.
+\end{demostracion}
+
+\section{El centro es un subgrupo normal}
+\begin{resultado}
+El centro $Z(G)=\{z\in G:zg=gz\ \forall g\in G\}$ es un subgrupo normal de $G$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+\textbf{1. Es subgrupo.} El neutro pertenece a $Z(G)$. Si $x,y\in Z(G)$ y $g\in G$, como $x$ e $y$ conmutan con todos los elementos, también $y^{-1}$ conmuta con $g$; así
+\[
+(xy^{-1})g=x(y^{-1}g)=x(gy^{-1})=(xg)y^{-1}=(gx)y^{-1}=g(xy^{-1}).
+\]
+Por el criterio de subgrupo, $Z(G)\le G$.
+
+\textbf{2. Es normal.} Sea $z\in Z(G)$ y $g\in G$. Puesto que $gz=zg$,
+\[
+gzg^{-1}=zgg^{-1}=z.
+\]
+En consecuencia $gZ(G)g^{-1}=Z(G)$ $\forall$ $g\in G$, por lo que $Z(G)\trianglelefteq G$.
+\end{demostracion}
+
+\section{Todo subgrupo de índice 2 es normal}
+\begin{resultado}
+Si $H\le G$ y $[G:H]=2$, entonces $H\trianglelefteq G$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Al haber exactamente dos clases laterales izquierdas, estas son $H$ y $gH$ para cualquier $g\notin H$. Como las clases son disjuntas y cubren $G$, tenemos $gH=G\setminus H$ cuando $g\notin H$.
+Del mismo modo, las clases laterales derechas son $H$ y $Hg$, y para $g\notin H$ se cumple $Hg=G\setminus H$. Así, $gH=Hg$ $\forall$ $g\notin H$.
+Si $g\in H$, entonces $gH=H=Hg$. Por tanto, $gH=Hg$ $\forall$ $g\in G$, lo que significa que $H$ es normal.
+\end{demostracion}
+
+\section{Dos clases laterales izquierdas coinciden o son disjuntas}
+\begin{resultado}
+Si $H\le G$, para cualesquiera $a,b\in G$, $aH=bH$ o bien $aH\cap bH=\varnothing$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Supongamos que $aH\cap bH\ne\varnothing$. Entonces existe $x=ah_1=bh_2$ con $h_1,h_2\in H$. Despejando,
+\[a=bh_2h_1^{-1}.\]
+$\forall$ $h\in H$ tenemos $ah=b(h_2h_1^{-1}h)\in bH$, ya que $h_2h_1^{-1}h\in H$. Por tanto $aH\subseteq bH$. Intercambiando $a$ y $b$ se obtiene $bH\subseteq aH$. Concluimos que $aH=bH$.
+\end{demostracion}
+
+\section{Teorema de Lagrange}
+\begin{resultado}
+Si $H\le G$ y $G$ es finito, entonces $|G|=[G:H]\,|H|$. En particular, $|H|\mid |G|$.
+\end{resultado}
+\textbf{Lema 1. Dos clases laterales izquierdas son iguales o disjuntas.}
+\begin{demostracion}
+Si $aH\cap bH\ne\varnothing$, existen $h_1,h_2\in H$ con $ah_1=bh_2$, así que $a=bh_2h_1^{-1}$. Para cualquier $h\in H$, $ah=b(h_2h_1^{-1}h)\in bH$ y por tanto $aH\subseteq bH$. Intercambiando $a$ y $b$ se obtiene $bH\subseteq aH$; luego $aH=bH$.
+\end{demostracion}
+\textbf{Lema 2. Todas las clases laterales tienen $|H|$ elementos.}
+\begin{demostracion}
+La función $f:H\to aH$, $f(h)=ah$, es sobreyectiva por definición de $aH$. Es inyectiva porque $ah_1=ah_2$ implica $h_1=h_2$ por cancelación. Es biyectiva y $|aH|=|H|$.
+\end{demostracion}
+\textbf{Lema 3. Las clases laterales distintas forman una partición de $G$.}
+\begin{demostracion}
+Cada $a\in G$ está en $aH$, pues $a=ae$. Así, su unión es $G$. Por el lema 1, dos clases distintas son disjuntas. Por tanto, las clases distintas particionan $G$.
+\end{demostracion}
+\textbf{Demostración de Lagrange.}
+\begin{demostracion}
+Sean $a_1H,\dots,a_kH$ las clases distintas, donde $k=[G:H]$. Por el lema 3 forman una partición de $G$, y por el lema 2 tienen todas $|H|$ elementos. Entonces
+\[|G|=\sum_{i=1}^{k}|a_iH|=k|H|=[G:H]|H|.\]
+En particular, $|H|$ divide a $|G|$.
+\end{demostracion}
+
+\section{El orden de un elemento divide al orden del grupo}
+\begin{resultado}
+Si $G$ es finito y $a\in G$, entonces $\ord(a)\mid |G|$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+El subgrupo cíclico $\gen{a}=\{a^k:k\in\Z\}$ tiene exactamente $\ord(a)$ elementos: son las potencias distintas de $a$ hasta regresar al neutro. Por el teorema de Lagrange,
+\[
+|\gen a|\mid |G|.
+\]
+Por tanto $\ord(a)\mid |G|$.
+\end{demostracion}
+
+\section{Todo grupo de orden primo es cíclico}
+\begin{resultado}
+Si $|G|=p$ es un número primo, entonces $G$ es cíclico.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Como $p\ge2$, podemos elegir $a\in G$ con $a\ne e$. Por Lagrange, el orden de $a$ divide $p$. Los únicos divisores positivos de $p$ son $1$ y $p$. Puesto que $a\ne e$, su orden no puede ser $1$, luego $\ord(a)=p$. Así el subgrupo $\gen a$ tiene $p$ elementos, tantos como $G$, y por tanto $G=\gen a$ es cíclico.
+\end{demostracion}
+
+\section{El conjugado de un subgrupo es un subgrupo}
+\begin{resultado}
+Si $H\le G$ y $g\in G$, entonces $gHg^{-1}=\{ghg^{-1}:h\in H\}$ también es un subgrupo de $G$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+El conjunto no es vacío porque $geg^{-1}=e$. Sean $x=gh_1g^{-1}$ e $y=gh_2g^{-1}$ con $h_1,h_2\in H$. Entonces
+\[
+xy^{-1}=(gh_1g^{-1})(gh_2^{-1}g^{-1})=g(h_1h_2^{-1})g^{-1}.
+\]
+Como $H$ es subgrupo, $h_1h_2^{-1}\in H$; luego $xy^{-1}\in gHg^{-1}$. Por el criterio de subgrupo, $gHg^{-1}\le G$.
+\end{demostracion}
+
+\section{Clases izquierdas y derechas y automorfismos internos}
+\begin{resultado}
+Para un subgrupo $H\le G$ son equivalentes:
+\begin{enumerate}
+\item $gH=Hg$ $\forall$ $g\in G$ (coinciden las clases laterales izquierdas y derechas correspondientes).
+\item $gHg^{-1}=H$ $\forall$ $g\in G$ (el subgrupo es conservado por todas las conjugaciones, es decir, por los automorfismos internos).
+\end{enumerate}
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+\textbf{Primera implicación.} Si $gH=Hg$, multiplicando ambos conjuntos por $g^{-1}$ a la derecha obtenemos
+\[gHg^{-1}=Hgg^{-1}=H.\]
+\textbf{Segunda implicación.} Si $gHg^{-1}=H$, multiplicando ambos conjuntos por $g$ a la derecha obtenemos
+\[gH=Hg.\]
+Esto vale $\forall$ $g\in G$, por lo que ambas condiciones son equivalentes.
+\end{demostracion}
+
+\section{Las clases de un normal forman un grupo cociente}
+\begin{resultado}
+Si $H\trianglelefteq G$, el conjunto de clases laterales $G/H=\{gH:g\in G\}$ es un grupo con la operación
+\[(gH)(kH)=gkH.\]
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+\textbf{1. El producto está bien definido.} Supongamos $gH=g'H$ y $kH=k'H$. Entonces $g'=gh_1$ y $k'=kh_2$ para ciertos $h_1,h_2\in H$. Por tanto,
+\[
+g'k'=gh_1kh_2=gk(k^{-1}h_1k)h_2.
+\]
+Como $H$ es normal, $k^{-1}h_1k\in H$, de modo que $(k^{-1}h_1k)h_2\in H$ y $g'k'H=gkH$. El resultado no depende de los representantes.
+
+\textbf{2. Axiomas de grupo.} La asociatividad se hereda de $G$. El neutro es $H=eH$, porque $(gH)H=H(gH)=gH$. La clase inversa de $gH$ es $g^{-1}H$, pues $(gH)(g^{-1}H)=H=(g^{-1}H)(gH)$.
+Así, $G/H$ es un grupo.
+\end{demostracion}
+
+\section{El subgrupo conmutador o derivado es normal}
+\begin{resultado}
+Sea $[a,b]=aba^{-1}b^{-1}$ el conmutador de dos elementos y sea
+\[
+G'=[G,G]=\gen{[a,b]:a,b\in G}
+\]
+el \emph{subgrupo conmutador} (también llamado derivado). Entonces $G'\le G$ y $G'\trianglelefteq G$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+\textbf{1. Es subgrupo.} Por definición, $G'$ es el subgrupo generado por los conmutadores: contiene la identidad, todos los productos finitos de conmutadores y sus inversos. Por tanto, $G'\le G$.
+
+\textbf{2. Es normal.} Para cualquier $g,a,b\in G$,
+\[
+g[a,b]g^{-1}=(gag^{-1})(gbg^{-1})(ga^{-1}g^{-1})(gb^{-1}g^{-1})
+=[gag^{-1},gbg^{-1}].
+\]
+Así, el conjugado de un conmutador vuelve a ser un conmutador. Al conjugar un producto finito de conmutadores y sus inversos obtenemos otro elemento de $G'$. Por tanto $gG'g^{-1}\subseteq G'$. Aplicando la misma inclusión a $g^{-1}$ se obtiene la inclusión contraria y, por tanto, $gG'g^{-1}=G'$.
+\end{demostracion}
+
+\section{El núcleo de un homomorfismo es normal}
+\begin{resultado}
+Si $f:G\to K$ es un homomorfismo de grupos, entonces $\Ker f=\{g\in G:f(g)=e_K\}$ es un subgrupo normal de $G$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+\textbf{1. Subgrupo.} Como $f(e_G)=e_K$, el núcleo no es vacío. Si $a,b\in\Ker f$, entonces
+\[
+f(ab^{-1})=f(a)f(b)^{-1}=e_Ke_K^{-1}=e_K.
+\]
+Así, $ab^{-1}\in\Ker f$ y el criterio de subgrupo prueba que $\Ker f\le G$.
+
+\textbf{2. Normalidad.} Para $g\in G$ y $a\in\Ker f$,
+\[
+f(gag^{-1})=f(g)f(a)f(g)^{-1}=f(g)e_Kf(g)^{-1}=e_K.
+\]
+Luego $gag^{-1}\in\Ker f$. La inclusión contraria se obtiene conjugando por $g^{-1}$. Por tanto $\Ker f\trianglelefteq G$.
+\end{demostracion}
+
+\section{La imagen de un homomorfismo es un subgrupo}
+\begin{resultado}
+Si $f:G\to K$ es un homomorfismo, entonces $\Imf f=\{f(g):g\in G\}$ es un subgrupo de $K$.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+El neutro $e_K=f(e_G)$ pertenece a la imagen. Sean $u,v\in\Imf f$. Existen $a,b\in G$ con $u=f(a)$ y $v=f(b)$. Entonces
+\[
+uv^{-1}=f(a)f(b)^{-1}=f(ab^{-1})\in\Imf f.
+\]
+Por el criterio de subgrupo, $\Imf f\le K$.
+\end{demostracion}
+
+\section{La proyección canónica es un homomorfismo sobreyectivo}
+\begin{resultado}
+Si $H\trianglelefteq G$, la proyección canónica
+\[\pi:G\longrightarrow G/H,\qquad \pi(g)=gH\]
+es un homomorfismo sobreyectivo.
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+\textbf{Homomorfismo.} Para $g,k\in G$, por la definición de la operación en el cociente,
+\[
+\pi(gk)=(gk)H=(gH)(kH)=\pi(g)\pi(k).
+\]
+\textbf{Sobreyectividad.} Cualquier elemento de $G/H$ es una clase $gH$ para algún $g\in G$; precisamente $\pi(g)=gH$. Así, todas las clases tienen preimagen y $\pi$ es sobreyectiva.
+\end{demostracion}
+\begin{ejemplo}
+La condición $H\trianglelefteq G$ permite hablar del \emph{grupo} $G/H$ y de su operación. Para un subgrupo que no es normal, la proyección a clases existe como aplicación de conjuntos, pero no da en general un homomorfismo de grupos.
+\end{ejemplo}
+
+\section{Primer teorema de isomorfía}
+\begin{resultado}
+Si $f:G\to K$ es un homomorfismo, entonces
+\[G/\Ker f\cong\Imf f.\]
+\end{resultado}
+\textbf{Demostración.}
+\begin{demostracion}
+Sabemos que $\Ker f\trianglelefteq G$, por lo que el cociente está definido. Construimos
+\[\overline f:G/\Ker f\longrightarrow\Imf f,\qquad\overline f(g\Ker f)=f(g).\]
+\textbf{1. Bien definida.} Si $g\Ker f=h\Ker f$, entonces $h^{-1}g\in\Ker f$. Por tanto $f(h)^{-1}f(g)=f(h^{-1}g)=e_K$, y $f(g)=f(h)$.
+
+\textbf{2. Homomorfismo.} Para $g,h\in G$,
+\[
+\overline f((g\Ker f)(h\Ker f))=f(gh)=f(g)f(h)
+=\overline f(g\Ker f)\,\overline f(h\Ker f).
+\]
+
+\textbf{3. Sobreyectiva.} Cada elemento de $\Imf f$ tiene la forma $f(g)$, imagen de $g\Ker f$.
+
+\textbf{4. Inyectiva.} Si $\overline f(g\Ker f)=\overline f(h\Ker f)$, entonces $f(h^{-1}g)=e_K$, así que $h^{-1}g\in\Ker f$ y $g\Ker f=h\Ker f$.
+
+Concluimos que $\overline f$ es un isomorfismo.
+\end{demostracion}
+
+\end{document}

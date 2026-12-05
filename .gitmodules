@@ -1,0 +1,6 @@
+[submodule "year4/a/proyectos3/greenboard-team.github.io"]
+	path = year4/a/proyectos3/greenboard-team.github.io
+	url = https://github.com/greenboard-team/greenboard-team.github.io.git
+[submodule "year4/a/proyectos3/greenboard"]
+	path = year4/a/proyectos3/greenboard
+	url = https://github.com/greenboard-team/greenboard.git
